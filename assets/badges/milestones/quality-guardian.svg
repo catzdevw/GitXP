@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Quality Guardian" stroke-linejoin="round" stroke-linecap="round">
+<title>Quality Guardian</title>
+<desc>A checked elixir celebrates work on tests.</desc>
+<defs>
+<linearGradient id="quality-guardian-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="quality-guardian-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="quality-guardian-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="quality-guardian-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#24dfba"/><stop offset="33%" stop-color="#04798d"/><stop offset="67%" stop-color="#10324c"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="quality-guardian-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#afffeb"/><stop offset="50%" stop-color="#24dfba"/><stop offset="100%" stop-color="#04798d"/></linearGradient>
+<linearGradient id="quality-guardian-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#24dfba"/><stop offset="50%" stop-color="#04798d"/><stop offset="100%" stop-color="#10324c"/></linearGradient>
+<linearGradient id="quality-guardian-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="quality-guardian-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="quality-guardian-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#quality-guardian-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#24dfba"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#04798d"/>
+<path d="M70 191L60 220" fill="none" stroke="#afffeb" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#quality-guardian-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#24dfba"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#04798d"/>
+<path d="M70 191L60 220" fill="none" stroke="#afffeb" stroke-width="3"/>
+</g>
+<circle cx="128" cy="111" r="98" fill="url(#quality-guardian-rim)" stroke="#101126" stroke-width="6"/>
+<circle cx="128" cy="111" r="85" fill="url(#quality-guardian-enamel)" stroke="#5b241c" stroke-width="4"/>
+<path d="M37 98A92 92 0 0 1 119 19" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#afffeb"/>
+<path d="M88 57h4v4h-4Z" fill="#afffeb"/>
+<path d="M72 137h5v5h-5Z" fill="#afffeb"/>
+<path d="M103 161h3v3h-3Z" fill="#afffeb"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#afffeb"/>
+<path d="M88 57h4v4h-4Z" fill="#afffeb"/>
+<path d="M72 137h5v5h-5Z" fill="#afffeb"/>
+<path d="M103 161h3v3h-3Z" fill="#afffeb"/>
+</g>
+<g transform="translate(128 116) scale(1)">
+<path d="M-21 -70H21V-38C86 -8 63 65 0 65C-63 65 -86 -8 -21 -38Z" fill="url(#quality-guardian-glass)" stroke="#101126" stroke-width="5"/>
+<path d="M-48 0Q-30 -23 0 -10Q26 2 47 -12C70 73 -69 76 -48 0Z" fill="url(#quality-guardian-silk)" stroke="#10324c" stroke-width="3"/>
+<path d="M-18 -59L-23 -87L22 -87L18 -59Z" fill="#b26636" stroke="#101126" stroke-width="4"/>
+<path d="M-16 -82H12L8 -75H-15Z" fill="#ffc283"/>
+<path d="M-28 -71H28Q35 -65 28 -55H-28Q-35 -64 -28 -71Z" fill="url(#quality-guardian-metal)" stroke="#101126" stroke-width="4"/>
+<path d="M-38 -17Q-35 -24 -27 -27" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+<circle cx="-38" cy="-4" r="3" fill="#FFFFFF"/>
+</g>
+<circle cx="70" cy="66" r="13" fill="url(#quality-guardian-silk)" stroke="#101126" stroke-width="3"/>
+<circle cx="68" cy="64" r="4.333333333333333" fill="#FFFFFF"/>
+<circle cx="184" cy="68" r="10" fill="url(#quality-guardian-silk)" stroke="#101126" stroke-width="3"/>
+<circle cx="182" cy="66" r="3.3333333333333335" fill="#FFFFFF"/>
+<circle cx="166" cy="47" r="6" fill="url(#quality-guardian-silk)" stroke="#101126" stroke-width="3"/>
+<circle cx="164" cy="45" r="2.0" fill="#FFFFFF"/>
+<circle cx="58" cy="100" r="6" fill="url(#quality-guardian-silk)" stroke="#101126" stroke-width="3"/>
+<circle cx="56" cy="98" r="2.0" fill="#FFFFFF"/>
+<circle cx="194" cy="92" r="5" fill="url(#quality-guardian-silk)" stroke="#101126" stroke-width="3"/>
+<circle cx="192" cy="90" r="1.6666666666666667" fill="#FFFFFF"/>
+<g transform="translate(128 136) scale(0.87)">
+<path d="M-40 1L-27 -12L-10 4L28 -34L41 -21L-10 30Z" fill="#FFFFFF" stroke="#101126" stroke-width="5"/>
+<path d="M-33 1L-10 22L33 -21" fill="none" stroke="#b2ffe9" stroke-width="4"/>
+</g>
+<g transform="translate(176 152) scale(0.75)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#quality-guardian-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

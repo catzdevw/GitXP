@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Architect" stroke-linejoin="round" stroke-linecap="round">
+<title>Architect</title>
+<desc>A three-towered citadel marks a skill milestone.</desc>
+<defs>
+<linearGradient id="architect-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="architect-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="architect-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="architect-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#756dff"/><stop offset="33%" stop-color="#5944bd"/><stop offset="67%" stop-color="#211445"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="architect-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#b1caff"/><stop offset="50%" stop-color="#756dff"/><stop offset="100%" stop-color="#5944bd"/></linearGradient>
+<linearGradient id="architect-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#756dff"/><stop offset="50%" stop-color="#5944bd"/><stop offset="100%" stop-color="#211445"/></linearGradient>
+<linearGradient id="architect-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="architect-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="architect-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#architect-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#756dff"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#5944bd"/>
+<path d="M70 191L60 220" fill="none" stroke="#b1caff" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#architect-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#756dff"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#5944bd"/>
+<path d="M70 191L60 220" fill="none" stroke="#b1caff" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#architect-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#architect-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#b1caff"/>
+<path d="M88 57h4v4h-4Z" fill="#b1caff"/>
+<path d="M72 137h5v5h-5Z" fill="#b1caff"/>
+<path d="M103 161h3v3h-3Z" fill="#b1caff"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#b1caff"/>
+<path d="M88 57h4v4h-4Z" fill="#b1caff"/>
+<path d="M72 137h5v5h-5Z" fill="#b1caff"/>
+<path d="M103 161h3v3h-3Z" fill="#b1caff"/>
+</g>
+<path d="M128 61V24Q146 36 170 25L164 38L175 48Q149 57 128 46Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="4"/>
+<g transform="translate(76 112) scale(0.73)">
+<path d="M-26 0H26V84H-26Z" fill="url(#architect-silk)" stroke="#101126" stroke-width="4"/>
+<path d="M9 0H23V76H9Z" fill="#5944bd"/>
+<path d="M-36 5L0 -43L36 5Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M-23 -1L0 -34L-6 0Z" fill="#fff4b0"/>
+<path d="M-8 34V22Q0 7 8 22V34Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="3"/>
+</g>
+<g transform="translate(180 112) scale(0.73)">
+<path d="M-26 0H26V84H-26Z" fill="url(#architect-silk)" stroke="#101126" stroke-width="4"/>
+<path d="M9 0H23V76H9Z" fill="#5944bd"/>
+<path d="M-36 5L0 -43L36 5Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M-23 -1L0 -34L-6 0Z" fill="#fff4b0"/>
+<path d="M-8 34V22Q0 7 8 22V34Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="3"/>
+</g>
+<g transform="translate(128 88) scale(1)">
+<path d="M-26 0H26V84H-26Z" fill="url(#architect-silk)" stroke="#101126" stroke-width="4"/>
+<path d="M9 0H23V76H9Z" fill="#5944bd"/>
+<path d="M-36 5L0 -43L36 5Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M-23 -1L0 -34L-6 0Z" fill="#fff4b0"/>
+<path d="M-8 34V22Q0 7 8 22V34Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="3"/>
+</g>
+<path d="M65 172V131H83V142H99V131H118V142H138V131H157V142H173V131H191V172L128 193Z" fill="url(#architect-silk)" stroke="#101126" stroke-width="4"/>
+<path d="M108 184V163Q128 131 148 163V184Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="4"/>
+<g transform="translate(92 61) scale(0.6)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#architect-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

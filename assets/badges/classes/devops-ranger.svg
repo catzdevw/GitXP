@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="DevOps Ranger" stroke-linejoin="round" stroke-linecap="round">
+<title>DevOps Ranger</title>
+<desc>An orange hood and feathered arrow represent DevOps skill.</desc>
+<defs>
+<linearGradient id="devops-ranger-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="devops-ranger-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="devops-ranger-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="devops-ranger-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#ff832c"/><stop offset="33%" stop-color="#cc3615"/><stop offset="67%" stop-color="#64142b"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="devops-ranger-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffe77f"/><stop offset="50%" stop-color="#ff832c"/><stop offset="100%" stop-color="#cc3615"/></linearGradient>
+<linearGradient id="devops-ranger-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#ff832c"/><stop offset="50%" stop-color="#cc3615"/><stop offset="100%" stop-color="#64142b"/></linearGradient>
+<linearGradient id="devops-ranger-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="devops-ranger-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="devops-ranger-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#devops-ranger-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#ff832c"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#cc3615"/>
+<path d="M70 191L60 220" fill="none" stroke="#ffe77f" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#devops-ranger-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#ff832c"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#cc3615"/>
+<path d="M70 191L60 220" fill="none" stroke="#ffe77f" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#devops-ranger-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#devops-ranger-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#ffe77f"/>
+<path d="M88 57h4v4h-4Z" fill="#ffe77f"/>
+<path d="M72 137h5v5h-5Z" fill="#ffe77f"/>
+<path d="M103 161h3v3h-3Z" fill="#ffe77f"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#ffe77f"/>
+<path d="M88 57h4v4h-4Z" fill="#ffe77f"/>
+<path d="M72 137h5v5h-5Z" fill="#ffe77f"/>
+<path d="M103 161h3v3h-3Z" fill="#ffe77f"/>
+</g>
+<path d="M74 170Q44 117 78 71L128 34L178 71Q212 117 182 170L128 188Z" fill="url(#devops-ranger-silk)" stroke="#101126" stroke-width="5"/>
+<path d="M68 120L80 85L128 52L174 86L188 119L128 80Z" fill="#ffe77f"/>
+<path d="M72 132L89 103L128 78L168 103L184 132L128 171Z" fill="#101126" stroke="#101126" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M88 113L118 123Q100 147 88 113Z" fill="#aaffdc"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M88 113L118 123Q100 147 88 113Z" fill="#aaffdc"/>
+</g>
+<path d="M71 132L130 148L184 131L174 164L128 183L86 166Z" fill="url(#devops-ranger-deep)" stroke="#101126" stroke-width="4"/>
+<path d="M87 144L128 158L160 148L125 167Z" fill="#ff832c"/>
+<path d="M71 93Q25 82 32 40L59 48L55 33Q86 41 71 93Z" fill="url(#devops-ranger-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M42 52L75 96" fill="none" stroke="#101126" stroke-width="4"/>
+<g transform="translate(75 95) scale(0.63)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#devops-ranger-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+<path d="M170 183L191 88" fill="none" stroke="#101126" stroke-width="10"/>
+<path d="M170 183L191 88" fill="none" stroke="#FFCC46" stroke-width="4"/>
+<path d="M172 111L200 55L204 119L190 107Z" fill="url(#devops-ranger-metal)" stroke="#101126" stroke-width="4"/>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#devops-ranger-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Code Warrior" stroke-linejoin="round" stroke-linecap="round">
+<title>Code Warrior</title>
+<desc>Crossed silver swords celebrate sustained coding work.</desc>
+<defs>
+<linearGradient id="code-warrior-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="code-warrior-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="code-warrior-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="code-warrior-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#349eff"/><stop offset="33%" stop-color="#1949bd"/><stop offset="67%" stop-color="#111d58"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="code-warrior-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#93faff"/><stop offset="50%" stop-color="#349eff"/><stop offset="100%" stop-color="#1949bd"/></linearGradient>
+<linearGradient id="code-warrior-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#349eff"/><stop offset="50%" stop-color="#1949bd"/><stop offset="100%" stop-color="#111d58"/></linearGradient>
+<linearGradient id="code-warrior-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="code-warrior-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="code-warrior-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#code-warrior-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#349eff"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#1949bd"/>
+<path d="M70 191L60 220" fill="none" stroke="#93faff" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#code-warrior-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#349eff"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#1949bd"/>
+<path d="M70 191L60 220" fill="none" stroke="#93faff" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#code-warrior-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#code-warrior-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#93faff"/>
+<path d="M88 57h4v4h-4Z" fill="#93faff"/>
+<path d="M72 137h5v5h-5Z" fill="#93faff"/>
+<path d="M103 161h3v3h-3Z" fill="#93faff"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#93faff"/>
+<path d="M88 57h4v4h-4Z" fill="#93faff"/>
+<path d="M72 137h5v5h-5Z" fill="#93faff"/>
+<path d="M103 161h3v3h-3Z" fill="#93faff"/>
+</g>
+<g transform="translate(128 111) rotate(-46) scale(1.13)">
+<path d="M-9 40H9V96H-9Z" fill="#8b3921" stroke="#101126" stroke-width="5"/>
+<path d="M-6 56L6 64M-6 70L6 78" fill="none" stroke="#ff9e58" stroke-width="3"/>
+<path d="M-16 44V-72L0 -107L16 -72V44Z" fill="url(#code-warrior-metal)" stroke="#101126" stroke-width="5"/>
+<path d="M0 -100L0 38L-12 36V-71Z" fill="#FFFFFF"/>
+<path d="M0 -97L12 -71L0 -61Z" fill="#cbecff"/>
+<path d="M-33 36L33 36L36 48L10 53L0 60L-10 53L-36 48Z" fill="url(#code-warrior-gold)" stroke="#101126" stroke-width="5"/>
+<g transform="translate(0 46) scale(0.58)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#code-warrior-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+<path d="M-12 86H12L15 98L0 107L-15 98Z" fill="url(#code-warrior-gold)" stroke="#101126" stroke-width="4"/>
+</g>
+<g transform="translate(128 111) rotate(46) scale(1.13)">
+<path d="M-9 40H9V96H-9Z" fill="#8b3921" stroke="#101126" stroke-width="5"/>
+<path d="M-6 56L6 64M-6 70L6 78" fill="none" stroke="#ff9e58" stroke-width="3"/>
+<path d="M-16 44V-72L0 -107L16 -72V44Z" fill="url(#code-warrior-metal)" stroke="#101126" stroke-width="5"/>
+<path d="M0 -100L0 38L-12 36V-71Z" fill="#FFFFFF"/>
+<path d="M0 -97L12 -71L0 -61Z" fill="#cbecff"/>
+<path d="M-33 36L33 36L36 48L10 53L0 60L-10 53L-36 48Z" fill="url(#code-warrior-gold)" stroke="#101126" stroke-width="5"/>
+<g transform="translate(0 46) scale(0.58)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#code-warrior-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+<path d="M-12 86H12L15 98L0 107L-15 98Z" fill="url(#code-warrior-gold)" stroke="#101126" stroke-width="4"/>
+</g>
+<g transform="translate(128 60) scale(0.9)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(75 53) scale(0.75)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#code-warrior-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

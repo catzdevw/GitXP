@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Consistency Master" stroke-linejoin="round" stroke-linecap="round">
+<title>Consistency Master</title>
+<desc>A flaming calendar celebrates a coding streak.</desc>
+<defs>
+<linearGradient id="consistency-master-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="consistency-master-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="consistency-master-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="consistency-master-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#ff832c"/><stop offset="33%" stop-color="#cc3615"/><stop offset="67%" stop-color="#64142b"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="consistency-master-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffe77f"/><stop offset="50%" stop-color="#ff832c"/><stop offset="100%" stop-color="#cc3615"/></linearGradient>
+<linearGradient id="consistency-master-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#ff832c"/><stop offset="50%" stop-color="#cc3615"/><stop offset="100%" stop-color="#64142b"/></linearGradient>
+<linearGradient id="consistency-master-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="consistency-master-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="consistency-master-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#consistency-master-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#ff832c"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#cc3615"/>
+<path d="M70 191L60 220" fill="none" stroke="#ffe77f" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#consistency-master-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#ff832c"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#cc3615"/>
+<path d="M70 191L60 220" fill="none" stroke="#ffe77f" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#consistency-master-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#consistency-master-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#ffe77f"/>
+<path d="M88 57h4v4h-4Z" fill="#ffe77f"/>
+<path d="M72 137h5v5h-5Z" fill="#ffe77f"/>
+<path d="M103 161h3v3h-3Z" fill="#ffe77f"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#ffe77f"/>
+<path d="M88 57h4v4h-4Z" fill="#ffe77f"/>
+<path d="M72 137h5v5h-5Z" fill="#ffe77f"/>
+<path d="M103 161h3v3h-3Z" fill="#ffe77f"/>
+</g>
+<path d="M63 66H193V174H63Z" fill="#fff3d9" stroke="#101126" stroke-width="5"/>
+<path d="M63 60H193V95H63Z" fill="url(#consistency-master-ruby)" stroke="#101126" stroke-width="5"/>
+<g transform="translate(0)">
+<path d="M90 77V47" fill="none" stroke="#101126" stroke-width="21"/>
+<path d="M90 77V47" fill="none" stroke="#FFCC46" stroke-width="12"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M90 77V47" fill="none" stroke="#101126" stroke-width="21"/>
+<path d="M90 77V47" fill="none" stroke="#FFCC46" stroke-width="12"/>
+</g>
+<path d="M79 103h20v15H79Z" fill="#ffca87"/>
+<path d="M105 103h20v15H105Z" fill="#ffca87"/>
+<path d="M131 103h20v15H131Z" fill="#ffca87"/>
+<path d="M157 103h20v15H157Z" fill="#ffca87"/>
+<path d="M79 128h20v15H79Z" fill="#ffca87"/>
+<path d="M105 128h20v15H105Z" fill="#ffca87"/>
+<path d="M131 128h20v15H131Z" fill="#ffca87"/>
+<path d="M157 128h20v15H157Z" fill="#ffca87"/>
+<path d="M79 153h20v15H79Z" fill="#ffca87"/>
+<path d="M105 153h20v15H105Z" fill="#ffca87"/>
+<path d="M131 153h20v15H131Z" fill="#ffca87"/>
+<path d="M157 153h20v15H157Z" fill="#ffca87"/>
+<g transform="translate(132 134) scale(1)">
+<path d="M-40 1L-27 -12L-10 4L28 -34L41 -21L-10 30Z" fill="#FFFFFF" stroke="#101126" stroke-width="5"/>
+<path d="M-33 1L-10 22L33 -21" fill="none" stroke="#b2ffe9" stroke-width="4"/>
+</g>
+<g transform="translate(0)">
+<path d="M119 191Q48 182 32 137Q27 122 47 100Q42 124 58 133L68 111Q72 147 90 155Q86 140 97 136Q97 170 119 191Z" fill="url(#consistency-master-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M95 180Q47 161 45 128Q67 157 77 157L71 148Z" fill="#fff4b0"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M119 191Q48 182 32 137Q27 122 47 100Q42 124 58 133L68 111Q72 147 90 155Q86 140 97 136Q97 170 119 191Z" fill="url(#consistency-master-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M95 180Q47 161 45 128Q67 157 77 157L71 148Z" fill="#fff4b0"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#consistency-master-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>
