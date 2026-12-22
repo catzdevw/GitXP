@@ -1,0 +1,117 @@
+{
+  "viewBox": "0 0 256 256",
+  "badges": [
+    {
+      "id": "first-blood",
+      "name": "First Blood",
+      "category": "milestones",
+      "path": "milestones/first-blood.svg",
+      "description": "Pixel Flame celebrates a first eligible commit."
+    },
+    {
+      "id": "code-warrior",
+      "name": "Code Warrior",
+      "category": "milestones",
+      "path": "milestones/code-warrior.svg",
+      "description": "Crossed silver swords celebrate sustained coding work."
+    },
+    {
+      "id": "bug-slayer",
+      "name": "Bug Slayer",
+      "category": "milestones",
+      "path": "milestones/bug-slayer.svg",
+      "description": "A gold blade strikes a scarlet beetle for a bug fix."
+    },
+    {
+      "id": "open-source-hero",
+      "name": "Open Source Hero",
+      "category": "milestones",
+      "path": "milestones/open-source-hero.svg",
+      "description": "A white Git fork spans a globe for an external contribution."
+    },
+    {
+      "id": "night-owl",
+      "name": "Night Owl",
+      "category": "milestones",
+      "path": "milestones/night-owl.svg",
+      "description": "A violet owl under a crescent moon marks late-night work."
+    },
+    {
+      "id": "consistency-master",
+      "name": "Consistency Master",
+      "category": "milestones",
+      "path": "milestones/consistency-master.svg",
+      "description": "A flaming calendar celebrates a coding streak."
+    },
+    {
+      "id": "quality-guardian",
+      "name": "Quality Guardian",
+      "category": "milestones",
+      "path": "milestones/quality-guardian.svg",
+      "description": "A checked elixir celebrates work on tests."
+    },
+    {
+      "id": "architect",
+      "name": "Architect",
+      "category": "milestones",
+      "path": "milestones/architect.svg",
+      "description": "A three-towered citadel marks a skill milestone."
+    },
+    {
+      "id": "frontend-mage",
+      "name": "Frontend Mage",
+      "category": "classes",
+      "path": "classes/frontend-mage.svg",
+      "description": "A violet wizard hat and crystal focus represent frontend skill.",
+      "classId": "frontend-mage"
+    },
+    {
+      "id": "backend-knight",
+      "name": "Backend Knight",
+      "category": "classes",
+      "path": "classes/backend-knight.svg",
+      "description": "A steel visor with glowing eyes represents backend skill.",
+      "classId": "backend-knight"
+    },
+    {
+      "id": "database-golem",
+      "name": "Database Golem",
+      "category": "classes",
+      "path": "classes/database-golem.svg",
+      "description": "A stone guardian with a jade core represents database skill.",
+      "classId": "database-golem"
+    },
+    {
+      "id": "devops-ranger",
+      "name": "DevOps Ranger",
+      "category": "classes",
+      "path": "classes/devops-ranger.svg",
+      "description": "An orange hood and feathered arrow represent DevOps skill.",
+      "classId": "devops-ranger"
+    },
+    {
+      "id": "testing-alchemist",
+      "name": "Testing Alchemist",
+      "category": "classes",
+      "path": "classes/testing-alchemist.svg",
+      "description": "Brass goggles and bubbling vials represent testing skill.",
+      "classId": "testing-alchemist"
+    },
+    {
+      "id": "security-sentinel",
+      "name": "Security Sentinel",
+      "category": "classes",
+      "path": "classes/security-sentinel.svg",
+      "description": "A crimson lock shield represents security skill.",
+      "classId": "security-sentinel"
+    },
+    {
+      "id": "documentation-bard",
+      "name": "Documentation Bard",
+      "category": "classes",
+      "path": "classes/documentation-bard.svg",
+      "description": "A teal quill and open book represent documentation skill.",
+      "classId": "documentation-bard"
+    }
+  ]
+}

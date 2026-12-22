@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Bug Slayer" stroke-linejoin="round" stroke-linecap="round">
+<title>Bug Slayer</title>
+<desc>A gold blade strikes a scarlet beetle for a bug fix.</desc>
+<defs>
+<linearGradient id="bug-slayer-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="bug-slayer-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="bug-slayer-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="bug-slayer-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#f72943"/><stop offset="33%" stop-color="#970c32"/><stop offset="67%" stop-color="#420f29"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="bug-slayer-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#ff978e"/><stop offset="50%" stop-color="#f72943"/><stop offset="100%" stop-color="#970c32"/></linearGradient>
+<linearGradient id="bug-slayer-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#f72943"/><stop offset="50%" stop-color="#970c32"/><stop offset="100%" stop-color="#420f29"/></linearGradient>
+<linearGradient id="bug-slayer-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="bug-slayer-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="bug-slayer-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#bug-slayer-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#f72943"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#970c32"/>
+<path d="M70 191L60 220" fill="none" stroke="#ff978e" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#bug-slayer-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#f72943"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#970c32"/>
+<path d="M70 191L60 220" fill="none" stroke="#ff978e" stroke-width="3"/>
+</g>
+<circle cx="128" cy="111" r="98" fill="url(#bug-slayer-rim)" stroke="#101126" stroke-width="6"/>
+<circle cx="128" cy="111" r="85" fill="url(#bug-slayer-enamel)" stroke="#5b241c" stroke-width="4"/>
+<path d="M37 98A92 92 0 0 1 119 19" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#ff978e"/>
+<path d="M88 57h4v4h-4Z" fill="#ff978e"/>
+<path d="M72 137h5v5h-5Z" fill="#ff978e"/>
+<path d="M103 161h3v3h-3Z" fill="#ff978e"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#ff978e"/>
+<path d="M88 57h4v4h-4Z" fill="#ff978e"/>
+<path d="M72 137h5v5h-5Z" fill="#ff978e"/>
+<path d="M103 161h3v3h-3Z" fill="#ff978e"/>
+</g>
+<g transform="translate(0)">
+<path d="M119 69C82 63 67 43 98 20C53 22 34 61 87 91Z" fill="url(#bug-slayer-ruby)" stroke="#101126" stroke-width="5"/>
+<path d="M67 61Q57 45 79 31" fill="none" stroke="#fff4b0" stroke-width="4"/>
+<path d="M87 107L56 100L30 122L55 117L80 136M85 127L53 147L54 174L67 153L92 151M104 146L83 170L93 191L95 172L121 156" fill="url(#bug-slayer-ruby)" stroke="#101126" stroke-width="5"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M119 69C82 63 67 43 98 20C53 22 34 61 87 91Z" fill="url(#bug-slayer-ruby)" stroke="#101126" stroke-width="5"/>
+<path d="M67 61Q57 45 79 31" fill="none" stroke="#fff4b0" stroke-width="4"/>
+<path d="M87 107L56 100L30 122L55 117L80 136M85 127L53 147L54 174L67 153L92 151M104 146L83 170L93 191L95 172L121 156" fill="url(#bug-slayer-ruby)" stroke="#101126" stroke-width="5"/>
+</g>
+<circle cx="128" cy="125" r="50" fill="url(#bug-slayer-ruby)" stroke="#101126" stroke-width="5"/>
+<path d="M128 110V172" fill="none" stroke="#101126" stroke-width="5"/>
+<path d="M77 102Q78 56 128 57Q179 57 179 102Q166 124 128 124Q90 124 77 102Z" fill="url(#bug-slayer-ruby)" stroke="#101126" stroke-width="5"/>
+<g transform="translate(0)">
+<path d="M90 84L121 98Q96 121 90 84Z" fill="#fff4b0" stroke="#101126" stroke-width="3"/>
+<circle cx="108" cy="99" r="5" fill="#101126"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M90 84L121 98Q96 121 90 84Z" fill="#fff4b0" stroke="#101126" stroke-width="3"/>
+<circle cx="108" cy="99" r="5" fill="#101126"/>
+</g>
+<path d="M95 73L107 68" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M95 139L103 145" fill="none" stroke="#fc7380" stroke-width="4"/>
+<g transform="translate(150 134) rotate(48) scale(0.91)">
+<path d="M-9 40H9V96H-9Z" fill="#8b3921" stroke="#101126" stroke-width="5"/>
+<path d="M-6 56L6 64M-6 70L6 78" fill="none" stroke="#ff9e58" stroke-width="3"/>
+<path d="M-16 44V-72L0 -107L16 -72V44Z" fill="url(#bug-slayer-gold)" stroke="#101126" stroke-width="5"/>
+<path d="M0 -100L0 38L-12 36V-71Z" fill="#fff4b0"/>
+<path d="M0 -97L12 -71L0 -61Z" fill="#FFCC46"/>
+<path d="M-33 36L33 36L36 48L10 53L0 60L-10 53L-36 48Z" fill="url(#bug-slayer-gold)" stroke="#101126" stroke-width="5"/>
+<g transform="translate(0 46) scale(0.58)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#bug-slayer-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+<path d="M-12 86H12L15 98L0 107L-15 98Z" fill="url(#bug-slayer-gold)" stroke="#101126" stroke-width="4"/>
+</g>
+<g transform="translate(174 113) scale(1)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#bug-slayer-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

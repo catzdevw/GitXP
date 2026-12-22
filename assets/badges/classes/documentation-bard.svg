@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Documentation Bard" stroke-linejoin="round" stroke-linecap="round">
+<title>Documentation Bard</title>
+<desc>A teal quill and open book represent documentation skill.</desc>
+<defs>
+<linearGradient id="documentation-bard-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="documentation-bard-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="documentation-bard-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="documentation-bard-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#24dfba"/><stop offset="33%" stop-color="#04798d"/><stop offset="67%" stop-color="#10324c"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="documentation-bard-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#afffeb"/><stop offset="50%" stop-color="#24dfba"/><stop offset="100%" stop-color="#04798d"/></linearGradient>
+<linearGradient id="documentation-bard-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#24dfba"/><stop offset="50%" stop-color="#04798d"/><stop offset="100%" stop-color="#10324c"/></linearGradient>
+<linearGradient id="documentation-bard-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="documentation-bard-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="documentation-bard-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#documentation-bard-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#24dfba"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#04798d"/>
+<path d="M70 191L60 220" fill="none" stroke="#afffeb" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#documentation-bard-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#24dfba"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#04798d"/>
+<path d="M70 191L60 220" fill="none" stroke="#afffeb" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#documentation-bard-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#documentation-bard-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#afffeb"/>
+<path d="M88 57h4v4h-4Z" fill="#afffeb"/>
+<path d="M72 137h5v5h-5Z" fill="#afffeb"/>
+<path d="M103 161h3v3h-3Z" fill="#afffeb"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#afffeb"/>
+<path d="M88 57h4v4h-4Z" fill="#afffeb"/>
+<path d="M72 137h5v5h-5Z" fill="#afffeb"/>
+<path d="M103 161h3v3h-3Z" fill="#afffeb"/>
+</g>
+<path d="M48 90L128 106L208 90V162L128 185L48 162Z" fill="url(#documentation-bard-silk)" stroke="#101126" stroke-width="5"/>
+<path d="M55 79Q101 74 128 98Q155 74 201 79V151Q157 147 128 172Q99 147 55 151Z" fill="url(#documentation-bard-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M61 86Q100 82 128 104Q155 82 195 86V145Q157 141 128 164Q99 141 61 145Z" fill="#fff8d5" stroke="#101126" stroke-width="2"/>
+<path d="M128 103V163M74 101Q94 101 114 112M74 114Q96 114 113 125M74 127L94 130M147 132L181 122" fill="none" stroke="#10324c" stroke-width="4"/>
+<path d="M135 130Q119 102 139 74L146 79L145 60Q172 30 200 26L191 63L174 74L189 72Q177 105 135 130Z" fill="url(#documentation-bard-silk)" stroke="#101126" stroke-width="4"/>
+<path d="M128 141L182 47" fill="none" stroke="#101126" stroke-width="6"/>
+<path d="M128 141L182 47" fill="none" stroke="#FFCC46" stroke-width="3"/>
+<g transform="translate(128 164) scale(0.74)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#documentation-bard-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+<g transform="translate(93 61) scale(0.8)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#documentation-bard-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

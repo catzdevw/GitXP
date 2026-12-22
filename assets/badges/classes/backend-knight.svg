@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Backend Knight" stroke-linejoin="round" stroke-linecap="round">
+<title>Backend Knight</title>
+<desc>A steel visor with glowing eyes represents backend skill.</desc>
+<defs>
+<linearGradient id="backend-knight-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="backend-knight-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="backend-knight-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="backend-knight-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#349eff"/><stop offset="33%" stop-color="#1949bd"/><stop offset="67%" stop-color="#111d58"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="backend-knight-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#93faff"/><stop offset="50%" stop-color="#349eff"/><stop offset="100%" stop-color="#1949bd"/></linearGradient>
+<linearGradient id="backend-knight-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#349eff"/><stop offset="50%" stop-color="#1949bd"/><stop offset="100%" stop-color="#111d58"/></linearGradient>
+<linearGradient id="backend-knight-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="backend-knight-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="backend-knight-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#backend-knight-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#349eff"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#1949bd"/>
+<path d="M70 191L60 220" fill="none" stroke="#93faff" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#backend-knight-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#349eff"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#1949bd"/>
+<path d="M70 191L60 220" fill="none" stroke="#93faff" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#backend-knight-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#backend-knight-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#93faff"/>
+<path d="M88 57h4v4h-4Z" fill="#93faff"/>
+<path d="M72 137h5v5h-5Z" fill="#93faff"/>
+<path d="M103 161h3v3h-3Z" fill="#93faff"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#93faff"/>
+<path d="M88 57h4v4h-4Z" fill="#93faff"/>
+<path d="M72 137h5v5h-5Z" fill="#93faff"/>
+<path d="M103 161h3v3h-3Z" fill="#93faff"/>
+</g>
+<path d="M69 104Q53 13 133 28Q185 29 201 69L176 57L188 78L143 64Z" fill="url(#backend-knight-silk)" stroke="#101126" stroke-width="5"/>
+<path d="M67 122Q59 54 128 54Q197 54 189 122L178 166L128 186L78 166Z" fill="url(#backend-knight-metal)" stroke="#101126" stroke-width="5"/>
+<path d="M71 99L128 114L185 99L174 142L128 163L82 142Z" fill="#101126" stroke="#101126" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M86 117L118 126Q96 149 86 117Z" fill="#93faff"/>
+<path d="M74 99L50 75L57 119L81 140Z" fill="url(#backend-knight-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M82 95Q84 72 111 63L105 88Z" fill="#349eff"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M86 117L118 126Q96 149 86 117Z" fill="#93faff"/>
+<path d="M74 99L50 75L57 119L81 140Z" fill="url(#backend-knight-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M82 95Q84 72 111 63L105 88Z" fill="#349eff"/>
+</g>
+<path d="M90 49Q116 22 162 46L131 36Z" fill="#93faff"/>
+<path d="M128 42L144 56L138 107L128 127L118 107L112 56Z" fill="url(#backend-knight-silk)" stroke="#101126" stroke-width="4"/>
+<path d="M75 126L128 148L181 126L174 165L128 186L82 165Z" fill="url(#backend-knight-silk)" stroke="#101126" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M93 143L95 156M106 149L107 163M119 155V170" fill="none" stroke="#101126" stroke-width="4"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M93 143L95 156M106 149L107 163M119 155V170" fill="none" stroke="#101126" stroke-width="4"/>
+</g>
+<g transform="translate(128 82) scale(0.73)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#backend-knight-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#backend-knight-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

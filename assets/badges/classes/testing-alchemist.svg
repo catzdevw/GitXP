@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Testing Alchemist" stroke-linejoin="round" stroke-linecap="round">
+<title>Testing Alchemist</title>
+<desc>Brass goggles and bubbling vials represent testing skill.</desc>
+<defs>
+<linearGradient id="testing-alchemist-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="testing-alchemist-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="testing-alchemist-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="testing-alchemist-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffcc46"/><stop offset="33%" stop-color="#d57014"/><stop offset="67%" stop-color="#642640"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="testing-alchemist-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff6ad"/><stop offset="50%" stop-color="#ffcc46"/><stop offset="100%" stop-color="#d57014"/></linearGradient>
+<linearGradient id="testing-alchemist-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffcc46"/><stop offset="50%" stop-color="#d57014"/><stop offset="100%" stop-color="#642640"/></linearGradient>
+<linearGradient id="testing-alchemist-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="testing-alchemist-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="testing-alchemist-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#testing-alchemist-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#ffcc46"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#d57014"/>
+<path d="M70 191L60 220" fill="none" stroke="#fff6ad" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#testing-alchemist-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#ffcc46"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#d57014"/>
+<path d="M70 191L60 220" fill="none" stroke="#fff6ad" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#testing-alchemist-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#testing-alchemist-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#fff6ad"/>
+<path d="M88 57h4v4h-4Z" fill="#fff6ad"/>
+<path d="M72 137h5v5h-5Z" fill="#fff6ad"/>
+<path d="M103 161h3v3h-3Z" fill="#fff6ad"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#fff6ad"/>
+<path d="M88 57h4v4h-4Z" fill="#fff6ad"/>
+<path d="M72 137h5v5h-5Z" fill="#fff6ad"/>
+<path d="M103 161h3v3h-3Z" fill="#fff6ad"/>
+</g>
+<g transform="translate(0)">
+<path d="M89 107L62 78L83 45L101 68L113 39L128 70V120Z" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="4"/>
+<circle cx="76" cy="53" r="7" fill="url(#testing-alchemist-glass)" stroke="#101126" stroke-width="2"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M89 107L62 78L83 45L101 68L113 39L128 70V120Z" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="4"/>
+<circle cx="76" cy="53" r="7" fill="url(#testing-alchemist-glass)" stroke="#101126" stroke-width="2"/>
+</g>
+<path d="M58 85H198V141H58Z" fill="url(#testing-alchemist-deep)" stroke="#101126" stroke-width="5"/>
+<g transform="translate(0)">
+<circle cx="96" cy="111" r="40" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="5"/>
+<circle cx="96" cy="111" r="30" fill="#066777" stroke="#101126" stroke-width="4"/>
+<path d="M71 107Q76 81 107 88L76 120Z M84 132L118 98L121 107L96 135Z" fill="#56efcd"/>
+<circle cx="84" cy="98" r="5" fill="#FFFFFF"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<circle cx="96" cy="111" r="40" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="5"/>
+<circle cx="96" cy="111" r="30" fill="#066777" stroke="#101126" stroke-width="4"/>
+<path d="M71 107Q76 81 107 88L76 120Z M84 132L118 98L121 107L96 135Z" fill="#56efcd"/>
+<circle cx="84" cy="98" r="5" fill="#FFFFFF"/>
+</g>
+<g transform="translate(128 112) scale(0.69)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+<g transform="translate(89 166) rotate(-25)">
+<path d="M-8 -19H8V-4L17 11Q17 17 10 17H-10Q-17 17 -17 11L-8 -4Z" fill="url(#testing-alchemist-glass)" stroke="#101126" stroke-width="3"/>
+<path d="M-9 2Q0 -1 9 2L14 12L12 15H-11L-14 12Z" fill="#16d3ae"/>
+<circle cx="-4" cy="7" r="3" fill="#FFFFFF"/>
+<path d="M-11 -23H11V-15H-11Z" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="3"/>
+</g>
+<g transform="translate(167 166) rotate(25)">
+<path d="M-8 -19H8V-4L17 11Q17 17 10 17H-10Q-17 17 -17 11L-8 -4Z" fill="url(#testing-alchemist-glass)" stroke="#101126" stroke-width="3"/>
+<path d="M-9 2Q0 -1 9 2L14 12L12 15H-11L-14 12Z" fill="#16d3ae"/>
+<circle cx="-4" cy="7" r="3" fill="#FFFFFF"/>
+<path d="M-11 -23H11V-15H-11Z" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="3"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#testing-alchemist-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

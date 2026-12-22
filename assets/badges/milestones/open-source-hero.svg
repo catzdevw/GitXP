@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Open Source Hero" stroke-linejoin="round" stroke-linecap="round">
+<title>Open Source Hero</title>
+<desc>A white Git fork spans a globe for an external contribution.</desc>
+<defs>
+<linearGradient id="open-source-hero-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="open-source-hero-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="open-source-hero-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="open-source-hero-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#74db48"/><stop offset="33%" stop-color="#147e55"/><stop offset="67%" stop-color="#073746"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="open-source-hero-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#d7ff85"/><stop offset="50%" stop-color="#74db48"/><stop offset="100%" stop-color="#147e55"/></linearGradient>
+<linearGradient id="open-source-hero-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#74db48"/><stop offset="50%" stop-color="#147e55"/><stop offset="100%" stop-color="#073746"/></linearGradient>
+<linearGradient id="open-source-hero-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="open-source-hero-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="open-source-hero-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#open-source-hero-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#74db48"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#147e55"/>
+<path d="M70 191L60 220" fill="none" stroke="#d7ff85" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#open-source-hero-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#74db48"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#147e55"/>
+<path d="M70 191L60 220" fill="none" stroke="#d7ff85" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#open-source-hero-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#open-source-hero-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#d7ff85"/>
+<path d="M88 57h4v4h-4Z" fill="#d7ff85"/>
+<path d="M72 137h5v5h-5Z" fill="#d7ff85"/>
+<path d="M103 161h3v3h-3Z" fill="#d7ff85"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#d7ff85"/>
+<path d="M88 57h4v4h-4Z" fill="#d7ff85"/>
+<path d="M72 137h5v5h-5Z" fill="#d7ff85"/>
+<path d="M103 161h3v3h-3Z" fill="#d7ff85"/>
+</g>
+<circle cx="128" cy="111" r="77" fill="url(#open-source-hero-glass)" stroke="#101126" stroke-width="5"/>
+<circle cx="128" cy="111" r="74" fill="#088095"/>
+<path d="M56 100Q62 65 92 48L119 43L110 65L89 72L92 93L74 109Z M59 127L82 121L102 141L96 165L83 169Q65 152 59 127Z M139 40L167 50L179 65L159 68L151 90L133 75L141 62L125 56Z M198 94L199 122L181 119L166 157L147 163L149 132L159 112L178 109Z" fill="url(#open-source-hero-silk)" stroke="#073746" stroke-width="2"/>
+<path d="M94 86V107L128 132L162 105V86M128 132V154" fill="none" stroke="#101126" stroke-width="20"/>
+<circle cx="94" cy="86" r="18" fill="#101126"/>
+<circle cx="162" cy="86" r="18" fill="#101126"/>
+<circle cx="128" cy="154" r="18" fill="#101126"/>
+<path d="M94 86V107L128 132L162 105V86M128 132V154" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+<circle cx="94" cy="86" r="13" fill="#FFFFFF"/>
+<circle cx="162" cy="86" r="13" fill="#FFFFFF"/>
+<circle cx="128" cy="154" r="13" fill="#FFFFFF"/>
+<g transform="translate(76 64) scale(0.65)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#open-source-hero-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>

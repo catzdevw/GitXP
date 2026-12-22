@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Security Sentinel" stroke-linejoin="round" stroke-linecap="round">
+<title>Security Sentinel</title>
+<desc>A crimson lock shield represents security skill.</desc>
+<defs>
+<linearGradient id="security-sentinel-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="security-sentinel-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="security-sentinel-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="security-sentinel-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#f72943"/><stop offset="33%" stop-color="#970c32"/><stop offset="67%" stop-color="#420f29"/><stop offset="100%" stop-color="#252144"/></linearGradient>
+<linearGradient id="security-sentinel-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#ff978e"/><stop offset="50%" stop-color="#f72943"/><stop offset="100%" stop-color="#970c32"/></linearGradient>
+<linearGradient id="security-sentinel-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#f72943"/><stop offset="50%" stop-color="#970c32"/><stop offset="100%" stop-color="#420f29"/></linearGradient>
+<linearGradient id="security-sentinel-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="security-sentinel-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="security-sentinel-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#security-sentinel-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#f72943"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#970c32"/>
+<path d="M70 191L60 220" fill="none" stroke="#ff978e" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#security-sentinel-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#f72943"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#970c32"/>
+<path d="M70 191L60 220" fill="none" stroke="#ff978e" stroke-width="3"/>
+</g>
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#security-sentinel-rim)" stroke="#101126" stroke-width="6"/>
+<g transform="translate(16 14) scale(.875)">
+<path d="M128 10Q133 10 139 13L209 52Q219 58 219 70V154Q219 165 208 172L139 211Q128 218 117 211L48 172Q37 165 37 154V70Q37 58 47 52L117 13Q123 10 128 10Z" fill="url(#security-sentinel-enamel)" stroke="#5b241c" stroke-width="4"/>
+</g>
+<path d="M43 105V69Q43 62 50 58L118 20" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M61 86h6v6h-6Z" fill="#ff978e"/>
+<path d="M88 57h4v4h-4Z" fill="#ff978e"/>
+<path d="M72 137h5v5h-5Z" fill="#ff978e"/>
+<path d="M103 161h3v3h-3Z" fill="#ff978e"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M61 86h6v6h-6Z" fill="#ff978e"/>
+<path d="M88 57h4v4h-4Z" fill="#ff978e"/>
+<path d="M72 137h5v5h-5Z" fill="#ff978e"/>
+<path d="M103 161h3v3h-3Z" fill="#ff978e"/>
+</g>
+<g transform="translate(0)">
+<path d="M94 115L42 84L29 40L79 72L68 38L105 65Z" fill="url(#security-sentinel-ruby)" stroke="#101126" stroke-width="5"/>
+<path d="M47 64L83 90L54 83Z" fill="#ff978e"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M94 115L42 84L29 40L79 72L68 38L105 65Z" fill="url(#security-sentinel-ruby)" stroke="#101126" stroke-width="5"/>
+<path d="M47 64L83 90L54 83Z" fill="#ff978e"/>
+</g>
+<path d="M128 39L193 72L184 138Q170 167 128 188Q86 167 72 138L63 72Z" fill="url(#security-sentinel-gold)" stroke="#101126" stroke-width="5"/>
+<path d="M128 53L179 80L173 130Q159 158 128 174Q97 158 83 130L77 80Z" fill="url(#security-sentinel-deep)" stroke="#101126" stroke-width="4"/>
+<path d="M128 59L83 83L89 128L128 165Z" fill="#f72943"/>
+<path d="M106 113V92A22 22 0 0 1 150 92V113" fill="none" stroke="#101126" stroke-width="19"/>
+<path d="M106 113V92A22 22 0 0 1 150 92V113" fill="none" stroke="url(#security-sentinel-metal)" stroke-width="10"/>
+<path d="M96 103H160V139L128 157L96 139Z" fill="url(#security-sentinel-gold)" stroke="#101126" stroke-width="4"/>
+<circle cx="128" cy="121" r="9" fill="#101126"/>
+<path d="M128 126V138" fill="none" stroke="#101126" stroke-width="8"/>
+<g transform="translate(166 87) scale(0.7)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#security-sentinel-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g>
+</svg>
