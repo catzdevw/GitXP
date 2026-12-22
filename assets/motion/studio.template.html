@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitXP · Character motion studio</title>
+<style>
+*{box-sizing:border-box}body{background:#0c0d20;color:#fff;font:16px/1.45 system-ui,sans-serif;margin:0;--accent:#bc89ff}main{width:min(1120px,94vw);margin:auto;padding:26px 0}header,.line,.toolbar,.tiers,.playback{display:flex;align-items:center;gap:12px}header,.line{justify-content:space-between}header{padding:0 0 22px}header svg{width:130px}h1,h2,p{margin:0}h1{font-size:clamp(18px,2.5vw,30px);letter-spacing:-.04em}h2{font-size:clamp(22px,3vw,36px);letter-spacing:-.045em;line-height:1.1}.eyebrow{font:bold 12px/1.6 monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.layout{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid #3b3b5a;border-radius:24px;overflow:hidden;background:#181930}.stage{position:relative;isolation:isolate;display:grid;place-items:center;min-width:0;background:radial-gradient(ellipse at center,var(--wash),transparent 71%),#101126;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;opacity:.34;background:radial-gradient(#9392b4 .85px,transparent 1px) 0 0/26px 26px;z-index:-1}
+.stage:after{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:100%;border:1px dashed var(--accent);opacity:.26;z-index:-1}
+#actor{width:96%;max-width:550px;aspect-ratio:1;position:relative}
+#actor:before{content:"";position:absolute;width:65%;left:17.5%;height:9%;top:82%;border:2px solid var(--accent);background:var(--wash);border-radius:100%;box-shadow:0 0 40px var(--wash);opacity:.65;z-index:-1}
+#actor svg,.thumb svg{width:100%;height:auto;display:block}.panel{padding:clamp(16px,3vw,32px);border-left:1px solid #393953}.line{margin-bottom:13px}.tiers{margin:20px 0 26px;gap:6px}button,select{font:inherit;color:inherit;background:#252744;border:1px solid #414361;border-radius:11px;padding:10px 14px;cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffcc46;outline-offset:2px}button:disabled{opacity:.38;cursor:default}button[aria-pressed=true]{border-color:var(--accent);background:var(--wash)}button small,.muted{display:block;color:#c0c1dc;font-size:13px}button b{font-weight:650}.tiers button{flex:1;padding:9px 1px;font-size:13px}.tiers small{font:12px monospace;margin-bottom:4px}.tiers button[aria-pressed=true] small{color:var(--accent)}
+.actions{display:grid;gap:7px}.actions button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:11px 14px}.actions button[aria-pressed=true] b{color:var(--accent)}.actions small{text-align:right}.playback{margin:22px 0 10px;gap:8px}#play{border:none;background:#ffcc46;color:#101126;font-weight:bold;min-width:84px}select,.playback button{font-size:14px;padding:9px 11px}#time{margin-left:auto;font:13px monospace;color:#d2d4f0}input[type=range]{width:100%;margin:8px 0;accent-color:var(--accent)}.roster{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.thumb{padding:4px 2px 12px;min-width:0;background:#16172e;font-size:14px}.thumb span{display:block;line-height:1.3}.thumb svg{max-width:116px;margin:auto}.section{margin:26px 0 12px}.toolbar{font-size:13px;color:#d0d2ec}.toolbar input{accent-color:#ff701f}.caption{margin-top:20px;color:#b3b5d1;font-size:13px}
+@media(max-width:850px){.layout{grid-template-columns:1fr 1fr}.panel{padding:15px}.roster{grid-template-columns:repeat(4,1fr)}.actions small{font-size:12px}.tiers button{font-size:11px}#time{font-size:11px}}@media(max-width:710px){.layout{display:block}.panel{border:none}.stage{height:min(85vw,390px)}#actor{width:min(85vw,390px)}.roster{gap:6px}.thumb{font-size:11px}header svg{width:98px}.tiers{margin:14px 0}.actions button{padding:9px}.playback{margin-top:14px}}
+</style>
+<main>
+<header><div id="logo"></div><h1>Character motion studio</h1></header>
+<div class="layout">
+<div class="stage"><div id="actor"></div></div>
+<section class="panel">
+<div class="line"><span class="eyebrow" id="rank"></span><span class="muted" id="index"></span></div>
+<h2 id="title"></h2><div id="tiers" class="tiers" aria-label="Evolution form"></div>
+<div class="line"><span class="eyebrow">Animation</span><label class="toolbar"><input type="checkbox" id="loop" checked>Loop</label></div>
+<div class="actions" id="actions"></div>
+<div class="playback"><button id="play">Pause</button><button id="reset">Replay</button>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select><span id="time"></span></div>
+<input id="seek" type="range" aria-label="Animation position" min="0" max="1000" value="0">
+</section></div>
+<div class="line section"><span class="eyebrow">Class roster</span><span class="muted">7 classes · 28 forms</span></div>
+<div class="roster" id="roster"></div>
+<p class="caption">Select a class, form and action. Drag the timeline to inspect any pose. Evolution previews the next form without changing your selection.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+/* ENGINE */
+const rigs=/* ROSTER */;
+const $=key=>document.getElementById(key);
+const ids=Object.keys(classes),levels=[1,10,25,50];
+const words=s=>s.replace(/(^|-)([a-z])/g,(_,p,x)=>(p?' ':'')+x.toUpperCase());
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let selected=0,tier=0,act='magic',elapsed=reduced.matches?1:0,playing=!reduced.matches,last=0;
+$('logo').innerHTML=/* LOGO */;
+function pick(node,i){
+ Array.from(node.children).forEach((button,n)=>button.setAttribute('aria-pressed',String(i===n)));
+}
+function control(where,body,onClick){
+ const button=document.createElement('button');
+ button.innerHTML=body;button.onclick=onClick;$(where).append(button);return button;
+}
+function paint(){
+ const d=durations[act];
+ $('actor').innerHTML=frame(rigs,ids[selected],tier,act,elapsed);
+ $('seek').value=String(Math.round(1000*elapsed/d));
+ $('time').textContent=elapsed.toFixed(2)+' / '+d.toFixed(1)+'s';
+ $('play').textContent=playing?'Pause':'Play';
+}
+function refresh(){
+ const id=ids[selected], [color,spellName]=classes[id];
+ document.body.style.setProperty('--accent',color);
+ document.body.style.setProperty('--wash',color+'30');
+ $('rank').textContent=words(tiers[tier])+' · Level '+levels[tier];
+ $('index').textContent='Class 0'+(selected+1)+' / 07';
+ $('title').textContent=words(id);
+ $('roster').replaceChildren();$('tiers').replaceChildren();$('actions').replaceChildren();
+ ids.forEach((key,i)=>{
+   const label=words(key).split(' ').map(s=>'<span>'+s+'</span>').join('');
+   control('roster',frame(rigs,key,tier,'idle',0,'thumb'+i)+label,()=>{selected=i;refresh();$('roster').children[i].focus({preventScroll:true})}).className='thumb';
+ });
+ tiers.forEach((key,i)=>control('tiers','<small>LV '+levels[i]+'</small>'+words(key),()=>{
+   tier=i;if(tier===3&&act==='evolve')act='idle';elapsed=0;refresh();$('tiers').children[i].focus({preventScroll:true});
+ }));
+ const copy={idle:['Idle','Breath & stance'],magic:['Class magic',spellName],xp:['Collect XP','Crystal rush'],level:['Level up','Crown & confetti'],evolve:['Evolve',tier===3?'Final form':'To '+words(tiers[tier+1])]};
+ Object.keys(copy).forEach((key,i)=>{
+  const [label,note]=copy[key];
+  const b=control('actions','<b>'+label+'</b><small>'+note+'</small>',()=>{
+    act=key;elapsed=0;playing=true;last=0;pick($('actions'),i);paint();
+  });
+  b.disabled=key==='evolve'&&tier===3;
+ });
+ pick($('roster'),selected);pick($('tiers'),tier);pick($('actions'),Object.keys(copy).indexOf(act));
+ paint();
+}
+$('seek').oninput=()=>{playing=false;elapsed=$('seek').valueAsNumber*durations[act]/1000;paint()};
+$('play').onclick=()=>{if(elapsed>=durations[act])elapsed=0;playing=!playing;last=0;paint()};
+$('reset').onclick=()=>{elapsed=0;playing=true;last=0;paint()};
+document.addEventListener('visibilitychange',()=>{last=0});
+function tick(now){
+ if(playing&&!document.hidden){
+   if(!last)last=now;
+   if(now-last>=32){
+     elapsed+=(now-last)*Number($('speed').value)/1000;
+     last=now;
+     if(elapsed>=durations[act]){
+       if($('loop').checked)elapsed%=durations[act];
+       else{elapsed=durations[act];playing=false}
+     }
+     paint();
+   }
+ }
+ requestAnimationFrame(tick);
+}
+refresh();requestAnimationFrame(tick);
+})();
+</script>
+</html>
