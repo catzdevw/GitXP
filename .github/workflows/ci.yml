@@ -1,0 +1,46 @@
+name: GitXP CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitxp-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Generate per-run credentials and validate Compose
+        run: |
+          node scripts/setup.mjs
+          docker compose config --quiet
+      - name: Frozen install, lint, type checks, asset tests and production build
+        run: docker compose build api
+      - name: Start PostgreSQL, apply migrations and wait for both services
+        run: docker compose up --no-build --wait --wait-timeout 150
+      - name: Reapply migrations and run database contracts
+        run: |
+          docker compose run --rm --no-deps --entrypoint bash migrate -ec '
+            bash db/migrate.sh
+            psql -X -v ON_ERROR_STOP=1 -f db/tests/contract.sql
+            bash db/tests/race.sh
+          '
+      - name: Test the API with isolated sessions
+        run: GITXP_TEST_MODE=compose node tests/integration.mjs
+      - name: Show service state on failure
+        if: failure()
+        run: docker compose ps --all && docker compose logs --tail=60 api worker
+      - name: Remove ephemeral CI volumes
+        if: always()
+        run: docker compose down --volumes --remove-orphans

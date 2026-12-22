@@ -1,0 +1,93 @@
+import { type Character, levelProgress, skills, tiers } from "@gitxp/domain";
+import { and, eq, sql } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
+import pg from "pg";
+import { catalog, equipment, grants, players, snapshots } from "./schema.js";
+
+export function connect(service: "api" | "worker") {
+  const password = process.env[service === "api" ? "API_DB_PASSWORD" : "WORKER_DB_PASSWORD"];
+  if (!password) throw new Error("Missing service database password");
+  const pool = new pg.Pool({
+    host: process.env.DB_HOST ?? "127.0.0.1",
+    port: Number(process.env.DB_PORT ?? 5432),
+    database: process.env.DB_NAME ?? "gitxp",
+    user: `gitxp_${service}`,
+    password,
+    max: service === "api" ? 6 : 2,
+    connectionTimeoutMillis: 2500,
+    statement_timeout: 4000,
+    application_name: `gitxp-${service}`,
+  });
+  pool.on("error", () => console.error("Database connection interrupted"));
+  const db = drizzle(pool);
+  async function ready() {
+    const result = await db.select().from(catalog).orderBy(catalog.skillId);
+    if (
+      result.length !== skills.length ||
+      skills.some(
+        ([code, id], i) =>
+          result[i]?.code !== code || result[i]?.classId !== id || result[i]?.skillId !== i + 1,
+      )
+    ) {
+      throw new Error("Unexpected skill catalog");
+    }
+  }
+  async function roster(token: string): Promise<Character[] | null> {
+    if (service !== "api") throw new Error("API connection required");
+    return db.transaction(
+      async (tx) => {
+        // The session value is bound, transaction-local, and never a caller-provided player ID.
+        await tx.execute(sql`select set_config('gitxp.session', ${token}, true)`);
+        const [owner] = await tx
+          .select({
+            id: players.playerId,
+            version: players.activeVersion,
+            balances: snapshots.balances,
+          })
+          .from(players)
+          .leftJoin(
+            snapshots,
+            and(
+              eq(players.playerId, snapshots.playerId),
+              eq(players.activeVersion, snapshots.version),
+            ),
+          )
+          .where(sql`${players.playerId}=gitxp.session_player()`);
+        if (!owner) return null;
+        if (owner.version !== null && owner.balances?.length !== 8)
+          throw new Error("Missing active balances");
+        const rows = await tx
+          .select({
+            skillId: equipment.skillId,
+            equipped: equipment.tier,
+            revision: equipment.revision,
+            tier: grants.tier,
+          })
+          .from(equipment)
+          .innerJoin(
+            grants,
+            and(eq(grants.playerId, equipment.playerId), eq(grants.skillId, equipment.skillId)),
+          )
+          .where(eq(equipment.playerId, owner.id));
+        return skills.map(([skill, classId], i) => {
+          const slot = rows.filter((r) => r.skillId === i + 1);
+          const first = slot[0];
+          const unlocked = tiers.filter((t) => slot.some((r) => r.tier === t));
+          const equipped = unlocked.find((t) => t === first?.equipped);
+          if (!first || !equipped || slot.length !== unlocked.length)
+            throw new Error("Invalid wardrobe");
+          return {
+            classId,
+            skill,
+            equipped,
+            unlocked,
+            progress: levelProgress(owner.balances?.[i] ?? 0),
+            wardrobeRevision: String(first.revision),
+          };
+        });
+      },
+      { isolationLevel: "repeatable read", accessMode: "read only" },
+    );
+  }
+  return { ready, roster, close: () => pool.end() };
+}

@@ -1,0 +1,77 @@
+name: gitxp
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: gitxp
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?Run node scripts/setup.mjs}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/bootstrap.sql:/docker-entrypoint-initdb.d/00-bootstrap.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "gitxp"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: postgres:17-bookworm
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /workspace
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: gitxp
+      PGPASSWORD: ${DB_ADMIN_PASSWORD:?Run node scripts/setup.mjs}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Run node scripts/setup.mjs}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Run node scripts/setup.mjs}
+    volumes:
+      - ./db:/workspace/db:ro
+      - ./ops:/workspace/ops:ro
+    entrypoint: ["bash", "ops/prepare.sh"]
+
+  api:
+    image: gitxp-local:foundation
+    build: .
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DB_HOST: db
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Run node scripts/setup.mjs}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    init: true
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+
+  worker:
+    image: gitxp-local:foundation
+    pull_policy: never
+    command: ["node", "apps/worker/dist/main.js"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DB_HOST: db
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Run node scripts/setup.mjs}
+    healthcheck:
+      test: ["CMD", "node", "apps/worker/dist/health.js"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    init: true
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  pgdata:
