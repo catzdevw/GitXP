@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="DevOps" stroke-linejoin="round" stroke-linecap="round">
+<title>DevOps</title>
+<desc>An orange arrow forms an infinity loop.</desc>
+<defs>
+<linearGradient id="gxp-skills-devops-ranger-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-skills-devops-ranger-fire" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFCC46"/><stop offset="50%" stop-color="#FF701F"/><stop offset="100%" stop-color="#CA2109"/></linearGradient>
+</defs>
+<g transform="translate(16 16) scale(.875)">
+<path d="M128 125C99 88 92 74 65 74C-4 74 1 184 66 181C114 179 146 74 191 74C253 74 253 183 189 182Q168 181 149 155" fill="none" stroke-width="42" stroke="#101126"/>
+<path d="M128 125C99 88 92 74 65 74C-4 74 1 184 66 181C114 179 146 74 191 74C253 74 253 183 189 182Q168 181 149 155" fill="none" stroke-width="25" stroke="url(#gxp-skills-devops-ranger-fire)"/>
+<path d="M177 142L126 129L136 181Z" fill="url(#gxp-skills-devops-ranger-gold)" stroke-width="6" stroke="#101126"/>
+</g>
+</svg>

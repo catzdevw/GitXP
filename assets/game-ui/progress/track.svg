@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 32" role="img" aria-label="Progress track" stroke-linejoin="round" stroke-linecap="round">
+<title>Progress track</title>
+<desc>A midnight capsule with a recessed channel.</desc>
+<rect x="2" y="2" width="316" height="28" rx="14" fill="#101126" stroke-width="3" stroke="#7982AC"/>
+<rect x="10" y="8" width="300" height="16" rx="8" fill="#373955"/>
+<rect x="15" y="9" width="290" height="3" rx="1" fill="#292A49"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="XP cluster" stroke-linejoin="round" stroke-linecap="round">
+<title>XP cluster</title>
+<desc>Three orange crystals radiating gold sparks.</desc>
+<defs>
+<linearGradient id="gxp-crystals-cluster-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+</defs>
+<rect x="24" y="106" width="11" height="11" rx="0" fill="#FF701F"/>
+<rect x="53" y="47" width="9" height="9" rx="0" fill="#FFCC46"/>
+<rect x="35" y="171" width="7" height="7" rx="0" fill="#FFCC46"/>
+<rect x="202" y="39" width="8" height="8" rx="0" fill="#FF701F"/>
+<rect x="221" y="95" width="12" height="12" rx="0" fill="#FFCC46"/>
+<rect x="206" y="188" width="8" height="8" rx="0" fill="#FF701F"/>
+<g transform="translate(0)">
+<path d="M90 101L26 49L80 111Z M110 89L81 15L96 92Z" fill="url(#gxp-crystals-cluster-gold)"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M90 101L26 49L80 111Z M110 89L81 15L96 92Z" fill="url(#gxp-crystals-cluster-gold)"/>
+</g>
+<g transform="translate(128 99) rotate(0) scale(0.86)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(58 163) rotate(-18) scale(0.48)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(198 163) rotate(18) scale(0.48)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(128 213) scale(1.1)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFCC46"/>
+</g>
+</svg>

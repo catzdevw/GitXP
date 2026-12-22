@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Frontend" stroke-linejoin="round" stroke-linecap="round">
+<title>Frontend</title>
+<desc>A violet browser window with code brackets.</desc>
+<defs>
+<linearGradient id="gxp-skills-frontend-mage-violet" x2="16%" y2="100%"><stop offset="0%" stop-color="#FAD0FF"/><stop offset="33%" stop-color="#BD69FF"/><stop offset="67%" stop-color="#5944BD"/><stop offset="100%" stop-color="#301355"/></linearGradient>
+</defs>
+<rect x="25" y="42" width="206" height="168" rx="20" fill="url(#gxp-skills-frontend-mage-violet)" stroke-width="9" stroke="#101126"/>
+<rect x="36" y="85" width="184" height="113" rx="10" fill="#272048" stroke-width="6" stroke="#101126"/>
+<circle cx="53" cy="65" r="6" fill="#FFFFFF"/>
+<circle cx="77" cy="65" r="6" fill="#FFFFFF"/>
+<circle cx="101" cy="65" r="6" fill="#FFFFFF"/>
+<path d="M94 111L57 142L94 172M162 111L199 142L162 172M139 107L116 178" fill="none" stroke-width="14" stroke="#E5C2FF"/>
+</svg>

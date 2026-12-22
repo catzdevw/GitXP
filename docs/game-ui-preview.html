@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitXP • Asset preview</title>
+<style>
+*{box-sizing:border-box}body{background:#101126;color:#fff;font:16px/1.5 system-ui;margin:0 auto;padding:28px 4%;max-width:1160px}header,section>div{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(21px,4vw,34px);letter-spacing:-.04em;margin:0}h2{font-size:19px;margin:0}p{color:#c6c7e5;font-size:14px}section{margin:20px auto;background:#1b1d38;border-radius:20px;padding:22px}output{color:#ffcc46;font-weight:bold;font-variant-numeric:tabular-nums}input{accent-color:#ff701f;width:min(35vw,340px)}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}figure{margin:0;text-align:center;min-width:0}figcaption{font-size:14px}.stage{aspect-ratio:1;position:relative;max-width:190px;margin:auto}.layer{position:absolute;width:100%;inset:0}.portrait,.reward{position:absolute;inset:25%;width:50%}.reward{inset:30%;width:40%}.track{position:relative;aspect-ratio:10;background:url(../assets/game-ui/progress/track.svg) center / 100% 100%}.channel{position:absolute;left:3.125%;width:93.75%;height:50%;top:25%;overflow:hidden;border-radius:999px}.channel img{width:100%;display:block;clip-path:inset(0 var(--cut,28%) 0 0)}.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:16px}.meters figure{width:100%;text-align:left}.meters figcaption{margin-bottom:7px}.test{display:flex;align-items:center;gap:8px}button{background:#ffcc46;color:#101126;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}body.light{background:#f5f5fc;color:#101126}.light section{background:white}.light p{color:#363652}.light output{color:#b63d08}@media(max-width:660px){.row{grid-template-columns:repeat(2,1fr)}.meters{grid-template-columns:1fr}section>div{flex-wrap:wrap}section{padding:16px}button{font-size:13px}}
+</style>
+<header><h1>GitXP · Asset preview</h1><button id="mode">Light background</button></header>
+<section><h2>Character frames</h2><div class="row" id="frames"></div></section>
+<section><div><h2>Progress bars</h2><label class="test"><input aria-label="Preview percentage" type="range" value="72" id="pct" min="0" max="100"><output id="amount" for="pct">72%</output></label></div><div id="bars" class="meters"></div></section>
+<section><h2>Reward effects</h2><div class="row" id="effects"></div></section>
+<p>Preview values are illustrative. This page uses only local assets.</p>
+<script>
+const $=id=>document.getElementById(id),root='../assets/game-ui/';
+const picture=(path,cl)=>'<img class="'+cl+'" alt="" src="'+path+'.svg">';
+function show(group,layer,inner,style,title){
+ $(group).insertAdjacentHTML('beforeend','<figure><div class="stage">'+picture(root+group+'/'+layer,'layer')+picture(inner,style)+'</div><figcaption>'+title+'</figcaption></figure>');
+}
+['initiate','adept','ascendant','mythic'].forEach((tier,i)=>show('frames',tier,'../assets/characters/'+['frontend-mage','backend-knight','database-golem','documentation-bard'][i]+'/'+tier,'portrait',['Initiate','Adept','Ascendant','Mythic'][i]));
+['burst','orbit','confetti','ascent'].forEach((v,i)=>show('effects',v,root+['crystals/shard','inventory/chest','inventory/gift','crystals/winged'][i],'reward',['XP burst','Crystal orbit','Pixel confetti','Level ascent'][i]));
+['xp','skill','streak'].forEach((key,i)=>$('bars').insertAdjacentHTML('beforeend','<figure><figcaption>'+['XP','Skill','Streak'][i]+'</figcaption><div class="track"><div class="channel">'+picture(root+'progress/'+key,'fill')+'</div></div></figure>'));
+$('pct').oninput=()=>{let v=$('pct').valueAsNumber; $('amount').value=v+'%';$('bars').style.setProperty('--cut',(100-v)+'%')};
+$('mode').onclick=()=>{$('mode').textContent=document.body.classList.toggle('light')?'Dark background':'Light background'};
+</script></html>

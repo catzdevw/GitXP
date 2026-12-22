@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Documentation" stroke-linejoin="round" stroke-linecap="round">
+<title>Documentation</title>
+<desc>An open book with teal lines.</desc>
+<defs>
+<linearGradient id="gxp-skills-documentation-bard-teal" x2="16%" y2="100%"><stop offset="0%" stop-color="#C4FFF9"/><stop offset="50%" stop-color="#33DEC9"/><stop offset="100%" stop-color="#007189"/></linearGradient>
+</defs>
+<path d="M21 55L128 78L235 55V202L128 224L21 202Z" fill="url(#gxp-skills-documentation-bard-teal)" stroke-width="8" stroke="#101126"/>
+<path d="M34 42Q88 33 128 63Q168 33 222 42V179Q172 174 128 202Q84 174 34 179Z" fill="#D3FFF2" stroke-width="7" stroke="#101126"/>
+<path d="M128 64V198M56 77L104 89M56 110L104 122M56 142L89 150M153 89L199 77M153 122L199 110M153 152L177 146" fill="none" stroke-width="9" stroke="#097675"/>
+</svg>

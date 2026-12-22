@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Initiate frame" stroke-linejoin="round" stroke-linecap="round">
+<title>Initiate frame</title>
+<desc>Faceted silver around a transparent portrait opening.</desc>
+<defs>
+<linearGradient id="gxp-frames-initiate-steel" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#DDEAFF"/><stop offset="67%" stop-color="#A4B3DC"/><stop offset="100%" stop-color="#58608A"/></linearGradient>
+</defs>
+<circle cx="128" cy="128" r="88" fill="none" stroke-width="22" stroke="#101126"/>
+<circle cx="128" cy="128" r="88" fill="none" stroke-width="14" stroke="url(#gxp-frames-initiate-steel)"/>
+<circle cx="128" cy="128" r="82" fill="none" stroke-width="2" stroke="#FFFFFF"/>
+<path d="M43 128A85 85 0 0 1 126 43M213 128A85 85 0 0 0 192 73" fill="none" stroke-width="2.6" stroke="#FFFFFF"/>
+<g transform="rotate(0 128 128)">
+<g transform="translate(128 36) rotate(0) scale(0.145)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#E6EEFF" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#B4C8EE"/>
+<path d="M0 94L-77 0H0Z" fill="#727BAD"/>
+<path d="M0 94L77 0H0Z" fill="#43436F"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFFFFF"/>
+<path d="M0 -88L0 0H51Z" fill="#E6EEFF"/>
+<path d="M-47 0L0 85L0 0Z" fill="#B4C8EE"/>
+<path d="M0 0L0 85L51 0Z" fill="#727BAD"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFFFFF"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#B4C8EE"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+<g transform="rotate(90 128 128)">
+<g transform="translate(128 36) rotate(0) scale(0.145)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#E6EEFF" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#B4C8EE"/>
+<path d="M0 94L-77 0H0Z" fill="#727BAD"/>
+<path d="M0 94L77 0H0Z" fill="#43436F"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFFFFF"/>
+<path d="M0 -88L0 0H51Z" fill="#E6EEFF"/>
+<path d="M-47 0L0 85L0 0Z" fill="#B4C8EE"/>
+<path d="M0 0L0 85L51 0Z" fill="#727BAD"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFFFFF"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#B4C8EE"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+<g transform="rotate(180 128 128)">
+<g transform="translate(128 36) rotate(0) scale(0.145)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#E6EEFF" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#B4C8EE"/>
+<path d="M0 94L-77 0H0Z" fill="#727BAD"/>
+<path d="M0 94L77 0H0Z" fill="#43436F"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFFFFF"/>
+<path d="M0 -88L0 0H51Z" fill="#E6EEFF"/>
+<path d="M-47 0L0 85L0 0Z" fill="#B4C8EE"/>
+<path d="M0 0L0 85L51 0Z" fill="#727BAD"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFFFFF"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#B4C8EE"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+<g transform="rotate(270 128 128)">
+<g transform="translate(128 36) rotate(0) scale(0.145)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#E6EEFF" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#B4C8EE"/>
+<path d="M0 94L-77 0H0Z" fill="#727BAD"/>
+<path d="M0 94L77 0H0Z" fill="#43436F"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFFFFF"/>
+<path d="M0 -88L0 0H51Z" fill="#E6EEFF"/>
+<path d="M-47 0L0 85L0 0Z" fill="#B4C8EE"/>
+<path d="M0 0L0 85L51 0Z" fill="#727BAD"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFFFFF"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#B4C8EE"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+</svg>

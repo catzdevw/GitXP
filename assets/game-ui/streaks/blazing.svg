@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Blazing streak" stroke-linejoin="round" stroke-linecap="round">
+<title>Blazing streak</title>
+<desc>Pixel Flame flanked by fire.</desc>
+<defs>
+<linearGradient id="gxp-streaks-blazing-fire" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFCC46"/><stop offset="50%" stop-color="#FF701F"/><stop offset="100%" stop-color="#CA2109"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M95 222Q20 217 19 138L45 159Q22 104 56 67Q50 111 73 130L97 176Z" fill="url(#gxp-streaks-blazing-fire)" stroke-width="4" stroke="#101126"/>
+<path d="M40 171L65 186L54 147L86 210Q60 209 40 171Z" fill="#FFF5AC"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M95 222Q20 217 19 138L45 159Q22 104 56 67Q50 111 73 130L97 176Z" fill="url(#gxp-streaks-blazing-fire)" stroke-width="4" stroke="#101126"/>
+<path d="M40 171L65 186L54 147L86 210Q60 209 40 171Z" fill="#FFF5AC"/>
+</g>
+<g transform="translate(62 44) scale(5.5)">
+
+<path fill="#FF701F" fill-rule="evenodd" d="M18 0h2v2h-2zM21 5h3v3h-3zM11 3h4v2h2v6h2V9h2v3h2v4h1v7h-2v3h-2v2h-3v2H7v-2H4v-2H2v-3H0v-7h2v-3h2v-3h2V9h2v3h2V9h3V5h-2Z"/>
+<path fill="#FFCC46" fill-rule="evenodd" d="M8 13h2v2h4v-2h2v2h2v2h2v7h-2v2H6v-2H4v-7h2v-2h2Z"/>
+<path fill="#101126" fill-rule="evenodd" d="M8 18h2v5H8zM14 18h2v5h-2z"/>
+
+</g>
+</svg>
