@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="database-golem-initiate-title database-golem-initiate-desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="database-golem-initiate-title">Database Golem · Initiate</title>
+<desc id="database-golem-initiate-desc">A jade guardian with a crystal brow and massive stone gauntlets. Level 1.</desc>
+<defs>
+<linearGradient id="database-golem-initiate-m" x2="25%" y2="100%"><stop offset="0%" stop-color="#d8ffb2"/><stop offset="33%" stop-color="#80db88"/><stop offset="67%" stop-color="#358767"/><stop offset="100%" stop-color="#184744"/></linearGradient>
+<linearGradient id="database-golem-initiate-v" x2="25%" y2="100%"><stop offset="0%" stop-color="#80db88"/><stop offset="50%" stop-color="#358767"/><stop offset="100%" stop-color="#184744"/></linearGradient>
+<linearGradient id="database-golem-initiate-g" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffac0"/><stop offset="50%" stop-color="#ffc854"/><stop offset="100%" stop-color="#ac502d"/></linearGradient>
+<linearGradient id="database-golem-initiate-s" x2="25%" y2="100%"><stop offset="0%" stop-color="#f4ffff"/><stop offset="50%" stop-color="#99b8dc"/><stop offset="100%" stop-color="#43547c"/></linearGradient>
+<linearGradient id="database-golem-initiate-l" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffbea"/><stop offset="50%" stop-color="#c6ff51"/><stop offset="100%" stop-color="#80db88"/></linearGradient>
+<linearGradient id="database-golem-initiate-f" x2="25%" y2="100%"><stop offset="0%" stop-color="#fff0cb"/><stop offset="50%" stop-color="#ffcb96"/><stop offset="100%" stop-color="#d97462"/></linearGradient>
+<linearGradient id="database-golem-initiate-hair" x2="25%" y2="100%"><stop offset="0%" stop-color="#263b39"/><stop offset="50%" stop-color="#263b39"/><stop offset="100%" stop-color="#16182f"/></linearGradient>
+<linearGradient id="database-golem-initiate-boot" x2="25%" y2="100%"><stop offset="0%" stop-color="#535575"/><stop offset="50%" stop-color="#282743"/><stop offset="100%" stop-color="#17182e"/></linearGradient>
+</defs>
+<ellipse cx="125" cy="230" rx="83" ry="9" fill="#16182f" opacity="0.17"/>
+<path d="M99 116Q63 130 52 166T19 202Q43 204 51 198L43 211Q67 214 86 205Q123 227 181 206L201 214L197 200L222 204Q186 182 176 133L147 118Z" fill="url(#database-golem-initiate-v)" stroke="#16182f" stroke-width="4"/>
+<path d="M88 137Q66 180 39 197L63 192L55 205Q76 201 101 178L146 184L189 203L183 191L204 198L158 139Z" fill="#184744"/>
+<g transform="translate(0)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#database-golem-initiate-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#database-golem-initiate-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#184744" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="#71627a" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#database-golem-initiate-s)" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#database-golem-initiate-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#database-golem-initiate-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#184744" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="#71627a" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#database-golem-initiate-s)" stroke-width="2"/>
+</g>
+<path d="M94 123L153 121L160 159L177 186L151 195L124 211L100 193L73 188L91 154Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M95 146L107 164L89 184L108 180L123 205L150 185L167 184L150 148Z" fill="#184744"/>
+<path d="M101 132L124 150L149 131L145 171L124 198L102 171Z" fill="url(#database-golem-initiate-v)" stroke="#16182f" stroke-width="2.5"/>
+<path d="M109 140L124 156L139 140M113 177L124 190L135 177" fill="none" stroke="url(#database-golem-initiate-s)" stroke-width="2.4"/>
+<path d="M89 161Q122 168 157 160L160 172Q125 182 87 172Z" fill="url(#database-golem-initiate-boot)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#database-golem-initiate-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#80db88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#database-golem-initiate-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#database-golem-initiate-s)" stroke-width="2.6"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#database-golem-initiate-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#database-golem-initiate-s)" stroke-width="2.6"/>
+</g>
+<g transform="translate(0)">
+<path d="M79 199L108 200L116 217L113 229L65 229L60 218L67 208Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="3.4"/>
+<path d="M64 217L82 207H106L110 217L95 214L83 217L78 226L77 217Z" fill="#d8ffb2"/>
+<path d="M83 217L80 228M97 216V226" fill="none" stroke="#16182f" stroke-width="2.2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M79 199L108 200L116 217L113 229L65 229L60 218L67 208Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="3.4"/>
+<path d="M64 217L82 207H106L110 217L95 214L83 217L78 226L77 217Z" fill="#d8ffb2"/>
+<path d="M83 217L80 228M97 216V226" fill="none" stroke="#16182f" stroke-width="2.2"/>
+</g>
+<path d="M81 140L122 133L165 140L151 178L124 201L93 180Z" fill="#184744" stroke="#16182f" stroke-width="3"/>
+<g transform="translate(124 143)">
+<path d="M-28 0Q0 11 28 0L25 9Q0 19 -25 9Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="2.1"/>
+</g>
+<g transform="translate(124 154)">
+<path d="M-28 0Q0 11 28 0L25 9Q0 19 -25 9Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="2.1"/>
+</g>
+<g transform="translate(124 165)">
+<path d="M-28 0Q0 11 28 0L25 9Q0 19 -25 9Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="2.1"/>
+</g>
+<path d="M108 164l16 -19 16 19 -16 19Z" fill="url(#database-golem-initiate-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M111 164l13 -16 13 16 -13 16Z" fill="#c6ff51" stroke="#16182f" stroke-width="1.5"/>
+<path d="M112 164l12 -15v15Z" fill="#fffbea" opacity="0.85"/>
+<path d="M72 111L67 70L82 42L110 34L122 40L145 33L170 48L182 75L173 110L147 131L97 130Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M70 72L91 50L112 44L99 64L116 80L84 86Z M129 44L145 37L167 51L154 53L152 69Z" fill="#d8ffb2"/>
+<path d="M80 78L104 73L125 85L144 73L170 78L160 110L133 121L103 115Z" fill="#184744" stroke="#16182f" stroke-width="3"/>
+<path d="M85 82L114 89L108 99L96 98Z M165 82L135 89L141 99L153 98Z" fill="#c6ff51" stroke="#16182f" stroke-width="1.8"/>
+<path d="M77 96L102 109L124 103L148 109L173 96L161 121L136 134L108 134L87 119Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M105 114L124 111L143 114L125 119Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M112 63l12 -17 12 17 -12 17Z" fill="url(#database-golem-initiate-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M115 63l9 -14 9 14 -9 14Z" fill="#c6ff51" stroke="#16182f" stroke-width="1.5"/>
+<path d="M116 63l8 -13v13Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M84 134L58 113L30 121L21 153L44 178L76 166Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M26 146L35 124L56 117L73 133L48 131Z" fill="#d8ffb2"/>
+<path d="M28 158L50 147L76 163L73 187L56 201L25 191L17 171Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M24 173L36 160L59 156L50 168L56 182L44 195M39 170L31 189M63 168L56 190" fill="none" stroke="#16182f" stroke-width="2.6"/>
+<path d="M43 139L52 130L63 141L54 147Z" fill="#c6ff51" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M84 134L58 113L30 121L21 153L44 178L76 166Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M26 146L35 124L56 117L73 133L48 131Z" fill="#d8ffb2"/>
+<path d="M28 158L50 147L76 163L73 187L56 201L25 191L17 171Z" fill="url(#database-golem-initiate-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M24 173L36 160L59 156L50 168L56 182L44 195M39 170L31 189M63 168L56 190" fill="none" stroke="#16182f" stroke-width="2.6"/>
+<path d="M43 139L52 130L63 141L54 147Z" fill="#c6ff51" stroke="#16182f" stroke-width="2"/>
+</g>
+</svg>

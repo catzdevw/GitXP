@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="backend-knight-adept-title backend-knight-adept-desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="backend-knight-adept-title">Backend Knight · Adept</title>
+<desc id="backend-knight-adept-desc">A blue steel knight with a plumed helm and checkmark shield, with a gilded class insignia. Level 10.</desc>
+<defs>
+<linearGradient id="backend-knight-adept-m" x2="25%" y2="100%"><stop offset="0%" stop-color="#c1edff"/><stop offset="33%" stop-color="#54b3fd"/><stop offset="67%" stop-color="#2762ae"/><stop offset="100%" stop-color="#183366"/></linearGradient>
+<linearGradient id="backend-knight-adept-v" x2="25%" y2="100%"><stop offset="0%" stop-color="#54b3fd"/><stop offset="50%" stop-color="#2762ae"/><stop offset="100%" stop-color="#183366"/></linearGradient>
+<linearGradient id="backend-knight-adept-g" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffac0"/><stop offset="50%" stop-color="#ffc854"/><stop offset="100%" stop-color="#ac502d"/></linearGradient>
+<linearGradient id="backend-knight-adept-s" x2="25%" y2="100%"><stop offset="0%" stop-color="#f4ffff"/><stop offset="50%" stop-color="#99b8dc"/><stop offset="100%" stop-color="#43547c"/></linearGradient>
+<linearGradient id="backend-knight-adept-l" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffbea"/><stop offset="50%" stop-color="#65faff"/><stop offset="100%" stop-color="#54b3fd"/></linearGradient>
+<linearGradient id="backend-knight-adept-f" x2="25%" y2="100%"><stop offset="0%" stop-color="#fff0cb"/><stop offset="50%" stop-color="#ffcb96"/><stop offset="100%" stop-color="#d97462"/></linearGradient>
+<linearGradient id="backend-knight-adept-hair" x2="25%" y2="100%"><stop offset="0%" stop-color="#223355"/><stop offset="50%" stop-color="#223355"/><stop offset="100%" stop-color="#16182f"/></linearGradient>
+<linearGradient id="backend-knight-adept-boot" x2="25%" y2="100%"><stop offset="0%" stop-color="#535575"/><stop offset="50%" stop-color="#282743"/><stop offset="100%" stop-color="#17182e"/></linearGradient>
+</defs>
+<ellipse cx="125" cy="230" rx="83" ry="9" fill="#16182f" opacity="0.17"/>
+<path d="M99 116Q63 130 52 166T19 202Q43 204 51 198L43 211Q67 214 86 205Q123 227 181 206L201 214L197 200L222 204Q186 182 176 133L147 118Z" fill="url(#backend-knight-adept-v)" stroke="#16182f" stroke-width="4"/>
+<path d="M88 137Q66 180 39 197L63 192L55 205Q76 201 101 178L146 184L189 203L183 191L204 198L158 139Z" fill="#183366"/>
+<path d="M30 199Q57 195 68 177L55 207L84 194M166 182L192 204L187 192L209 199" fill="none" stroke="url(#backend-knight-adept-g)" stroke-width="2"/>
+<g transform="translate(0)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#backend-knight-adept-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#backend-knight-adept-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#183366" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#backend-knight-adept-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#backend-knight-adept-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#backend-knight-adept-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#183366" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#backend-knight-adept-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<path d="M94 123L153 121L160 159L177 186L151 195L124 211L100 193L73 188L91 154Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M95 146L107 164L89 184L108 180L123 205L150 185L167 184L150 148Z" fill="#183366"/>
+<path d="M101 132L124 150L149 131L145 171L124 198L102 171Z" fill="url(#backend-knight-adept-v)" stroke="#16182f" stroke-width="2.5"/>
+<path d="M109 140L124 156L139 140M113 177L124 190L135 177" fill="none" stroke="url(#backend-knight-adept-g)" stroke-width="2.4"/>
+<path d="M89 161Q122 168 157 160L160 172Q125 182 87 172Z" fill="url(#backend-knight-adept-boot)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#backend-knight-adept-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#backend-knight-adept-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#backend-knight-adept-g)"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#backend-knight-adept-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#backend-knight-adept-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#backend-knight-adept-g)"/>
+</g>
+<path d="M89 120L124 137L159 120L152 145L124 161L96 144Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M99 133L124 144L148 133L124 155Z" fill="#183366"/>
+<path d="M114 145l10 -12 10 12 -10 12Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 145l7 -9 7 9 -7 9Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 145l6 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M102 44Q90 5 142 16Q171 19 174 46L158 39L162 52Q141 29 118 49Z" fill="url(#backend-knight-adept-v)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M107 32Q124 12 152 27Q127 22 114 39Z" fill="#c1edff"/>
+<path d="M69 91Q60 35 116 32Q177 25 180 89L164 117L82 116Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="4"/>
+<path d="M77 75Q80 43 112 39L105 69Z M141 39Q169 45 173 76L145 69Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M78 83L101 72L124 82L148 72L171 83L166 110L124 121L82 110Z" fill="#16182f" stroke="#16182f" stroke-width="3"/>
+<g transform="translate(0)">
+<path d="M92 87L114 93L112 100Q94 107 92 87Z" fill="#65faff"/>
+<path d="M96 90L109 94" fill="none" stroke="#fffbea" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M92 87L114 93L112 100Q94 107 92 87Z" fill="#65faff"/>
+<path d="M96 90L109 94" fill="none" stroke="#fffbea" stroke-width="2"/>
+</g>
+<path d="M72 79L89 106L124 112L159 106L176 79L170 117L124 139L77 117Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="3.8"/>
+<path d="M111 34L124 28L137 34L134 74L124 88L114 74Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="3"/>
+<g transform="translate(0)">
+<path d="M87 108L119 117M96 116L96 111M106 121L106 115M116 126V117" fill="none" stroke="#16182f" stroke-width="3"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M87 108L119 117M96 116L96 111M106 121L106 115M116 126V117" fill="none" stroke="#16182f" stroke-width="3"/>
+</g>
+<path d="M115 62l9 -14 9 14 -9 14Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M118 62l6 -11 6 11 -6 11Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M119 62l5 -10v10Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M79 77L62 68L65 106L87 120Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M69 92l5 -9 5 9 -5 9Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M79 77L62 68L65 106L87 120Z" fill="url(#backend-knight-adept-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M69 92l5 -9 5 9 -5 9Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(0)">
+<path d="M84 77L56 67L47 45L78 56L101 75Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M84 73L61 63L56 54L74 61Z" fill="#65faff"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M84 77L56 67L47 45L78 56L101 75Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M84 73L61 63L56 54L74 61Z" fill="#65faff"/>
+</g>
+<g transform="translate(51 166) scale(0.96)">
+<path d="M0 -44L34 -30L32 7Q29 32 0 49Q-29 32 -32 7L-34 -30Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="4"/>
+<path d="M0 -36L27 -25L25 9Q20 29 0 40Q-23 24 -25 9L-27 -25Z" fill="url(#backend-knight-adept-v)" stroke="#16182f" stroke-width="2.7"/>
+<path d="M0 -33L-24 -23L-21 10L0 35Z" fill="#54b3fd"/>
+<path d="M-19 -10L-6 3L17 -20L18 -8L-5 17L-20 2Z" fill="#65faff" stroke="#16182f" stroke-width="2"/>
+<ellipse cx="-21" cy="-21" rx="3" ry="3" fill="#fffbea" stroke="#16182f" stroke-width="1.5"/>
+<ellipse cx="21" cy="-21" rx="3" ry="3" fill="#fffbea" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-7 30l7 -8 7 8 -7 8Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-4 30l4 -5 4 5 -4 5Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-3 30l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(192 164) rotate(16)">
+<path d="M-5 32H5V-18L-5 -18Z" fill="#183366" stroke="#16182f" stroke-width="3"/>
+<path d="M-13 -19L-10 -84L0 -110L11 -84L14 -19L0 -7Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="3.4"/>
+<path d="M0 -105L0 -17L-10 -24L-7 -81Z" fill="#fffbea"/>
+<path d="M0 -83V-28" fill="none" stroke="#2762ae" stroke-width="3"/>
+<path d="M-25 -32L-10 -25H11L25 -32L21 -17L0 -12L-22 -18Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M-9 -21l9 -11 9 11 -9 11Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-6 -21l6 -8 6 8 -6 8Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-5 -21l5 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M-7 29l7 -9 7 9 -7 9Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-4 29l4 -6 4 6 -4 6Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-3 29l3 -5v5Z" fill="#fffbea" opacity="0.85"/>
+<path d="M-9 9L0 17L9 9L7 23L0 28L-7 23Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2"/>
+<path d="M-12 -59L0 -75L12 -59L0 -42Z" fill="url(#backend-knight-adept-v)" stroke="#16182f" stroke-width="2"/>
+<path d="M-8 -58l8 -11 8 11 -8 11Z" fill="url(#backend-knight-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-5 -58l5 -8 5 8 -5 8Z" fill="#65faff" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-4 -58l4 -7v7Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(191 164)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#backend-knight-adept-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#backend-knight-adept-s)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+</svg>

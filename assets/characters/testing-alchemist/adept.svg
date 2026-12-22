@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="testing-alchemist-adept-title testing-alchemist-adept-desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="testing-alchemist-adept-title">Testing Alchemist · Adept</title>
+<desc id="testing-alchemist-adept-desc">A gold coated experimenter with brass goggles and bubbling green elixirs, with a gilded class insignia. Level 10.</desc>
+<defs>
+<linearGradient id="testing-alchemist-adept-m" x2="25%" y2="100%"><stop offset="0%" stop-color="#fff6a4"/><stop offset="33%" stop-color="#ffc836"/><stop offset="67%" stop-color="#e78821"/><stop offset="100%" stop-color="#90384b"/></linearGradient>
+<linearGradient id="testing-alchemist-adept-v" x2="25%" y2="100%"><stop offset="0%" stop-color="#ffc836"/><stop offset="50%" stop-color="#e78821"/><stop offset="100%" stop-color="#90384b"/></linearGradient>
+<linearGradient id="testing-alchemist-adept-g" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffac0"/><stop offset="50%" stop-color="#ffc854"/><stop offset="100%" stop-color="#ac502d"/></linearGradient>
+<linearGradient id="testing-alchemist-adept-s" x2="25%" y2="100%"><stop offset="0%" stop-color="#f4ffff"/><stop offset="50%" stop-color="#99b8dc"/><stop offset="100%" stop-color="#43547c"/></linearGradient>
+<linearGradient id="testing-alchemist-adept-l" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffbea"/><stop offset="50%" stop-color="#61ffbc"/><stop offset="100%" stop-color="#ffc836"/></linearGradient>
+<linearGradient id="testing-alchemist-adept-f" x2="25%" y2="100%"><stop offset="0%" stop-color="#fff0cb"/><stop offset="50%" stop-color="#ffcb96"/><stop offset="100%" stop-color="#d97462"/></linearGradient>
+<linearGradient id="testing-alchemist-adept-hair" x2="25%" y2="100%"><stop offset="0%" stop-color="#773b24"/><stop offset="50%" stop-color="#773b24"/><stop offset="100%" stop-color="#16182f"/></linearGradient>
+<linearGradient id="testing-alchemist-adept-boot" x2="25%" y2="100%"><stop offset="0%" stop-color="#535575"/><stop offset="50%" stop-color="#282743"/><stop offset="100%" stop-color="#17182e"/></linearGradient>
+</defs>
+<ellipse cx="125" cy="230" rx="83" ry="9" fill="#16182f" opacity="0.17"/>
+<path d="M99 116Q63 130 52 166T19 202Q43 204 51 198L43 211Q67 214 86 205Q123 227 181 206L201 214L197 200L222 204Q186 182 176 133L147 118Z" fill="url(#testing-alchemist-adept-v)" stroke="#16182f" stroke-width="4"/>
+<path d="M88 137Q66 180 39 197L63 192L55 205Q76 201 101 178L146 184L189 203L183 191L204 198L158 139Z" fill="#90384b"/>
+<path d="M30 199Q57 195 68 177L55 207L84 194M166 182L192 204L187 192L209 199" fill="none" stroke="url(#testing-alchemist-adept-g)" stroke-width="2"/>
+<g transform="translate(0)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#90384b" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="#71627a" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#testing-alchemist-adept-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#90384b" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="#71627a" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#testing-alchemist-adept-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<path d="M94 123L153 121L160 159L177 186L151 195L124 211L100 193L73 188L91 154Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M95 146L107 164L89 184L108 180L123 205L150 185L167 184L150 148Z" fill="#90384b"/>
+<path d="M101 132L124 150L149 131L145 171L124 198L102 171Z" fill="url(#testing-alchemist-adept-v)" stroke="#16182f" stroke-width="2.5"/>
+<path d="M109 140L124 156L139 140M113 177L124 190L135 177" fill="none" stroke="url(#testing-alchemist-adept-g)" stroke-width="2.4"/>
+<path d="M89 161Q122 168 157 160L160 172Q125 182 87 172Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#testing-alchemist-adept-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#testing-alchemist-adept-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#testing-alchemist-adept-g)"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#testing-alchemist-adept-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#testing-alchemist-adept-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#testing-alchemist-adept-g)"/>
+</g>
+<path d="M89 120L124 137L159 120L152 145L124 161L96 144Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M99 133L124 144L148 133L124 155Z" fill="#90384b"/>
+<path d="M114 145l10 -12 10 12 -10 12Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 145l7 -9 7 9 -7 9Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 145l6 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<path d="M105 128L124 148L144 128L143 165L154 203Q127 218 95 203L105 165Z" fill="#fffbea" stroke="#16182f" stroke-width="3"/>
+<path d="M109 179H140L138 194L125 201L110 194Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M102 163H146L148 174H100Z" fill="#623638" stroke="#16182f" stroke-width="2.6"/>
+<path d="M121 182H128V187L133 194H116L121 187Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M78 84Q74 42 121 42Q175 39 170 92L157 118L135 130L114 130L88 116Z" fill="url(#testing-alchemist-adept-hair)" stroke="#16182f" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M86 88C63 77 70 111 89 106Z" fill="url(#testing-alchemist-adept-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M86 88C63 77 70 111 89 106Z" fill="url(#testing-alchemist-adept-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<path d="M80 78Q79 48 124 49Q168 48 168 79L165 104Q161 121 134 128Q124 132 113 128Q85 120 83 104Z" fill="url(#testing-alchemist-adept-f)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M83 93L87 72L158 60L165 99L156 84L149 89L132 77L108 91L110 81Z" fill="#ae514a" opacity="0.39"/>
+<g transform="translate(0)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#e78821"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#ffc836"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 85Q102 80 111 85" fill="none" stroke="#773b24" stroke-width="3"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#e78821"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#ffc836"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 85Q102 80 111 85" fill="none" stroke="#773b24" stroke-width="3"/>
+</g>
+<path d="M117 113Q125 127 132 113Z" fill="#fffbea" stroke="#16182f" stroke-width="2.2"/>
+<path d="M122 105L120 108H124" fill="none" stroke="#b75c50" stroke-width="1.6"/>
+<path d="M79 94Q59 55 95 46Q105 19 137 35L133 25Q164 30 161 48Q184 56 166 98L154 74L147 81L132 63Q120 78 107 79L112 68L93 80L86 96Z" fill="url(#testing-alchemist-adept-hair)" stroke="#16182f" stroke-width="3"/>
+<path d="M89 69Q98 59 117 59L103 65L110 64L93 73Z M138 55L154 61L158 70Z" fill="#fff" opacity="0.24"/>
+<path d="M75 52Q119 38 174 53L170 67Q124 58 78 68Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="3"/>
+<ellipse cx="103" cy="55" rx="20" ry="18" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="3"/>
+<ellipse cx="103" cy="55" rx="15" ry="13" fill="url(#testing-alchemist-adept-v)" stroke="#16182f" stroke-width="2"/>
+<ellipse cx="103" cy="54" rx="12" ry="10" fill="#22797e"/>
+<g transform="translate(103 55)">
+<path d="M-10 -3Q-5 -12 5 -8L-8 4Z M-5 7L7 -6L9 -3L0 7Z" fill="#61ffbc"/>
+</g>
+<ellipse cx="145" cy="55" rx="20" ry="18" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="3"/>
+<ellipse cx="145" cy="55" rx="15" ry="13" fill="url(#testing-alchemist-adept-v)" stroke="#16182f" stroke-width="2"/>
+<ellipse cx="145" cy="54" rx="12" ry="10" fill="#22797e"/>
+<g transform="translate(145 55)">
+<path d="M-10 -3Q-5 -12 5 -8L-8 4Z M-5 7L7 -6L9 -3L0 7Z" fill="#61ffbc"/>
+</g>
+<path d="M86 121L111 139L101 153L76 125Z M160 120L138 139L149 153L175 122Z" fill="#fffbea" stroke="#16182f" stroke-width="3"/>
+<path d="M76 51L61 42L66 66L80 72Z M171 51L187 42L181 66L168 72Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M116 55l8 -11 8 11 -8 11Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M119 55l5 -8 5 8 -5 8Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M120 55l4 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(92 174)">
+<path d="M-4 -9H4V-3L6 0V11Q0 18 -6 11V0L-4 -3Z" fill="#61ffbc" stroke="#16182f" stroke-width="2"/>
+<path d="M-5 -8H5V-4H-5Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="1.5"/>
+</g>
+<g transform="translate(155 174)">
+<path d="M-4 -9H4V-3L6 0V11Q0 18 -6 11V0L-4 -3Z" fill="#61ffbc" stroke="#16182f" stroke-width="2"/>
+<path d="M-5 -8H5V-4H-5Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="1.5"/>
+</g>
+<g transform="translate(59 165)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(47 143) scale(0.78)">
+<path d="M-9 -30H9V-12C40 14 20 26 0 26C-25 26 -36 13 -9 -12Z" fill="#cbf8fc" stroke="#16182f" stroke-width="3.5"/>
+<path d="M-15 -1Q-8 -6 1 -1T15 -1Q31 21 0 21Q-30 21 -15 -1Z" fill="#61ffbc" stroke="#16182f" stroke-width="2"/>
+<path d="M-11 -37H11L9 -26H-9Z" fill="#ac6544" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-13 -27H13V-20H-13Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.5"/>
+<ellipse cx="-8" cy="6" rx="4" ry="5" fill="#fffbea"/>
+<ellipse cx="6" cy="11" rx="3" ry="3" fill="#fffbea"/>
+</g>
+<g transform="translate(192 164) rotate(16)">
+<path d="M-5 -64L-4 56L0 66L5 56L5 -64Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-6 -58H6V-29L0 -23L-6 -29Z M-5 42H5L0 61Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2"/>
+<path d="M-18 -67L0 -51L20 -67L15 -51L0 -42L-16 -51Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.6"/>
+<g transform="translate(0 -77) scale(0.89)">
+<path d="M-9 -30H9V-12C40 14 20 26 0 26C-25 26 -36 13 -9 -12Z" fill="#cbf8fc" stroke="#16182f" stroke-width="3.5"/>
+<path d="M-15 -1Q-8 -6 1 -1T15 -1Q31 21 0 21Q-30 21 -15 -1Z" fill="#61ffbc" stroke="#16182f" stroke-width="2"/>
+<path d="M-11 -37H11L9 -26H-9Z" fill="#ac6544" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-13 -27H13V-20H-13Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.5"/>
+<ellipse cx="-8" cy="6" rx="4" ry="5" fill="#fffbea"/>
+<ellipse cx="6" cy="11" rx="3" ry="3" fill="#fffbea"/>
+</g>
+<path d="M-9 9L0 17L9 9L7 23L0 28L-7 23Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2"/>
+<path d="M-9 -44l9 -12 9 12 -9 12Z" fill="url(#testing-alchemist-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-6 -44l6 -9 6 9 -6 9Z" fill="#61ffbc" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-5 -44l5 -8v8Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(191 164)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#testing-alchemist-adept-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#testing-alchemist-adept-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+</svg>
