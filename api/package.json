@@ -1,0 +1,14 @@
+{
+  "name": "gitxp-api-contract",
+  "private": true,
+  "version": "1.0.0-draft.1",
+  "type": "module",
+  "scripts": { "test": "node check.mjs", "docs": "node preview.mjs" },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "12.1.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "swagger-ui-dist": "5.29.5",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,4104 @@
+openapi: 3.1.0
+info:
+  title: GitXP REST API
+  version: 1.0.0-draft.1
+  description: Phase 10 design for the GitXP web client and GitHub App. No deployed server is implied. Use a same-origin
+    secure session, then read /session for CSRF. All responses use no-store. Provider IDs and version counters
+    are strings. Only the worker can grant XP. Examples are synthetic.
+servers:
+- url: /api/v1
+  description: Same application origin
+security:
+- SessionCookie: []
+tags:
+- name: Session
+  description: GitHub App sign-in, browser session and CSRF bootstrap.
+- name: Sources
+  description: Discover installations, confirm repository selection and pin the scoring calendar.
+- name: Sync
+  description: Asynchronous imports and refresh progress.
+- name: Progress
+  description: Last settled snapshot, provisional rewards and private evidence.
+- name: Appeals
+  description: Challenge a specific decision revision and follow its resolution.
+- name: Characters
+  description: Seven independent skills, four forms per skill and permanent wardrobe grants.
+- name: Badges
+  description: Fifteen cosmetic milestones and class crests.
+- name: Sharing
+  description: Private previews, explicit publication and revocation.
+- name: Public
+  description: Filtered, read-only public projections. Disabled during the private pilot.
+- name: Account
+  description: Owner settings, access revocation and erasure.
+- name: GitHub
+  description: Server-to-server webhook intake. Never called by the browser.
+paths:
+  /auth/github/start:
+    get:
+      tags:
+      - Session
+      operationId: startGitHub
+      summary: Start GitHub sign-in
+      description: Top-level browser navigation. Generate random state, one-time browser binding and PKCE S256.
+        Retain the verifier server-side. Use a fixed registered callback and allowlisted local destination. A
+        missing session for reauthentication returns 401.
+      responses:
+        '302':
+          description: Redirect the browser.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Location:
+              schema:
+                type: string
+              description: GitHub authorization URL. Values abbreviated.
+              example: https://github.com/login/oauth/authorize?client_id=EXAMPLE&state=EXAMPLE&code_challenge=EXAMPLE&code_challenge_method=S256
+              required: true
+            Set-Cookie:
+              schema:
+                type: string
+              description: Server-managed cookie. Separate Set-Cookie fields may be sent.
+              example: __Host-gitxp-oauth=EXAMPLE_ONLY; Path=/; HttpOnly; Secure; SameSite=Lax
+              required: true
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/Intent'
+  /auth/github/callback:
+    get:
+      tags:
+      - Session
+      operationId: finishGitHub
+      summary: Finish GitHub sign-in
+      description: Require exactly one of code and error. Consume valid state and browser binding once. On denial
+        redirect to the landing page without creating an account or session. On success exchange the code server-side
+        and verify the numeric subject. Rotate the session, clear the binding and redirect locally. Reauthentication
+        cannot switch accounts. Reject missing or replayed state before linking.
+      responses:
+        '303':
+          description: Continue at a safe local destination.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Location:
+              schema:
+                type: string
+              description: Local path such as /onboarding, /overview, /settings or /?auth=denied.
+              example: /onboarding
+              required: true
+            Set-Cookie:
+              schema:
+                type: string
+              description: Session only on success. Clear the OAuth binding separately.
+              example: __Host-gitxp=EXAMPLE_ONLY; Path=/; HttpOnly; Secure; SameSite=Lax
+              required: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - OAuthBinding: []
+      parameters:
+      - $ref: '#/components/parameters/State'
+      - $ref: '#/components/parameters/Code'
+      - $ref: '#/components/parameters/Denial'
+      - $ref: '#/components/parameters/ErrorDesc'
+      - $ref: '#/components/parameters/ErrorUri'
+  /session:
+    get:
+      tags:
+      - Session
+      operationId: getSession
+      summary: Read the current session
+      description: Bootstrap after sign-in or session rotation. Keep the CSRF value in memory. Neither provider
+        tokens nor the HttpOnly session cookie appear in the body.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+              example:
+                handle: mina-dev
+                csrfToken: csrf_example_00000000000001
+                expiresAt: '2026-12-22T10:00:00Z'
+                authenticatedAt: '2026-12-22T02:00:00Z'
+                onboardingRequired: false
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /session/logout:
+    post:
+      tags:
+      - Session
+      operationId: logout
+      summary: End this browser session
+      description: Revoke only this session and clear its cookie. Background synchronization and publication remain
+        unchanged.
+      responses:
+        '204':
+          description: Completed without a response body.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Set-Cookie:
+              schema:
+                type: string
+              description: Server-managed cookie. Separate Set-Cookie fields may be sent.
+              example: __Host-gitxp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0
+              required: true
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+  /sources:
+    get:
+      tags:
+      - Sources
+      operationId: listSources
+      summary: Discover authorized repositories
+      description: List only the verified intersection of user and installation grants. Names are transient owner-only
+        GitHub data. Never enumerate inaccessible repositories. Only follow a server-generated GitHub installation
+        link. Re-fetch after setup.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceCatalog'
+              example:
+                items:
+                - repoId: '101'
+                  installationId: '202'
+                  name: mina-dev/sample
+                  visibility: public
+                  selected: true
+                - repoId: '102'
+                  installationId: '202'
+                  name: mina-dev/private-sample
+                  visibility: private
+                  selected: true
+                nextCursor: null
+                revision: '8'
+                access: ready
+                installationUrl: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+  /me/sources:
+    get:
+      tags:
+      - Sources
+      operationId: getSelection
+      summary: Read selected sources
+      description: Read the full set of selected repository IDs and access revision. Zone and floor are null before
+        onboarding.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Selection'
+              example:
+                repoIds:
+                - '101'
+                - '102'
+                scoringZone: Asia/Manila
+                historyFloor: '2026-09-24'
+                revision: '8'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    put:
+      tags:
+      - Sources
+      operationId: replaceSelection
+      summary: Confirm repository selection
+      description: Replace the full set through the trusted source coordinator after rechecking every grant. Use
+        the revision from GET /me/sources. Omit the first zone to default to UTC. Once pinned, a zone change conflicts.
+        Empty selection stops scanning all sources. Invalidate affected links and stale jobs. Start the import
+        separately with POST /syncs.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Selection'
+              example:
+                repoIds:
+                - '101'
+                - '102'
+                scoringZone: Asia/Manila
+                historyFloor: '2026-09-24'
+                revision: '8'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SelectSources'
+            example:
+              repoIds:
+              - '101'
+              - '102'
+              scoringZone: Asia/Manila
+              expectedRevision: '7'
+  /syncs:
+    post:
+      tags:
+      - Sync
+      operationId: startSync
+      summary: Queue an import or refresh
+      description: Use the saved selection. The first import covers 90 local dates including today. Coalesce overlapping
+        work into one run. Return immediately after durable enqueue. A missing selection conflicts. Do not award
+        XP from this request.
+      responses:
+        '202':
+          description: Accepted for processing.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Location:
+              schema:
+                type: string
+              description: Poll this owner-only resource.
+              example: /api/v1/syncs/00000000-0000-4000-8000-000000000003
+              required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sync'
+              example:
+                id: 00000000-0000-4000-8000-000000000003
+                phase: queued
+                requestedAt: '2026-12-22T01:55:00Z'
+                lastSuccessAt: null
+                coverage:
+                  state: unknown
+                  fromDate: '2026-09-24'
+                  throughDate: null
+                  gapCount: 0
+                  gaps: []
+                blocker: null
+                nextAction: wait
+                pollAfterSeconds: 2
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      - $ref: '#/components/parameters/Key'
+  /syncs/{id}:
+    get:
+      tags:
+      - Sync
+      operationId: getSync
+      summary: Inspect a sync run
+      description: Poll after pollAfterSeconds with jitter. A null delay means stop. Partial and failed imports
+        preserve the last verified snapshot. Coverage lists at most ten gaps. Job failure is a successful status
+        lookup.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sync'
+              example:
+                id: 00000000-0000-4000-8000-000000000003
+                phase: complete
+                requestedAt: '2026-12-22T01:55:00Z'
+                lastSuccessAt: '2026-12-22T02:00:00Z'
+                coverage:
+                  state: complete
+                  fromDate: '2026-09-24'
+                  throughDate: '2026-12-21'
+                  gapCount: 0
+                  gaps: []
+                blocker: null
+                nextAction: none
+                pollAfterSeconds: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Sync'
+  /me/overview:
+    get:
+      tags:
+      - Progress
+      operationId: getOverview
+      summary: Read settled and provisional XP
+      description: Read the active snapshot without waiting on GitHub. Distinguish no snapshot from a published
+        zero. Show all seven starter characters through GET /me/characters before settlement. Current streak uses
+        the local scoring calendar.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+              examples:
+                settled:
+                  summary: Late source redistributed 20 XP
+                  value:
+                    scoringZone: Asia/Manila
+                    settled:
+                      version: '8'
+                      throughDate: '2026-12-21'
+                      ruleset: v1-pilot.1
+                      player:
+                        xp: 20
+                        level: 2
+                        within: 0
+                        nextCost: 24
+                        remaining: 24
+                        percent: 0
+                      allocation:
+                        skills:
+                          frontend: 10
+                          backend: 0
+                          database: 0
+                          devops: 0
+                          testing: 0
+                          security: 0
+                          documentation: 10
+                        general: 0
+                      currentStreak: 1
+                      bestStreak: 1
+                      characters:
+                      - classId: frontend-mage
+                        skill: frontend
+                        progress:
+                          xp: 10
+                          level: 1
+                          within: 10
+                          nextCost: 20
+                          remaining: 10
+                          percent: 50
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: backend-knight
+                        skill: backend
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: database-golem
+                        skill: database
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: devops-ranger
+                        skill: devops
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: testing-alchemist
+                        skill: testing
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: security-sentinel
+                        skill: security
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: documentation-bard
+                        skill: documentation
+                        progress:
+                          xp: 10
+                          level: 1
+                          within: 10
+                          nextCost: 20
+                          remaining: 10
+                          percent: 50
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      publishedAt: '2026-12-22T02:00:00Z'
+                    today:
+                      date: '2026-12-22'
+                      estimatedXp: 0
+                      lanes:
+                        ship: 0
+                        collaboration: 0
+                        review: 0
+                        report: 0
+                      allocation:
+                        skills:
+                          frontend: 0
+                          backend: 0
+                          database: 0
+                          devops: 0
+                          testing: 0
+                          security: 0
+                          documentation: 0
+                        general: 0
+                    lastSync:
+                      id: 00000000-0000-4000-8000-000000000003
+                      phase: complete
+                      requestedAt: '2026-12-22T01:55:00Z'
+                      lastSuccessAt: '2026-12-22T02:00:00Z'
+                      coverage:
+                        state: complete
+                        fromDate: '2026-09-24'
+                        throughDate: '2026-12-21'
+                        gapCount: 0
+                        gaps: []
+                      blocker: null
+                      nextAction: none
+                      pollAfterSeconds: null
+                    latestChange:
+                      version: '8'
+                      playerDelta: 0
+                      reason: late_source
+                      decisionId: 00000000-0000-4000-8000-000000000004
+                empty:
+                  summary: Complete first import with zero XP
+                  value:
+                    scoringZone: Asia/Manila
+                    settled:
+                      version: '1'
+                      throughDate: '2026-12-21'
+                      ruleset: v1-pilot.1
+                      player:
+                        xp: 0
+                        level: 1
+                        within: 0
+                        nextCost: 20
+                        remaining: 20
+                        percent: 0
+                      allocation:
+                        skills:
+                          frontend: 0
+                          backend: 0
+                          database: 0
+                          devops: 0
+                          testing: 0
+                          security: 0
+                          documentation: 0
+                        general: 0
+                      currentStreak: 0
+                      bestStreak: 0
+                      characters:
+                      - classId: frontend-mage
+                        skill: frontend
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: backend-knight
+                        skill: backend
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: database-golem
+                        skill: database
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: devops-ranger
+                        skill: devops
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: testing-alchemist
+                        skill: testing
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: security-sentinel
+                        skill: security
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      - classId: documentation-bard
+                        skill: documentation
+                        progress:
+                          xp: 0
+                          level: 1
+                          within: 0
+                          nextCost: 20
+                          remaining: 20
+                          percent: 0
+                        equipped: initiate
+                        wardrobeRevision: '1'
+                        unlocked:
+                        - initiate
+                      publishedAt: '2026-12-22T02:00:00Z'
+                    today:
+                      date: '2026-12-22'
+                      estimatedXp: 0
+                      lanes:
+                        ship: 0
+                        collaboration: 0
+                        review: 0
+                        report: 0
+                      allocation:
+                        skills:
+                          frontend: 0
+                          backend: 0
+                          database: 0
+                          devops: 0
+                          testing: 0
+                          security: 0
+                          documentation: 0
+                        general: 0
+                    lastSync:
+                      id: 00000000-0000-4000-8000-000000000003
+                      phase: complete
+                      requestedAt: '2026-12-22T01:55:00Z'
+                      lastSuccessAt: '2026-12-22T02:00:00Z'
+                      coverage:
+                        state: complete
+                        fromDate: '2026-09-24'
+                        throughDate: '2026-12-21'
+                        gapCount: 0
+                        gaps: []
+                      blocker: null
+                      nextAction: none
+                      pollAfterSeconds: null
+                    latestChange: null
+                failed:
+                  summary: Initial import failed before settlement
+                  value:
+                    scoringZone: Asia/Manila
+                    settled: null
+                    today: null
+                    lastSync:
+                      id: 00000000-0000-4000-8000-000000000003
+                      phase: failed
+                      requestedAt: '2026-12-22T01:55:00Z'
+                      lastSuccessAt: null
+                      coverage:
+                        state: unknown
+                        fromDate: '2026-09-24'
+                        throughDate: null
+                        gapCount: 0
+                        gaps: []
+                      blocker: provider_unavailable
+                      nextAction: retry
+                      pollAfterSeconds: null
+                    latestChange: null
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /me/activity:
+    get:
+      tags:
+      - Progress
+      operationId: listActivity
+      summary: Browse contribution decisions
+      description: Filter by original scoring date, outcome and verified skill. Include zero-credit and pending
+        records. Order by scoring date descending, nulls last, then decision UUID descending. Cursors bind input
+        and snapshot revisions.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActivityPage'
+              example:
+                items:
+                - id: 00000000-0000-4000-8000-000000000004
+                  kind: pr
+                  date: '2026-12-21'
+                  outcome: already_counted
+                  reason: daily_cap
+                  skills:
+                  - documentation
+                  lanes:
+                  - ship
+                  canAppeal: true
+                nextCursor: null
+                revision: '8'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Day'
+      - $ref: '#/components/parameters/Outcome'
+      - $ref: '#/components/parameters/Skill'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+  /me/activity/{id}:
+    get:
+      tags:
+      - Progress
+      operationId: getActivity
+      summary: Explain a decision
+      description: The ID identifies one immutable decision. Return its most recent associated lane versions and
+        their signed changes. Amount is the shared daily award, never a separate payment for each source. Use
+        the reward routes for complete provenance and history. Return null source after access loss.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActivityDetail'
+              example:
+                decision:
+                  id: 00000000-0000-4000-8000-000000000004
+                  kind: pr
+                  date: '2026-12-21'
+                  outcome: already_counted
+                  reason: daily_cap
+                  skills:
+                  - documentation
+                  lanes:
+                  - ship
+                  canAppeal: true
+                source:
+                  repoId: '101'
+                  kind: pr
+                  objectRef: '43'
+                scoringZone: Asia/Manila
+                scoredAt: '2026-12-21T09:30:00Z'
+                reasonText: You already earned 20 Ship XP. This guide moved 10 XP from Frontend to Documentation.
+                rewards:
+                - lane: ship
+                  day: '2026-12-21'
+                  amount: 20
+                  allocation:
+                    skills:
+                      frontend: 10
+                      backend: 0
+                      database: 0
+                      devops: 0
+                      testing: 0
+                      security: 0
+                      documentation: 10
+                    general: 0
+                  version: '8'
+                  ruleset: v1-pilot.1
+                  sourceCount: 2
+                  adjustment:
+                    player: 0
+                    general: 0
+                    skills:
+                      frontend: -10
+                      backend: 0
+                      database: 0
+                      devops: 0
+                      testing: 0
+                      security: 0
+                      documentation: 10
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Decision'
+  /me/rewards/{day}/{lane}/sources:
+    get:
+      tags:
+      - Progress
+      operationId: listRewardSources
+      summary: Inspect all sources for one reward
+      description: Paginate the requested lane revision, even if hundreds of contributions qualified. Recheck
+        authorization for each reference. An inaccessible source keeps its decision link with a null provider
+        reference.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidencePage'
+              example:
+                items:
+                - decisionId: 00000000-0000-4000-8000-000000000007
+                  source:
+                    repoId: '102'
+                    kind: pr
+                    objectRef: '42'
+                - decisionId: 00000000-0000-4000-8000-000000000004
+                  source:
+                    repoId: '101'
+                    kind: pr
+                    objectRef: '43'
+                nextCursor: null
+                revision: '8'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/RewardDay'
+      - $ref: '#/components/parameters/Lane'
+      - $ref: '#/components/parameters/Version'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+  /me/rewards/{day}/{lane}/history:
+    get:
+      tags:
+      - Progress
+      operationId: listRewardHistory
+      summary: Trace corrections over time
+      description: Newest version first. Signed changes cover player, general and all seven skills. A withdrawal
+        has zero remaining amount and a negative adjustment.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RewardHistory'
+              example:
+                items:
+                - lane: ship
+                  day: '2026-12-21'
+                  amount: 20
+                  allocation:
+                    skills:
+                      frontend: 10
+                      backend: 0
+                      database: 0
+                      devops: 0
+                      testing: 0
+                      security: 0
+                      documentation: 10
+                    general: 0
+                  version: '8'
+                  ruleset: v1-pilot.1
+                  sourceCount: 2
+                  adjustment:
+                    player: 0
+                    general: 0
+                    skills:
+                      frontend: -10
+                      backend: 0
+                      database: 0
+                      devops: 0
+                      testing: 0
+                      security: 0
+                      documentation: 10
+                - lane: ship
+                  day: '2026-12-21'
+                  amount: 20
+                  allocation:
+                    skills:
+                      frontend: 20
+                      backend: 0
+                      database: 0
+                      devops: 0
+                      testing: 0
+                      security: 0
+                      documentation: 0
+                    general: 0
+                  version: '7'
+                  ruleset: v1-pilot.1
+                  sourceCount: 1
+                  adjustment:
+                    player: 20
+                    general: 0
+                    skills:
+                      frontend: 20
+                      backend: 0
+                      database: 0
+                      devops: 0
+                      testing: 0
+                      security: 0
+                      documentation: 0
+                nextCursor: null
+                revision: '8'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/RewardDay'
+      - $ref: '#/components/parameters/Lane'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+  /me/appeals:
+    post:
+      tags:
+      - Appeals
+      operationId: openAppeal
+      summary: Challenge a decision
+      description: One open case per owner and decision. Accept a reason code only. A successful challenge schedules
+        verification and replay. No direct XP adjustment.
+      responses:
+        '201':
+          description: Created.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Location:
+              schema:
+                type: string
+              description: Created owner-only case.
+              example: /api/v1/me/appeals/00000000-0000-4000-8000-000000000005
+              required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appeal'
+              example:
+                id: 00000000-0000-4000-8000-000000000005
+                decisionId: 00000000-0000-4000-8000-000000000004
+                status: pending
+                reason: classification
+                openedAt: '2026-12-22T02:00:00Z'
+                resolvedAt: null
+                resolution: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppealInput'
+            example:
+              decisionId: 00000000-0000-4000-8000-000000000004
+              reason: classification
+    get:
+      tags:
+      - Appeals
+      operationId: listAppeals
+      summary: List review cases
+      description: Newest first. No staff identifiers or private review notes.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppealPage'
+              example:
+                items:
+                - id: 00000000-0000-4000-8000-000000000005
+                  decisionId: 00000000-0000-4000-8000-000000000004
+                  status: pending
+                  reason: classification
+                  openedAt: '2026-12-22T02:00:00Z'
+                  resolvedAt: null
+                  resolution: null
+                nextCursor: null
+                revision: '8'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+  /me/appeals/{id}:
+    get:
+      tags:
+      - Appeals
+      operationId: getAppeal
+      summary: Read a review outcome
+      description: Show the owner the resolution code and next step. A changed decision has a new ID.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appeal'
+              example:
+                id: 00000000-0000-4000-8000-000000000005
+                decisionId: 00000000-0000-4000-8000-000000000004
+                status: pending
+                reason: classification
+                openedAt: '2026-12-22T02:00:00Z'
+                resolvedAt: null
+                resolution: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Appeal'
+  /me/characters:
+    get:
+      tags:
+      - Characters
+      operationId: listCharacters
+      summary: Read the seven characters
+      description: Return each class once in roster order. Use zero-progress Initiates if no snapshot exists,
+        without implying sync success.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Roster'
+              example:
+              - classId: frontend-mage
+                skill: frontend
+                progress:
+                  xp: 10
+                  level: 1
+                  within: 10
+                  nextCost: 20
+                  remaining: 10
+                  percent: 50
+                equipped: initiate
+                wardrobeRevision: '1'
+                unlocked:
+                - initiate
+              - classId: backend-knight
+                skill: backend
+                progress:
+                  xp: 0
+                  level: 1
+                  within: 0
+                  nextCost: 20
+                  remaining: 20
+                  percent: 0
+                equipped: initiate
+                wardrobeRevision: '1'
+                unlocked:
+                - initiate
+              - classId: database-golem
+                skill: database
+                progress:
+                  xp: 0
+                  level: 1
+                  within: 0
+                  nextCost: 20
+                  remaining: 20
+                  percent: 0
+                equipped: initiate
+                wardrobeRevision: '1'
+                unlocked:
+                - initiate
+              - classId: devops-ranger
+                skill: devops
+                progress:
+                  xp: 0
+                  level: 1
+                  within: 0
+                  nextCost: 20
+                  remaining: 20
+                  percent: 0
+                equipped: initiate
+                wardrobeRevision: '1'
+                unlocked:
+                - initiate
+              - classId: testing-alchemist
+                skill: testing
+                progress:
+                  xp: 0
+                  level: 1
+                  within: 0
+                  nextCost: 20
+                  remaining: 20
+                  percent: 0
+                equipped: initiate
+                wardrobeRevision: '1'
+                unlocked:
+                - initiate
+              - classId: security-sentinel
+                skill: security
+                progress:
+                  xp: 0
+                  level: 1
+                  within: 0
+                  nextCost: 20
+                  remaining: 20
+                  percent: 0
+                equipped: initiate
+                wardrobeRevision: '1'
+                unlocked:
+                - initiate
+              - classId: documentation-bard
+                skill: documentation
+                progress:
+                  xp: 10
+                  level: 1
+                  within: 10
+                  nextCost: 20
+                  remaining: 10
+                  percent: 50
+                equipped: initiate
+                wardrobeRevision: '1'
+                unlocked:
+                - initiate
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /me/characters/{class}:
+    get:
+      tags:
+      - Characters
+      operationId: getCharacter
+      summary: Inspect progress and preview forms
+      description: Resolve artwork with the class and tier from the local manifest. Filter /me/activity by skill
+        for contributors. Character levels are independent of player level.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacterDetail'
+              example:
+                character:
+                  classId: frontend-mage
+                  skill: frontend
+                  progress:
+                    xp: 10
+                    level: 1
+                    within: 10
+                    nextCost: 20
+                    remaining: 10
+                    percent: 50
+                  equipped: initiate
+                  wardrobeRevision: '1'
+                  unlocked:
+                  - initiate
+                forms:
+                - tier: initiate
+                  level: 1
+                  threshold: 0
+                  unlocked: true
+                  earnedOn: '2026-12-21'
+                - tier: adept
+                  level: 10
+                  threshold: 324
+                  unlocked: false
+                  earnedOn: null
+                - tier: ascendant
+                  level: 25
+                  threshold: 1584
+                  unlocked: false
+                  earnedOn: null
+                - tier: mythic
+                  level: 50
+                  threshold: 5684
+                  unlocked: false
+                  earnedOn: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Class'
+  /me/characters/{class}/equipment:
+    put:
+      tags:
+      - Characters
+      operationId: equipForm
+      summary: Equip an unlocked form
+      description: Match the character wardrobe revision and verify the permanent grant. Return 403 form_locked
+        for a missing grant. A successful conditional write updates the revision. Replaying the same key must
+        not apply a second write.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Character'
+              example:
+                classId: frontend-mage
+                skill: frontend
+                progress:
+                  xp: 10
+                  level: 1
+                  within: 10
+                  nextCost: 20
+                  remaining: 10
+                  percent: 50
+                equipped: initiate
+                wardrobeRevision: '2'
+                unlocked:
+                - initiate
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Class'
+      - $ref: '#/components/parameters/Origin'
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Equip'
+            example:
+              tier: initiate
+              expectedRevision: '1'
+  /me/badges:
+    get:
+      tags:
+      - Badges
+      operationId: listBadges
+      summary: Read all milestone and class badges
+      description: Return each catalog ID once. The earned date records a permanent grant even when a corrected
+        counter drops below the target. Badges award no XP.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'
+              example:
+              - id: first-blood
+                progress: 1
+                target: 1
+                unit: shipment
+                earnedOn: '2026-12-21'
+              - id: code-warrior
+                progress: 1
+                target: 100
+                unit: dates
+                earnedOn: null
+              - id: bug-slayer
+                progress: 0
+                target: 1
+                unit: verified_action
+                earnedOn: null
+              - id: open-source-hero
+                progress: 0
+                target: 1
+                unit: verified_action
+                earnedOn: null
+              - id: night-owl
+                progress: 0
+                target: 1
+                unit: verified_action
+                earnedOn: null
+              - id: consistency-master
+                progress: 1
+                target: 30
+                unit: dates
+                earnedOn: null
+              - id: quality-guardian
+                progress: 0
+                target: 50
+                unit: dates
+                earnedOn: null
+              - id: architect
+                progress: 1
+                target: 50
+                unit: skill_level
+                earnedOn: null
+              - id: frontend-mage
+                progress: 1
+                target: 10
+                unit: skill_level
+                earnedOn: null
+              - id: backend-knight
+                progress: 1
+                target: 10
+                unit: skill_level
+                earnedOn: null
+              - id: database-golem
+                progress: 1
+                target: 10
+                unit: skill_level
+                earnedOn: null
+              - id: devops-ranger
+                progress: 1
+                target: 10
+                unit: skill_level
+                earnedOn: null
+              - id: testing-alchemist
+                progress: 1
+                target: 10
+                unit: skill_level
+                earnedOn: null
+              - id: security-sentinel
+                progress: 1
+                target: 10
+                unit: skill_level
+                earnedOn: null
+              - id: documentation-bard
+                progress: 1
+                target: 10
+                unit: skill_level
+                earnedOn: null
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /me/badges/{id}:
+    get:
+      tags:
+      - Badges
+      operationId: getBadge
+      summary: Read criteria and earned evidence
+      description: Use the private decision detail when proofDecisionId is present. Aggregate awards can have
+        no single source.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadgeDetail'
+              example:
+                badge:
+                  id: first-blood
+                  progress: 1
+                  target: 1
+                  unit: shipment
+                  earnedOn: '2026-12-21'
+                criterion: Ship a meaningful change.
+                proofDecisionId: 00000000-0000-4000-8000-000000000007
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      parameters:
+      - $ref: '#/components/parameters/Badge'
+  /me/share:
+    get:
+      tags:
+      - Sharing
+      operationId: getShare
+      summary: Read publication settings
+      description: Default to private and revision 0 before a policy exists. Never return a live link for expired,
+        unconfirmed or disabled output.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                status: private
+                revision: '0'
+                fields: []
+                publicId: null
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    put:
+      tags:
+      - Sharing
+      operationId: publishShare
+      summary: Confirm the reviewed preview
+      description: Recompute the candidate and require identical content and live proof. Lock owner and policy.
+        Replace the projection and its dependencies in the confirmation transaction. Reject stale or expired previews
+        with 409. New snapshots require new confirmation.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+              example:
+                status: published
+                revision: '1'
+                fields:
+                - identity
+                - xp
+                - classes
+                publicId: 00000000-0000-4000-8000-000000000006
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      - $ref: '#/components/parameters/Key'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmShare'
+            example:
+              previewToken: preview_example_0000000000000001
+              expectedRevision: '0'
+    delete:
+      tags:
+      - Sharing
+      operationId: withdrawShare
+      summary: Withdraw the public profile and card
+      description: Disable the current policy immediately, invalidate outstanding previews and hosted output,
+        and rotate the link before republishing. An already private account succeeds. Never replay this action
+        against a later publication with the same key.
+      responses:
+        '204':
+          description: Completed without a response body.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      - $ref: '#/components/parameters/Key'
+  /me/share/preview:
+    post:
+      tags:
+      - Sharing
+      operationId: previewShare
+      summary: Preview the visitor response
+      description: Compute a public-only candidate without publishing. Bind the opaque proof to the owner, chosen
+        fields, current policy, access, evidence, wardrobe and snapshot revisions and exact rendered data. Expire
+        within five minutes. Return 409 proof_unavailable if no safe view exists.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preview'
+              example:
+                profile:
+                  identity: mina-dev
+                  xp: 20
+                  classes:
+                    frontend: 0
+                    backend: 0
+                    database: 0
+                    devops: 0
+                    testing: 0
+                    security: 0
+                    documentation: 20
+                previewToken: preview_example_0000000000000001
+                expiresAt: '2026-12-22T02:05:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreviewInput'
+            example:
+              fields:
+              - identity
+              - xp
+              - classes
+              expectedRevision: '0'
+  /p/{id}:
+    get:
+      tags:
+      - Public
+      operationId: readPublicProfile
+      summary: Read an opted-in public profile
+      description: Ignore owner cookies. Use only the current gated visitor projection. Private, disabled, stale,
+        withdrawn and unknown links return the same 404. Never return provider references.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicProfile'
+              example:
+                identity: mina-dev
+                xp: 20
+                classes:
+                  frontend: 0
+                  backend: 0
+                  database: 0
+                  devops: 0
+                  testing: 0
+                  security: 0
+                  documentation: 20
+        '400':
+          $ref: '#/components/responses/Error400'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/Public'
+  /p/{id}/card:
+    get:
+      tags:
+      - Public
+      operationId: readPublicCard
+      summary: Render a public profile card
+      description: Render the exact authorized profile with bundled assets. Recheck visibility before sending
+        bytes. Suppress metadata and external requests. Return the same 404 as the profile on unavailable proof.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+                contentMediaType: image/png
+                description: Raw PNG bytes, not base64.
+        '400':
+          $ref: '#/components/responses/Error400'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/Public'
+  /me:
+    get:
+      tags:
+      - Account
+      operationId: getAccount
+      summary: Read account and connection settings
+      description: A GitHub rename updates the handle. A disconnected account must reauthorize before returning
+        to private routes.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+              example:
+                handle: mina-dev
+                githubId: '777'
+                scoringZone: Asia/Manila
+                displayZone: UTC
+                connection: connected
+        '401':
+          $ref: '#/components/responses/Error401'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    patch:
+      tags:
+      - Account
+      operationId: updateDisplayZone
+      summary: Change the display time zone
+      description: Accept only an IANA display zone. Preserve scoring dates and the pinned scoring calendar. Last
+        accepted display preference wins.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+              example:
+                handle: mina-dev
+                githubId: '777'
+                scoringZone: Asia/Manila
+                displayZone: Asia/Manila
+                connection: connected
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisplaySettings'
+            example:
+              displayZone: Asia/Manila
+    delete:
+      tags:
+      - Account
+      operationId: requestErasure
+      summary: Request permanent account deletion
+      description: Require explicit confirmation and fresh account authentication. Disable access, revoke sessions,
+        withdraw publication and durably record the purge request before 202. Set a limited receipt cookie and
+        separately expire the login cookie. After session revocation check status instead of repeating DELETE.
+      responses:
+        '202':
+          description: Accepted for processing.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Set-Cookie:
+              schema:
+                type: string
+              description: Server-managed cookie. Separate Set-Cookie fields may be sent.
+              example: __Host-gitxp-erasure=EXAMPLE_ONLY; Path=/; HttpOnly; Secure; SameSite=Strict
+              required: true
+            Location:
+              schema:
+                type: string
+              description: Receipt-only status URL.
+              example: /api/v1/erasures/status
+              required: true
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erasure'
+              example:
+                status: pending
+                requestedAt: '2026-12-22T02:00:00Z'
+                purgedAt: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/ConfirmDelete'
+      - $ref: '#/components/parameters/Origin'
+  /me/disconnect:
+    post:
+      tags:
+      - Account
+      operationId: disconnectGitHub
+      summary: Disconnect GitHub and stop collection
+      description: Require authentication within five minutes. Increment the access epoch, stop pending collection,
+        withdraw public access, clear provider credentials and revoke sessions. Preserve settled progress. Reconnect
+        with the same GitHub subject.
+      responses:
+        '204':
+          description: Completed without a response body.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Set-Cookie:
+              schema:
+                type: string
+              description: Server-managed cookie. Separate Set-Cookie fields may be sent.
+              example: __Host-gitxp=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0
+              required: true
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - SessionCookie: []
+        CsrfToken: []
+      parameters:
+      - $ref: '#/components/parameters/Origin'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisconnectInput'
+            example:
+              confirm: DISCONNECT
+  /erasures/status:
+    get:
+      tags:
+      - Account
+      operationId: getErasure
+      summary: Check erasure using the receipt
+      description: Read only the request corresponding to the expiring receipt cookie. No account lookup by GitHub
+        ID or bearer URL. Purged means the active database deletion completed. Backup retention remains separate.
+      responses:
+        '200':
+          description: Successful response.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erasure'
+              example:
+                status: purged
+                requestedAt: '2026-12-22T02:00:00Z'
+                purgedAt: '2026-12-23T01:00:00Z'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - ErasureCookie: []
+  /hooks/github:
+    post:
+      tags:
+      - GitHub
+      operationId: acceptDelivery
+      summary: Receive a signed GitHub App event
+      description: Verify the raw signature before parsing. Validate event, action and installation against current
+        grants. Process revocation signals first. Commit the minimal receipt and route job together before 202.
+        Redeliveries return duplicate. Acknowledge ping or unsupported types as ignored. Storage failure returns
+        503 and requires repair. Never accept a session as authentication.
+      responses:
+        '202':
+          description: Accepted for processing.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            X-Request-Id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+              example:
+                status: accepted
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '413':
+          $ref: '#/components/responses/Error413'
+        '415':
+          $ref: '#/components/responses/Error415'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+      security:
+      - DeliverySignature: []
+      parameters:
+      - $ref: '#/components/parameters/Delivery'
+      - $ref: '#/components/parameters/Event'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GitHubEnvelope'
+            example:
+              action: closed
+              number: 43
+              installation:
+                id: 202
+              repository:
+                id: 101
+              pull_request:
+                merged: true
+              sender:
+                id: 777
+components:
+  securitySchemes:
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-gitxp
+      description: Opaque browser session. Secure, HttpOnly, Path=/, SameSite=Lax. No Domain. Never supply a GitHub
+        token.
+    CsrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+      description: Session-bound value returned by GET /session. Also require the configured same origin on unsafe
+        browser methods.
+    OAuthBinding:
+      type: apiKey
+      in: cookie
+      name: __Host-gitxp-oauth
+      description: Single-use, short-lived browser binding set at authorization start. Used together with state
+        and server-held PKCE verifier.
+    DeliverySignature:
+      type: apiKey
+      in: header
+      name: X-Hub-Signature-256
+      description: sha256= followed by the HMAC-SHA256 hex digest of the exact request bytes using the GitHub
+        App webhook secret. Verify before parsing.
+    ErasureCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-gitxp-erasure
+      description: Expiring receipt scoped to erasure status only. Secure, HttpOnly, SameSite=Strict, Path=/.
+        Cannot create a session.
+  parameters:
+    Key:
+      name: Idempotency-Key
+      in: header
+      description: New UUID per logical action. Retain for exact retries within 24 hours.
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 00000000-0000-4000-8000-00000000005a
+    Origin:
+      name: Origin
+      in: header
+      description: Browser-supplied origin. Require an exact match to the configured application origin.
+      required: true
+      schema:
+        type: string
+        format: uri
+      example: https://gitxp.example
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque continuation bound to owner, query, endpoint and revision.
+      required: false
+      schema:
+        $ref: '#/components/schemas/Cursor'
+      example: cursor_example_0000000000001
+    Limit:
+      name: limit
+      in: query
+      description: Maximum rows per page.
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+      example: 25
+    Skill:
+      name: skill
+      in: query
+      description: Restrict to one verified skill.
+      required: false
+      schema:
+        $ref: '#/components/schemas/Skill'
+      example: frontend
+    Day:
+      name: date
+      in: query
+      description: Original scoring date in the pinned zone.
+      required: false
+      schema:
+        type: string
+        format: date
+      example: '2026-12-21'
+    Class:
+      name: class
+      in: path
+      description: Stable class asset ID.
+      required: true
+      schema:
+        $ref: '#/components/schemas/ClassId'
+      example: frontend-mage
+    Badge:
+      name: id
+      in: path
+      description: Milestone or crest ID.
+      required: true
+      schema:
+        $ref: '#/components/schemas/BadgeId'
+      example: first-blood
+    Sync:
+      name: id
+      in: path
+      description: Sync resource ID.
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 00000000-0000-4000-8000-000000000003
+    Decision:
+      name: id
+      in: path
+      description: Decision resource ID.
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 00000000-0000-4000-8000-000000000004
+    Appeal:
+      name: id
+      in: path
+      description: Appeal resource ID.
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 00000000-0000-4000-8000-000000000005
+    Public:
+      name: id
+      in: path
+      description: Public resource ID.
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 00000000-0000-4000-8000-000000000006
+    Intent:
+      name: intent
+      in: query
+      description: Default sign_in. Reauthentication additionally requires the current session and the same GitHub
+        subject.
+      required: false
+      schema:
+        type: string
+        enum:
+        - sign_in
+        - reauthenticate
+      example: sign_in
+    State:
+      name: state
+      in: query
+      description: One-use browser-bound state. Expire after ten minutes.
+      required: true
+      schema:
+        type: string
+        minLength: 24
+        maxLength: 2048
+        pattern: ^[A-Za-z0-9._~-]+$
+      example: state_example_0000000000001
+    Code:
+      name: code
+      in: query
+      description: Authorization code. Exactly one of code and error must be present.
+      required: false
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 1024
+      example: synthetic-code
+    Denial:
+      name: error
+      in: query
+      description: Provider denial. Discard provider prose and show a local message.
+      required: false
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+      example: access_denied
+    ErrorUri:
+      name: error_uri
+      in: query
+      description: Ignored provider diagnostic. Never render or follow it.
+      required: false
+      schema:
+        type: string
+        maxLength: 2048
+      example: ignored
+    ErrorDesc:
+      name: error_description
+      in: query
+      description: Ignored provider diagnostic. Never render or follow it.
+      required: false
+      schema:
+        type: string
+        maxLength: 2048
+      example: ignored
+    Outcome:
+      name: outcome
+      in: query
+      description: Filter by user-facing outcome.
+      required: false
+      schema:
+        $ref: '#/components/schemas/Outcome'
+      example: already_counted
+    RewardDay:
+      name: day
+      in: path
+      description: Scoring date in the pinned zone.
+      required: true
+      schema:
+        type: string
+        format: date
+      example: '2026-12-21'
+    Lane:
+      name: lane
+      in: path
+      description: Daily reward lane.
+      required: true
+      schema:
+        $ref: '#/components/schemas/Lane'
+      example: ship
+    Version:
+      name: version
+      in: query
+      description: Exact reward version returned by the history or decision endpoint.
+      required: true
+      schema:
+        $ref: '#/components/schemas/Revision'
+      example: '8'
+    ConfirmDelete:
+      name: X-Confirm-Erasure
+      in: header
+      description: Explicit confirmation. Require a fresh verified sign-in within five minutes.
+      required: true
+      schema:
+        type: string
+        enum:
+        - DELETE
+      example: DELETE
+    Delivery:
+      name: X-GitHub-Delivery
+      in: header
+      description: Delivery ID scoped to the configured GitHub App. Redelivery reuses this identifier.
+      required: true
+      schema:
+        type: string
+        format: uuid
+      example: 00000000-0000-4000-8000-00000000000b
+    Event:
+      name: X-GitHub-Event
+      in: header
+      description: Allowlist actions after signature verification. Unsupported events are ignored.
+      required: true
+      schema:
+        type: string
+        pattern: ^[a-z_]{1,80}$
+      example: pull_request
+  headers:
+    RequestId:
+      schema:
+        type: string
+        format: uuid
+      description: Trace identifier for support.
+      example: 00000000-0000-4000-8000-000000000033
+      required: true
+    NoStore:
+      schema:
+        type: string
+        enum:
+        - no-store
+      description: Never cache this representation.
+      example: no-store
+      required: true
+    RetryAfter:
+      schema:
+        type: integer
+        minimum: 1
+      description: Minimum seconds before retrying.
+      example: 30
+      required: true
+  responses:
+    Error400:
+      description: Malformed request, unknown parameter or invalid OAuth state.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/invalid_request
+            title: Invalid request
+            status: 400
+            code: invalid_request
+            detail: Malformed request, unknown parameter or invalid OAuth state.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error401:
+      description: The credential is missing, expired or invalid.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+        WWW-Authenticate:
+          schema:
+            type: string
+          description: Application authentication challenge. Use the credential indicated by the operation security
+            scheme.
+          example: GitXP realm="gitxp"
+          required: true
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/authentication_required
+            title: Authentication required
+            status: 401
+            code: authentication_required
+            detail: The credential is missing, expired or invalid.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error403:
+      description: Origin, CSRF, eligibility, fresh authentication or operation policy failed.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/forbidden
+            title: Forbidden
+            status: 403
+            code: forbidden
+            detail: Origin, CSRF, eligibility, fresh authentication or operation policy failed.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error404:
+      description: Resource absent or inaccessible. Never distinguish ownership, privacy or proof failure.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/not_found
+            title: Not found
+            status: 404
+            code: not_found
+            detail: Resource absent or inaccessible. Never distinguish ownership, privacy or proof failure.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error409:
+      description: Stale version, cursor or preview, duplicate appeal or reused key with different input.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/revision_conflict
+            title: Revision conflict
+            status: 409
+            code: revision_conflict
+            detail: Stale version, cursor or preview, duplicate appeal or reused key with different input.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error413:
+      description: Request exceeds the route limit.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/payload_too_large
+            title: Payload too large
+            status: 413
+            code: payload_too_large
+            detail: Request exceeds the route limit.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error415:
+      description: Expected application/json.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/unsupported_media_type
+            title: Unsupported media type
+            status: 415
+            code: unsupported_media_type
+            detail: Expected application/json.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error422:
+      description: The supplied fields or domain combination are invalid.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/validation_failed
+            title: Validation failed
+            status: 422
+            code: validation_failed
+            detail: The supplied fields or domain combination are invalid.
+            requestId: 00000000-0000-4000-8000-000000000033
+            issues:
+            - field: scoringZone
+              code: unknown_zone
+    Error429:
+      description: Request limited. Wait at least Retry-After seconds.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/rate_limited
+            title: Rate limited
+            status: 429
+            code: rate_limited
+            detail: Request limited. Wait at least Retry-After seconds.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error500:
+      description: Unexpected error. Keep the request ID for support.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/internal_error
+            title: Internal error
+            status: 500
+            code: internal_error
+            detail: Unexpected error. Keep the request ID for support.
+            requestId: 00000000-0000-4000-8000-000000000033
+    Error503:
+      description: Storage, verification or another required service is unavailable. Retry only when safe.
+      headers:
+        Cache-Control:
+          $ref: '#/components/headers/NoStore'
+        X-Request-Id:
+          $ref: '#/components/headers/RequestId'
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: /problems/temporarily_unavailable
+            title: Temporarily unavailable
+            status: 503
+            code: temporarily_unavailable
+            detail: Storage, verification or another required service is unavailable. Retry only when safe.
+            requestId: 00000000-0000-4000-8000-000000000033
+  schemas:
+    Skill:
+      type: string
+      enum:
+      - frontend
+      - backend
+      - database
+      - devops
+      - testing
+      - security
+      - documentation
+    ClassId:
+      type: string
+      enum:
+      - frontend-mage
+      - backend-knight
+      - database-golem
+      - devops-ranger
+      - testing-alchemist
+      - security-sentinel
+      - documentation-bard
+    Tier:
+      type: string
+      enum:
+      - initiate
+      - adept
+      - ascendant
+      - mythic
+    BadgeId:
+      type: string
+      enum:
+      - first-blood
+      - code-warrior
+      - bug-slayer
+      - open-source-hero
+      - night-owl
+      - consistency-master
+      - quality-guardian
+      - architect
+      - frontend-mage
+      - backend-knight
+      - database-golem
+      - devops-ranger
+      - testing-alchemist
+      - security-sentinel
+      - documentation-bard
+    Lane:
+      type: string
+      enum:
+      - ship
+      - collaboration
+      - review
+      - report
+    Revision:
+      type: string
+      pattern: ^(0|[1-9][0-9]{0,18})$
+      description: Decimal revision. Compare as an opaque value.
+    GitHubId:
+      type: string
+      pattern: ^[1-9][0-9]{0,18}$
+      description: GitHub numeric ID encoded as decimal text.
+    Zone:
+      type: string
+      minLength: 1
+      maxLength: 100
+      description: Server-validated IANA zone such as Asia/Manila or UTC.
+    Cursor:
+      type: string
+      minLength: 24
+      maxLength: 2048
+      pattern: ^[A-Za-z0-9._~-]+$
+    FieldIssue:
+      type: object
+      additionalProperties: false
+      properties:
+        field:
+          type: string
+          maxLength: 100
+        code:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+      required:
+      - field
+      - code
+    Problem:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        code:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+        detail:
+          type: string
+          minLength: 1
+          maxLength: 300
+        requestId:
+          type: string
+          format: uuid
+        issues:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldIssue'
+          minItems: 1
+          maxItems: 25
+      required:
+      - type
+      - title
+      - status
+      - code
+      - detail
+      - requestId
+      description: Safe problem details. Do not include credentials, repository data or copies of rejected values.
+    Session:
+      type: object
+      additionalProperties: false
+      properties:
+        handle:
+          type: string
+          minLength: 1
+          maxLength: 300
+        csrfToken:
+          type: string
+          minLength: 24
+          maxLength: 2048
+          pattern: ^[A-Za-z0-9._~-]+$
+        expiresAt:
+          type: string
+          format: date-time
+        authenticatedAt:
+          type: string
+          format: date-time
+        onboardingRequired:
+          type: boolean
+      required:
+      - handle
+      - csrfToken
+      - expiresAt
+      - authenticatedAt
+      - onboardingRequired
+    Repository:
+      type: object
+      additionalProperties: false
+      properties:
+        repoId:
+          $ref: '#/components/schemas/GitHubId'
+        installationId:
+          $ref: '#/components/schemas/GitHubId'
+        name:
+          type: string
+          minLength: 1
+          maxLength: 300
+        visibility:
+          type: string
+          enum:
+          - public
+          - private
+          - internal
+        selected:
+          type: boolean
+      required:
+      - repoId
+      - installationId
+      - name
+      - visibility
+      - selected
+    SourceCatalog:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Repository'
+          minItems: 0
+          maxItems: 100
+        revision:
+          $ref: '#/components/schemas/Revision'
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+        access:
+          type: string
+          enum:
+          - ready
+          - installation_required
+          - approval_pending
+          - limited
+        installationUrl:
+          anyOf:
+          - type: string
+            format: uri
+          - type: 'null'
+      required:
+      - items
+      - revision
+      - nextCursor
+      - access
+      - installationUrl
+    Selection:
+      type: object
+      additionalProperties: false
+      properties:
+        repoIds:
+          type: array
+          items:
+            $ref: '#/components/schemas/GitHubId'
+          minItems: 0
+          uniqueItems: true
+        scoringZone:
+          anyOf:
+          - $ref: '#/components/schemas/Zone'
+          - type: 'null'
+        historyFloor:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        revision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - repoIds
+      - scoringZone
+      - historyFloor
+      - revision
+    SelectSources:
+      type: object
+      additionalProperties: false
+      properties:
+        repoIds:
+          type: array
+          items:
+            $ref: '#/components/schemas/GitHubId'
+          minItems: 0
+          uniqueItems: true
+        scoringZone:
+          $ref: '#/components/schemas/Zone'
+        expectedRevision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - repoIds
+      - expectedRevision
+    Gap:
+      type: object
+      additionalProperties: false
+      properties:
+        repoId:
+          $ref: '#/components/schemas/GitHubId'
+        source:
+          type: string
+          enum:
+          - push
+          - pr
+          - review
+          - issue
+        fromDate:
+          type: string
+          format: date
+        toDate:
+          type: string
+          format: date
+        reason:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+      required:
+      - repoId
+      - source
+      - fromDate
+      - toDate
+      - reason
+    Coverage:
+      type: object
+      additionalProperties: false
+      properties:
+        state:
+          type: string
+          enum:
+          - unknown
+          - partial
+          - complete
+        fromDate:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        throughDate:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        gapCount:
+          type: integer
+          minimum: 0
+        gaps:
+          type: array
+          items:
+            $ref: '#/components/schemas/Gap'
+          minItems: 0
+          maxItems: 10
+      required:
+      - state
+      - fromDate
+      - throughDate
+      - gapCount
+      - gaps
+    Sync:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        phase:
+          type: string
+          enum:
+          - queued
+          - scanning
+          - verifying
+          - settling
+          - delayed
+          - partial
+          - complete
+          - failed
+          - cancelled
+        requestedAt:
+          type: string
+          format: date-time
+        lastSuccessAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        coverage:
+          $ref: '#/components/schemas/Coverage'
+        blocker:
+          anyOf:
+          - type: string
+            pattern: ^[a-z][a-z0-9_]{0,63}$
+          - type: 'null'
+        nextAction:
+          type: string
+          enum:
+          - wait
+          - retry
+          - reconnect
+          - review_access
+          - none
+        pollAfterSeconds:
+          anyOf:
+          - type: integer
+            minimum: 1
+            maximum: 3600
+          - type: 'null'
+      required:
+      - id
+      - phase
+      - requestedAt
+      - lastSuccessAt
+      - coverage
+      - blocker
+      - nextAction
+      - pollAfterSeconds
+    Level:
+      type: object
+      additionalProperties: false
+      properties:
+        xp:
+          type: integer
+          minimum: 0
+        level:
+          type: integer
+          minimum: 1
+        within:
+          type: integer
+          minimum: 0
+        nextCost:
+          type: integer
+          minimum: 20
+        remaining:
+          type: integer
+          minimum: 1
+        percent:
+          type: integer
+          minimum: 0
+          maximum: 99
+      required:
+      - xp
+      - level
+      - within
+      - nextCost
+      - remaining
+      - percent
+    SkillTotals:
+      type: object
+      additionalProperties: false
+      properties:
+        frontend:
+          type: integer
+          minimum: 0
+        backend:
+          type: integer
+          minimum: 0
+        database:
+          type: integer
+          minimum: 0
+        devops:
+          type: integer
+          minimum: 0
+        testing:
+          type: integer
+          minimum: 0
+        security:
+          type: integer
+          minimum: 0
+        documentation:
+          type: integer
+          minimum: 0
+      required:
+      - frontend
+      - backend
+      - database
+      - devops
+      - testing
+      - security
+      - documentation
+    Allocation:
+      type: object
+      additionalProperties: false
+      properties:
+        skills:
+          $ref: '#/components/schemas/SkillTotals'
+        general:
+          type: integer
+          minimum: 0
+      required:
+      - skills
+      - general
+    Difference:
+      type: object
+      additionalProperties: false
+      properties:
+        player:
+          type: integer
+          minimum: -20
+          maximum: 20
+        general:
+          type: integer
+          minimum: -20
+          maximum: 20
+        skills:
+          type: object
+          additionalProperties: false
+          properties:
+            frontend:
+              type: integer
+              minimum: -20
+              maximum: 20
+            backend:
+              type: integer
+              minimum: -20
+              maximum: 20
+            database:
+              type: integer
+              minimum: -20
+              maximum: 20
+            devops:
+              type: integer
+              minimum: -20
+              maximum: 20
+            testing:
+              type: integer
+              minimum: -20
+              maximum: 20
+            security:
+              type: integer
+              minimum: -20
+              maximum: 20
+            documentation:
+              type: integer
+              minimum: -20
+              maximum: 20
+          required:
+          - frontend
+          - backend
+          - database
+          - devops
+          - testing
+          - security
+          - documentation
+      required:
+      - player
+      - general
+      - skills
+    Character:
+      type: object
+      additionalProperties: false
+      properties:
+        classId:
+          $ref: '#/components/schemas/ClassId'
+        skill:
+          $ref: '#/components/schemas/Skill'
+        progress:
+          $ref: '#/components/schemas/Level'
+        equipped:
+          $ref: '#/components/schemas/Tier'
+        wardrobeRevision:
+          $ref: '#/components/schemas/Revision'
+        unlocked:
+          type: array
+          items:
+            $ref: '#/components/schemas/Tier'
+          minItems: 1
+          maxItems: 4
+          uniqueItems: true
+      required:
+      - classId
+      - skill
+      - progress
+      - equipped
+      - wardrobeRevision
+      - unlocked
+    Roster:
+      type: array
+      items:
+        $ref: '#/components/schemas/Character'
+      minItems: 7
+      maxItems: 7
+      uniqueItems: true
+    Snapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          $ref: '#/components/schemas/Revision'
+        throughDate:
+          type: string
+          format: date
+        ruleset:
+          type: string
+          minLength: 1
+          maxLength: 300
+        player:
+          $ref: '#/components/schemas/Level'
+        allocation:
+          $ref: '#/components/schemas/Allocation'
+        currentStreak:
+          type: integer
+          minimum: 0
+        bestStreak:
+          type: integer
+          minimum: 0
+        characters:
+          $ref: '#/components/schemas/Roster'
+        publishedAt:
+          type: string
+          format: date-time
+      required:
+      - version
+      - throughDate
+      - ruleset
+      - player
+      - allocation
+      - currentStreak
+      - bestStreak
+      - characters
+      - publishedAt
+    Provisional:
+      type: object
+      additionalProperties: false
+      properties:
+        date:
+          type: string
+          format: date
+        estimatedXp:
+          type: integer
+          minimum: 0
+          maximum: 45
+        lanes:
+          type: object
+          additionalProperties: false
+          properties:
+            ship:
+              type: integer
+              enum:
+              - 0
+              - 20
+            collaboration:
+              type: integer
+              enum:
+              - 0
+              - 10
+            review:
+              type: integer
+              enum:
+              - 0
+              - 10
+            report:
+              type: integer
+              enum:
+              - 0
+              - 5
+          required:
+          - ship
+          - collaboration
+          - review
+          - report
+        allocation:
+          $ref: '#/components/schemas/Allocation'
+      required:
+      - date
+      - estimatedXp
+      - lanes
+      - allocation
+    LatestChange:
+      type: object
+      additionalProperties: false
+      properties:
+        version:
+          $ref: '#/components/schemas/Revision'
+        playerDelta:
+          type: integer
+        reason:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+        decisionId:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+      required:
+      - version
+      - playerDelta
+      - reason
+      - decisionId
+    Overview:
+      type: object
+      additionalProperties: false
+      properties:
+        scoringZone:
+          anyOf:
+          - $ref: '#/components/schemas/Zone'
+          - type: 'null'
+        settled:
+          anyOf:
+          - $ref: '#/components/schemas/Snapshot'
+          - type: 'null'
+        today:
+          anyOf:
+          - $ref: '#/components/schemas/Provisional'
+          - type: 'null'
+        lastSync:
+          anyOf:
+          - $ref: '#/components/schemas/Sync'
+          - type: 'null'
+        latestChange:
+          anyOf:
+          - $ref: '#/components/schemas/LatestChange'
+          - type: 'null'
+      required:
+      - scoringZone
+      - settled
+      - today
+      - lastSync
+      - latestChange
+      description: A null settled value means no published snapshot. A null today means estimates are unavailable.
+        Never add estimated XP to settled balances.
+    Outcome:
+      type: string
+      enum:
+      - pending
+      - credited
+      - already_counted
+      - excluded
+      - under_review
+      - withdrawn
+    Activity:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - pr
+          - direct
+          - review
+          - report
+        date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+        outcome:
+          $ref: '#/components/schemas/Outcome'
+        reason:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/Skill'
+          minItems: 0
+          maxItems: 7
+          uniqueItems: true
+        lanes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lane'
+          minItems: 0
+          maxItems: 4
+          uniqueItems: true
+        canAppeal:
+          type: boolean
+      required:
+      - id
+      - kind
+      - date
+      - outcome
+      - reason
+      - skills
+      - lanes
+      - canAppeal
+    ActivityPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Activity'
+          minItems: 0
+          maxItems: 100
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+        revision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - items
+      - nextCursor
+      - revision
+    SourceRef:
+      type: object
+      additionalProperties: false
+      properties:
+        repoId:
+          $ref: '#/components/schemas/GitHubId'
+        kind:
+          type: string
+          enum:
+          - pr
+          - direct
+          - review
+          - report
+        objectRef:
+          type: string
+          pattern: ^([1-9][0-9]*|[0-9a-f]{40}|[0-9a-f]{64})$
+      required:
+      - repoId
+      - kind
+      - objectRef
+    Reward:
+      type: object
+      additionalProperties: false
+      properties:
+        lane:
+          $ref: '#/components/schemas/Lane'
+        day:
+          type: string
+          format: date
+        amount:
+          type: integer
+          enum:
+          - 0
+          - 5
+          - 10
+          - 20
+        allocation:
+          $ref: '#/components/schemas/Allocation'
+        version:
+          $ref: '#/components/schemas/Revision'
+        ruleset:
+          type: string
+          minLength: 1
+          maxLength: 300
+        sourceCount:
+          type: integer
+          minimum: 0
+        adjustment:
+          $ref: '#/components/schemas/Difference'
+      required:
+      - lane
+      - day
+      - amount
+      - allocation
+      - version
+      - ruleset
+      - sourceCount
+      - adjustment
+    ActivityDetail:
+      type: object
+      additionalProperties: false
+      properties:
+        decision:
+          $ref: '#/components/schemas/Activity'
+        source:
+          anyOf:
+          - $ref: '#/components/schemas/SourceRef'
+          - type: 'null'
+        scoringZone:
+          $ref: '#/components/schemas/Zone'
+        scoredAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        reasonText:
+          type: string
+          minLength: 1
+          maxLength: 300
+        rewards:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reward'
+          minItems: 0
+          maxItems: 4
+      required:
+      - decision
+      - source
+      - scoringZone
+      - scoredAt
+      - reasonText
+      - rewards
+    Evidence:
+      type: object
+      additionalProperties: false
+      properties:
+        decisionId:
+          type: string
+          format: uuid
+        source:
+          anyOf:
+          - $ref: '#/components/schemas/SourceRef'
+          - type: 'null'
+      required:
+      - decisionId
+      - source
+    EvidencePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+          minItems: 0
+          maxItems: 100
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+        revision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - items
+      - nextCursor
+      - revision
+    RewardHistory:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reward'
+          minItems: 0
+          maxItems: 100
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+        revision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - items
+      - nextCursor
+      - revision
+    AppealInput:
+      type: object
+      additionalProperties: false
+      properties:
+        decisionId:
+          type: string
+          format: uuid
+        reason:
+          type: string
+          enum:
+          - attribution
+          - classification
+          - eligibility
+          - duplicate
+          - missing_evidence
+          - incorrect_date
+      required:
+      - decisionId
+      - reason
+    Appeal:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        decisionId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - pending
+          - accepted
+          - declined
+        reason:
+          type: string
+          pattern: ^[a-z][a-z0-9_]{0,63}$
+        openedAt:
+          type: string
+          format: date-time
+        resolvedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        resolution:
+          anyOf:
+          - type: string
+            pattern: ^[a-z][a-z0-9_]{0,63}$
+          - type: 'null'
+      required:
+      - id
+      - decisionId
+      - status
+      - reason
+      - openedAt
+      - resolvedAt
+      - resolution
+    AppealPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Appeal'
+          minItems: 0
+          maxItems: 100
+        nextCursor:
+          anyOf:
+          - $ref: '#/components/schemas/Cursor'
+          - type: 'null'
+        revision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - items
+      - nextCursor
+      - revision
+    Form:
+      type: object
+      additionalProperties: false
+      properties:
+        tier:
+          $ref: '#/components/schemas/Tier'
+        level:
+          type: integer
+          enum:
+          - 1
+          - 10
+          - 25
+          - 50
+        threshold:
+          type: integer
+          enum:
+          - 0
+          - 324
+          - 1584
+          - 5684
+        unlocked:
+          type: boolean
+        earnedOn:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+      required:
+      - tier
+      - level
+      - threshold
+      - unlocked
+      - earnedOn
+    CharacterDetail:
+      type: object
+      additionalProperties: false
+      properties:
+        character:
+          $ref: '#/components/schemas/Character'
+        forms:
+          type: array
+          items:
+            $ref: '#/components/schemas/Form'
+          minItems: 4
+          maxItems: 4
+          uniqueItems: true
+      required:
+      - character
+      - forms
+    Equip:
+      type: object
+      additionalProperties: false
+      properties:
+        tier:
+          $ref: '#/components/schemas/Tier'
+        expectedRevision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - tier
+      - expectedRevision
+    Badge:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/BadgeId'
+        progress:
+          type: integer
+          minimum: 0
+        target:
+          type: integer
+          minimum: 1
+        unit:
+          type: string
+          enum:
+          - shipment
+          - dates
+          - verified_action
+          - skill_level
+        earnedOn:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+      required:
+      - id
+      - progress
+      - target
+      - unit
+      - earnedOn
+    Collection:
+      type: array
+      items:
+        $ref: '#/components/schemas/Badge'
+      minItems: 15
+      maxItems: 15
+      uniqueItems: true
+    BadgeDetail:
+      type: object
+      additionalProperties: false
+      properties:
+        badge:
+          $ref: '#/components/schemas/Badge'
+        criterion:
+          type: string
+          minLength: 1
+          maxLength: 300
+        proofDecisionId:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+      required:
+      - badge
+      - criterion
+      - proofDecisionId
+    Fields:
+      type: array
+      items:
+        type: string
+        enum:
+        - identity
+        - xp
+        - classes
+        - equipment
+        - streak
+        - badges
+      minItems: 0
+      maxItems: 6
+      uniqueItems: true
+    PublicProfile:
+      type: object
+      additionalProperties: false
+      properties:
+        identity:
+          type: string
+          pattern: ^[A-Za-z0-9-]{1,100}$
+        xp:
+          type: integer
+          minimum: 0
+        classes:
+          $ref: '#/components/schemas/SkillTotals'
+        equipment:
+          type: object
+          additionalProperties: false
+          properties:
+            frontend:
+              $ref: '#/components/schemas/Tier'
+            backend:
+              $ref: '#/components/schemas/Tier'
+            database:
+              $ref: '#/components/schemas/Tier'
+            devops:
+              $ref: '#/components/schemas/Tier'
+            testing:
+              $ref: '#/components/schemas/Tier'
+            security:
+              $ref: '#/components/schemas/Tier'
+            documentation:
+              $ref: '#/components/schemas/Tier'
+          minProperties: 1
+        streak:
+          type: integer
+          minimum: 0
+        badges:
+          type: array
+          items:
+            $ref: '#/components/schemas/BadgeId'
+          minItems: 0
+          maxItems: 15
+          uniqueItems: true
+      description: Only confirmed fields from an independent public-evidence replay. No owner IDs, private totals,
+        links, dates or repository names.
+      minProperties: 1
+    Policy:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - private
+          - published
+          - needs_confirmation
+          - unavailable
+        revision:
+          $ref: '#/components/schemas/Revision'
+        fields:
+          $ref: '#/components/schemas/Fields'
+        publicId:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+      required:
+      - status
+      - revision
+      - fields
+      - publicId
+    PreviewInput:
+      type: object
+      additionalProperties: false
+      properties:
+        fields:
+          type: array
+          items:
+            type: string
+            enum:
+            - identity
+            - xp
+            - classes
+            - equipment
+            - streak
+            - badges
+          minItems: 1
+          maxItems: 6
+          uniqueItems: true
+        expectedRevision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - fields
+      - expectedRevision
+    Preview:
+      type: object
+      additionalProperties: false
+      properties:
+        profile:
+          $ref: '#/components/schemas/PublicProfile'
+        previewToken:
+          type: string
+          minLength: 24
+          maxLength: 2048
+          pattern: ^[A-Za-z0-9._~-]+$
+        expiresAt:
+          type: string
+          format: date-time
+      required:
+      - profile
+      - previewToken
+      - expiresAt
+    ConfirmShare:
+      type: object
+      additionalProperties: false
+      properties:
+        previewToken:
+          type: string
+          minLength: 24
+          maxLength: 2048
+          pattern: ^[A-Za-z0-9._~-]+$
+        expectedRevision:
+          $ref: '#/components/schemas/Revision'
+      required:
+      - previewToken
+      - expectedRevision
+    Account:
+      type: object
+      additionalProperties: false
+      properties:
+        handle:
+          type: string
+          minLength: 1
+          maxLength: 300
+        githubId:
+          $ref: '#/components/schemas/GitHubId'
+        scoringZone:
+          anyOf:
+          - $ref: '#/components/schemas/Zone'
+          - type: 'null'
+        displayZone:
+          $ref: '#/components/schemas/Zone'
+        connection:
+          type: string
+          enum:
+          - connected
+          - reauthorization_required
+      required:
+      - handle
+      - githubId
+      - scoringZone
+      - displayZone
+      - connection
+    DisplaySettings:
+      type: object
+      additionalProperties: false
+      properties:
+        displayZone:
+          $ref: '#/components/schemas/Zone'
+      required:
+      - displayZone
+    DisconnectInput:
+      type: object
+      additionalProperties: false
+      properties:
+        confirm:
+          type: string
+          enum:
+          - DISCONNECT
+      required:
+      - confirm
+    Erasure:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - pending
+          - purged
+        requestedAt:
+          type: string
+          format: date-time
+        purgedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+      required:
+      - status
+      - requestedAt
+      - purgedAt
+    GitHubEnvelope:
+      type: object
+      description: Extensible provider envelope, not a GitXP write model. Validate required event-specific routing
+        fields after signature verification. Discard the raw body after processing. Parse GitHub numbers losslessly.
+      properties:
+        action:
+          type: string
+        number:
+          type: integer
+          minimum: 1
+        ref:
+          type: string
+        after:
+          type: string
+        installation:
+          type: object
+          required:
+          - id
+          properties:
+            id:
+              type: integer
+              minimum: 1
+        repository:
+          type: object
+          required:
+          - id
+          properties:
+            id:
+              type: integer
+              minimum: 1
+        issue:
+          type: object
+        pull_request:
+          type: object
+        sender:
+          type: object
+      additionalProperties: true
+    Receipt:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - accepted
+          - duplicate
+          - ignored
+      required:
+      - status
