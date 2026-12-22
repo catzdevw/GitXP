@@ -12,6 +12,7 @@
 !scripts/**
 !tests/
 !tests/**
+!ops/render/deploy.mjs
 !assets/
 !assets/characters/
 !assets/characters/**

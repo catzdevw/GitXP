@@ -21,31 +21,4 @@ jobs:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           persist-credentials: false
-      - name: Generate per-run credentials and validate Compose
-        run: |
-          node scripts/setup.mjs
-          docker compose config --quiet
-      - name: Frozen install, lint, type checks, asset tests and production build
-        run: docker compose build api
-      - name: Start PostgreSQL, apply migrations and wait for both services
-        run: docker compose up --no-build --wait --wait-timeout 150
-      - name: Reapply migrations and run database contracts
-        run: |
-          docker compose run --rm --no-deps --entrypoint bash migrate -ec '
-            bash db/migrate.sh
-            psql -X -v ON_ERROR_STOP=1 -f db/tests/contract.sql
-            bash db/tests/race.sh
-          '
-      - name: Test the API with isolated sessions
-        run: GITXP_TEST_MODE=compose node tests/integration.mjs
-      - name: Exercise GitHub App authorization against disposable PostgreSQL
-        run: |
-          docker compose stop worker
-          export WORKER_DB_PASSWORD="$(sed -n 's/^WORKER_DB_PASSWORD=//p' .env)"
-          docker compose exec -T -e WORKER_DB_PASSWORD -e GITXP_TEST_MODE=compose api node --input-type=module < tests/auth.integration.mjs
-      - name: Show service state on failure
-        if: failure()
-        run: docker compose ps --all && docker compose logs --tail=60 api worker
-      - name: Remove ephemeral CI volumes
-        if: always()
-        run: docker compose down --volumes --remove-orphans
+      - uses: ./.github/actions/verify

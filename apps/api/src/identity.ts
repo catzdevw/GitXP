@@ -45,6 +45,14 @@ const sessionSQL = `SELECT p.player_id,p.github_id,p.handle,p.scoring_zone,p.dis
 export const lifetime = 7 * 86400;
 export class Identity {
   private db = connectIdentity();
+  async ready() {
+    await this.db.transaction(async (c) => {
+      const check = await c.query(
+        "SELECT has_function_privilege(current_user,'gitxp.start_sync(uuid)','EXECUTE') AND NOT pg_has_role(current_user,'gxp_owner','MEMBER') AS valid",
+      );
+      if (!check.rows[0]?.valid) throw Error("Authentication database unavailable");
+    });
+  }
   constructor(private readonly github: GitHub) {}
   private get config() {
     return this.github.settings;

@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { connect } from "@gitxp/database";
+import { connect, incident, revision, validateHosted } from "@gitxp/database";
 import { config, GitHub } from "@gitxp/github";
 import {
   Controller,
@@ -32,7 +32,10 @@ class Storage implements OnApplicationShutdown {
 
 @Controller()
 class AppController {
-  constructor(@Inject(Storage) private readonly storage: Storage) {}
+  constructor(
+    @Inject(Storage) private readonly storage: Storage,
+    @Inject("identity") private readonly identity: Identity | null,
+  ) {}
   @Get("health/live")
   live() {
     return { status: "ok" };
@@ -40,11 +43,19 @@ class AppController {
   @Get("health/ready")
   async ready(@Res() res: Response) {
     try {
-      await this.storage.db.ready();
-      return res.json({ status: "ready" });
+      await Promise.all([this.storage.db.ready(), this.identity?.ready()]);
+      return res.json({ status: "ready", revision });
     } catch {
+      void incident("api_unavailable");
       return res.status(503).json({ status: "unavailable" });
     }
+  }
+  @Get("health/worker")
+  async worker(@Res() res: Response) {
+    try {
+      if (await this.storage.db.workerReady()) return res.json({ status: "ready", revision });
+    } catch {}
+    return res.status(503).json({ status: "unavailable" });
   }
   @Get("api/v1/me/overview")
   async overview(@Req() req: Request, @Res() res: Response) {
@@ -99,6 +110,7 @@ class AppController {
 }
 
 export async function createApp(send: typeof fetch = fetch) {
+  validateHosted("api");
   const options = config(process.env);
   @Module({
     controllers: [AppController, AuthController],
@@ -114,6 +126,10 @@ export async function createApp(send: typeof fetch = fetch) {
   app.use(helmet());
   app.use((req: Request, res: Response, next: () => void) => {
     res.set("X-Request-Id", randomUUID());
+    if (req.path.startsWith("/api/"))
+      res.once("finish", () => {
+        if (res.statusCode >= 500) void incident("request_failed");
+      });
     if (req.path.startsWith("/api/") || req.path.startsWith("/health/"))
       res.set("Cache-Control", "no-store");
     next();
