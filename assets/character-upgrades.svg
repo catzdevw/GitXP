@@ -276,134 +276,134 @@
 
   <g transform="translate(40 118)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
-    <use href="#frontend-mage" x="0" y="0" width="176" height="215"/>
-    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#805BD1"/>
+    <use href="#frontend-mage" x="12" y="2" width="152" height="186"/>
+    <use href="#adept-upgrade" x="12" y="2" width="152" height="186" style="color:#805BD1"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Frontend Mage</text>
   </g>
   <g transform="translate(40 390)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
-    <use href="#frontend-mage" x="0" y="0" width="176" height="215"/>
-    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#805BD1"/>
+    <use href="#frontend-mage" x="12" y="2" width="152" height="186"/>
+    <use href="#ascendant-upgrade" x="12" y="2" width="152" height="186" style="color:#805BD1"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Frontend Mage</text>
   </g>
   <g transform="translate(40 662)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
-    <use href="#frontend-mage" x="0" y="0" width="176" height="215"/>
-    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#805BD1"/>
+    <use href="#frontend-mage" x="12" y="2" width="152" height="186"/>
+    <use href="#mythic-upgrade" x="12" y="2" width="152" height="186" style="color:#805BD1"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Frontend Mage</text>
   </g>
 
   <g transform="translate(228 118)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
-    <use href="#backend-knight" x="0" y="0" width="176" height="215"/>
-    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#2E82B9"/>
+    <use href="#backend-knight" x="12" y="2" width="152" height="186"/>
+    <use href="#adept-upgrade" x="12" y="2" width="152" height="186" style="color:#2E82B9"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Backend Knight</text>
   </g>
   <g transform="translate(228 390)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
-    <use href="#backend-knight" x="0" y="0" width="176" height="215"/>
-    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#2E82B9"/>
+    <use href="#backend-knight" x="12" y="2" width="152" height="186"/>
+    <use href="#ascendant-upgrade" x="12" y="2" width="152" height="186" style="color:#2E82B9"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Backend Knight</text>
   </g>
   <g transform="translate(228 662)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
-    <use href="#backend-knight" x="0" y="0" width="176" height="215"/>
-    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#2E82B9"/>
+    <use href="#backend-knight" x="12" y="2" width="152" height="186"/>
+    <use href="#mythic-upgrade" x="12" y="2" width="152" height="186" style="color:#2E82B9"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Backend Knight</text>
   </g>
 
   <g transform="translate(416 118)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
-    <use href="#database-golem" x="0" y="0" width="176" height="215"/>
-    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#4B9D6B"/>
+    <use href="#database-golem" x="12" y="2" width="152" height="186"/>
+    <use href="#adept-upgrade" x="12" y="2" width="152" height="186" style="color:#4B9D6B"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Database Golem</text>
   </g>
   <g transform="translate(416 390)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
-    <use href="#database-golem" x="0" y="0" width="176" height="215"/>
-    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#4B9D6B"/>
+    <use href="#database-golem" x="12" y="2" width="152" height="186"/>
+    <use href="#ascendant-upgrade" x="12" y="2" width="152" height="186" style="color:#4B9D6B"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Database Golem</text>
   </g>
   <g transform="translate(416 662)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
-    <use href="#database-golem" x="0" y="0" width="176" height="215"/>
-    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#4B9D6B"/>
+    <use href="#database-golem" x="12" y="2" width="152" height="186"/>
+    <use href="#mythic-upgrade" x="12" y="2" width="152" height="186" style="color:#4B9D6B"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Database Golem</text>
   </g>
 
   <g transform="translate(604 118)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
-    <use href="#devops-ranger" x="0" y="0" width="176" height="215"/>
-    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#D66D3A"/>
+    <use href="#devops-ranger" x="12" y="2" width="152" height="186"/>
+    <use href="#adept-upgrade" x="12" y="2" width="152" height="186" style="color:#D66D3A"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">DevOps Ranger</text>
   </g>
   <g transform="translate(604 390)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
-    <use href="#devops-ranger" x="0" y="0" width="176" height="215"/>
-    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#D66D3A"/>
+    <use href="#devops-ranger" x="12" y="2" width="152" height="186"/>
+    <use href="#ascendant-upgrade" x="12" y="2" width="152" height="186" style="color:#D66D3A"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">DevOps Ranger</text>
   </g>
   <g transform="translate(604 662)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
-    <use href="#devops-ranger" x="0" y="0" width="176" height="215"/>
-    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#D66D3A"/>
+    <use href="#devops-ranger" x="12" y="2" width="152" height="186"/>
+    <use href="#mythic-upgrade" x="12" y="2" width="152" height="186" style="color:#D66D3A"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">DevOps Ranger</text>
   </g>
 
   <g transform="translate(792 118)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
-    <use href="#testing-alchemist" x="0" y="0" width="176" height="215"/>
-    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#C18C26"/>
+    <use href="#testing-alchemist" x="12" y="2" width="152" height="186"/>
+    <use href="#adept-upgrade" x="12" y="2" width="152" height="186" style="color:#C18C26"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Testing Alchemist</text>
   </g>
   <g transform="translate(792 390)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
-    <use href="#testing-alchemist" x="0" y="0" width="176" height="215"/>
-    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#C18C26"/>
+    <use href="#testing-alchemist" x="12" y="2" width="152" height="186"/>
+    <use href="#ascendant-upgrade" x="12" y="2" width="152" height="186" style="color:#C18C26"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Testing Alchemist</text>
   </g>
   <g transform="translate(792 662)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
-    <use href="#testing-alchemist" x="0" y="0" width="176" height="215"/>
-    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#C18C26"/>
+    <use href="#testing-alchemist" x="12" y="2" width="152" height="186"/>
+    <use href="#mythic-upgrade" x="12" y="2" width="152" height="186" style="color:#C18C26"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Testing Alchemist</text>
   </g>
 
   <g transform="translate(980 118)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
-    <use href="#security-sentinel" x="0" y="0" width="176" height="215"/>
-    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#B94D68"/>
+    <use href="#security-sentinel" x="12" y="2" width="152" height="186"/>
+    <use href="#adept-upgrade" x="12" y="2" width="152" height="186" style="color:#B94D68"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Security Sentinel</text>
   </g>
   <g transform="translate(980 390)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
-    <use href="#security-sentinel" x="0" y="0" width="176" height="215"/>
-    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#B94D68"/>
+    <use href="#security-sentinel" x="12" y="2" width="152" height="186"/>
+    <use href="#ascendant-upgrade" x="12" y="2" width="152" height="186" style="color:#B94D68"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Security Sentinel</text>
   </g>
   <g transform="translate(980 662)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
-    <use href="#security-sentinel" x="0" y="0" width="176" height="215"/>
-    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#B94D68"/>
+    <use href="#security-sentinel" x="12" y="2" width="152" height="186"/>
+    <use href="#mythic-upgrade" x="12" y="2" width="152" height="186" style="color:#B94D68"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Security Sentinel</text>
   </g>
 
   <g transform="translate(1168 118)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
-    <use href="#documentation-bard" x="0" y="0" width="176" height="215"/>
-    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#198E8D"/>
+    <use href="#documentation-bard" x="12" y="2" width="152" height="186"/>
+    <use href="#adept-upgrade" x="12" y="2" width="152" height="186" style="color:#198E8D"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Documentation Bard</text>
   </g>
   <g transform="translate(1168 390)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
-    <use href="#documentation-bard" x="0" y="0" width="176" height="215"/>
-    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#198E8D"/>
+    <use href="#documentation-bard" x="12" y="2" width="152" height="186"/>
+    <use href="#ascendant-upgrade" x="12" y="2" width="152" height="186" style="color:#198E8D"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Documentation Bard</text>
   </g>
   <g transform="translate(1168 662)">
     <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
-    <use href="#documentation-bard" x="0" y="0" width="176" height="215"/>
-    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#198E8D"/>
+    <use href="#documentation-bard" x="12" y="2" width="152" height="186"/>
+    <use href="#mythic-upgrade" x="12" y="2" width="152" height="186" style="color:#198E8D"/>
     <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Documentation Bard</text>
   </g>
 </g>
