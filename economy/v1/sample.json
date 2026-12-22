@@ -1,0 +1,35 @@
+[
+  {
+    "key": "GitXP:pr:1",
+    "kind": "ship",
+    "at": "2026-12-22T01:31:35Z",
+    "sourceFiles": 31,
+    "paths": [
+      "assets/characters/backend-knight/adept.svg",
+      "docs/character-asset-guide.md"
+    ],
+    "verified": true
+  },
+  {
+    "key": "GitXP:pr:2",
+    "kind": "ship",
+    "at": "2026-12-22T01:45:50Z",
+    "sourceFiles": 35,
+    "paths": [
+      "assets/brand/icons/app-icon.svg",
+      "docs/brand-identity.md"
+    ],
+    "verified": true
+  },
+  {
+    "key": "GitXP:pr:3",
+    "kind": "ship",
+    "at": "2026-12-22T02:15:40Z",
+    "sourceFiles": 18,
+    "paths": [
+      "assets/badges/classes/backend-knight.svg",
+      "docs/achievement-badges.md"
+    ],
+    "verified": true
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "version": "v1-pilot.1",
+  "daily": {
+    "ship": 20,
+    "collaboration": 10,
+    "review": 10,
+    "report": 5
+  },
+  "curve": {
+    "firstStep": 20,
+    "stepGrowth": 4
+  },
+  "appearance": {
+    "initiate": 1,
+    "adept": 10,
+    "ascendant": 25,
+    "mythic": 50
+  },
+  "badges": {
+    "warriorShipDays": 100,
+    "activeDays": 30,
+    "windowDays": 42,
+    "guardianTestDays": 50,
+    "architectLevel": 50,
+    "crestLevel": 10,
+    "nightStart": 22,
+    "nightEnd": 5
+  },
+  "classes": {
+    "frontend": "frontend-mage",
+    "backend": "backend-knight",
+    "database": "database-golem",
+    "devops": "devops-ranger",
+    "testing": "testing-alchemist",
+    "security": "security-sentinel",
+    "documentation": "documentation-bard"
+  },
+  "exclude": "(^|/)(node_modules|vendor|generated|coverage|dist|build|snapshots|__snapshots__)(/|$)|(^|/)(package-lock\\.json|pnpm-lock\\.yaml|yarn\\.lock|.*\\.lock|.*\\.min\\.(css|js)|.*\\.map|.*\\.generated\\..*)$",
+  "paths": [
+    [
+      "documentation",
+      "(^|/)(docs?|guides?)/|\\.(md|mdx|rst|adoc)$"
+    ],
+    [
+      "testing",
+      "(^|/)(__tests__|tests?|specs?|e2e|cypress)/|\\.(spec|test)\\.[^/]+$|(^|/)(test_[^/]+\\.py|[^/]+_test\\.(py|go))$"
+    ],
+    [
+      "devops",
+      "(^|/)(\\.github/workflows|ci|infra|deploy|k8s|terraform)/|(^|/)(dockerfile(\\..+)?|compose\\.ya?ml|\\.gitlab-ci\\.yml)$|\\.tf$"
+    ],
+    [
+      "security",
+      "(^|/)(auth|authorization|security|permissions|access-control)/|\\.rego$"
+    ],
+    [
+      "database",
+      "(^|/)(db|database|migrations?|prisma)/|\\.(sql|prisma)$"
+    ],
+    [
+      "frontend",
+      "(^|/)(frontend|client|ui|components|views)/|\\.(jsx|tsx|vue|svelte|css|scss|html|svg)$"
+    ],
+    [
+      "backend",
+      "(^|/)(backend|server|api|routes|services|controllers|workers)/"
+    ]
+  ]
+}
