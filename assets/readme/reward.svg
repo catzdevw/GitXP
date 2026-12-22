@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 184" width="1200" height="276" role="img" aria-labelledby="title desc">
+<title id="title">First Blood · 20 XP</title>
+<desc id="desc">The sample player reaches level 2. Frontend and Documentation each receive half of the shipping reward.</desc>
+<style>
+  text { fill:#fff; font: bold 22px system-ui, sans-serif; }
+  .label { font: bold 17px monospace; letter-spacing: 1px; fill: #ffcc46; }
+  .amount { font: bold 38px system-ui, sans-serif; }
+  @media (prefers-reduced-motion: no-preference) {
+    .split { transform-origin: 444px 0; animation: earn .95s ease-out; }
+  }
+  @keyframes earn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>
+<rect width="800" height="184" rx="14" fill="#101126"/>
+<path d="M352 28V156" stroke="#45416e" stroke-width="2"/>
+<g transform="translate(15 28) scale(0.5)" stroke-linejoin="round" stroke-linecap="round"><defs>
+<linearGradient id="first-blood-gold" x2="20%" y2="100%"><stop offset="0%" stop-color="#fff4b0"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF701F"/><stop offset="100%" stop-color="#aa390e"/></linearGradient>
+<linearGradient id="first-blood-metal" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#cde6ff"/><stop offset="67%" stop-color="#859acc"/><stop offset="100%" stop-color="#3e4773"/></linearGradient>
+<linearGradient id="first-blood-rim" x2="20%" y2="100%"><stop offset="0%" stop-color="#fffbd4"/><stop offset="33%" stop-color="#ffce47"/><stop offset="67%" stop-color="#ff970c"/><stop offset="100%" stop-color="#c45112"/></linearGradient>
+<linearGradient id="first-blood-enamel" x2="20%" y2="100%"><stop offset="0%" stop-color="#970c32"/><stop offset="50%" stop-color="#420f29"/><stop offset="100%" stop-color="#101126"/></linearGradient>
+<linearGradient id="first-blood-silk" x2="20%" y2="100%"><stop offset="0%" stop-color="#ff978e"/><stop offset="50%" stop-color="#f72943"/><stop offset="100%" stop-color="#970c32"/></linearGradient>
+<linearGradient id="first-blood-deep" x2="20%" y2="100%"><stop offset="0%" stop-color="#f72943"/><stop offset="50%" stop-color="#970c32"/><stop offset="100%" stop-color="#420f29"/></linearGradient>
+<linearGradient id="first-blood-glass" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#99f4ff"/><stop offset="100%" stop-color="#319dd2"/></linearGradient>
+<linearGradient id="first-blood-honey" x2="20%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#FFCC46"/><stop offset="100%" stop-color="#FF701F"/></linearGradient>
+<linearGradient id="first-blood-ruby" x2="20%" y2="100%"><stop offset="0%" stop-color="#ffad80"/><stop offset="50%" stop-color="#fc3447"/><stop offset="100%" stop-color="#940d31"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#first-blood-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#f72943"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#970c32"/>
+<path d="M70 191L60 220" fill="none" stroke="#ff978e" stroke-width="3"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M76 161L136 184L106 244L82 224L48 232Z" fill="url(#first-blood-silk)" stroke="#101126" stroke-width="6"/>
+<path d="M68 191L56 224L84 217L104 235L114 211Z" fill="#f72943"/>
+<path d="M62 211L83 219L104 235L110 220L83 211Z" fill="#970c32"/>
+<path d="M70 191L60 220" fill="none" stroke="#ff978e" stroke-width="3"/>
+</g>
+<circle cx="128" cy="111" r="98" fill="url(#first-blood-rim)" stroke="#101126" stroke-width="6"/>
+<circle cx="128" cy="111" r="85" fill="url(#first-blood-enamel)" stroke="#5b241c" stroke-width="4"/>
+<path d="M37 98A92 92 0 0 1 119 19" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<g transform="translate(0)">
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+</g>
+<g transform="translate(74 36) scale(4.5)">
+
+<path fill="#FF701F" fill-rule="evenodd" d="M18 0h2v2h-2zM21 5h3v3h-3zM11 3h4v2h2v6h2V9h2v3h2v4h1v7h-2v3h-2v2h-3v2H7v-2H4v-2H2v-3H0v-7h2v-3h2v-3h2V9h2v3h2V9h3V5h-2Z"/>
+<path fill="#FFCC46" fill-rule="evenodd" d="M8 13h2v2h4v-2h2v2h2v2h2v7h-2v2H6v-2H4v-7h2v-2h2Z"/>
+<path fill="#101126" fill-rule="evenodd" d="M8 18h2v5H8zM14 18h2v5h-2z"/>
+
+</g>
+<g transform="translate(62 80) scale(0.7)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(194 134) scale(0.65)">
+<path d="M0 -14Q1 -2 12 0Q1 2 0 14Q-1 2 -12 0Q-1 -2 0 -14Z" fill="#fff4b0" stroke="#FFCC46" stroke-width="1.4"/>
+</g>
+<g transform="translate(128 207) scale(1.02)">
+<path d="M0 -20L20 0L0 20L-20 0Z" fill="url(#first-blood-gold)" stroke="#101126" stroke-width="4"/>
+<path d="M0 -17L0 0H-17Z" fill="#FFFFFF"/>
+<path d="M0 0V17L17 0Z" fill="#ee4903"/>
+<path d="M0 -13L3 -2L11 0L2 2L0 8L-2 2L-10 0L-2 -2Z" fill="#fff4b0"/>
+</g></g>
+<text class="label" x="155" y="58">FIRST BLOOD</text>
+<text class="amount" x="153" y="104">+20 XP</text>
+<text x="155" y="137">Player level 2</text>
+<g transform="translate(378 25) scale(0.203125)" stroke-linejoin="round" stroke-linecap="round"><defs>
+<linearGradient id="gxp-skills-frontend-mage-violet" x2="16%" y2="100%"><stop offset="0%" stop-color="#FAD0FF"/><stop offset="33%" stop-color="#BD69FF"/><stop offset="67%" stop-color="#5944BD"/><stop offset="100%" stop-color="#301355"/></linearGradient>
+</defs>
+<rect x="25" y="42" width="206" height="168" rx="20" fill="url(#gxp-skills-frontend-mage-violet)" stroke-width="9" stroke="#101126"/>
+<rect x="36" y="85" width="184" height="113" rx="10" fill="#272048" stroke-width="6" stroke="#101126"/>
+<circle cx="53" cy="65" r="6" fill="#FFFFFF"/>
+<circle cx="77" cy="65" r="6" fill="#FFFFFF"/>
+<circle cx="101" cy="65" r="6" fill="#FFFFFF"/>
+<path d="M94 111L57 142L94 172M162 111L199 142L162 172M139 107L116 178" fill="none" stroke-width="14" stroke="#E5C2FF"/></g>
+<g transform="translate(378 104) scale(0.203125)" stroke-linejoin="round" stroke-linecap="round"><defs>
+<linearGradient id="gxp-skills-documentation-bard-teal" x2="16%" y2="100%"><stop offset="0%" stop-color="#C4FFF9"/><stop offset="50%" stop-color="#33DEC9"/><stop offset="100%" stop-color="#007189"/></linearGradient>
+</defs>
+<path d="M21 55L128 78L235 55V202L128 224L21 202Z" fill="url(#gxp-skills-documentation-bard-teal)" stroke-width="8" stroke="#101126"/>
+<path d="M34 42Q88 33 128 63Q168 33 222 42V179Q172 174 128 202Q84 174 34 179Z" fill="#D3FFF2" stroke-width="7" stroke="#101126"/>
+<path d="M128 64V198M56 77L104 89M56 110L104 122M56 142L89 150M153 89L199 77M153 122L199 110M153 152L177 146" fill="none" stroke-width="9" stroke="#097675"/></g>
+<text x="444" y="52">Frontend</text><text x="768" y="52" text-anchor="end">+10 XP</text>
+<text x="444" y="131">Documentation</text><text x="768" y="131" text-anchor="end">+10 XP</text>
+<path d="M444 71h324M444 150h324" stroke="#323157" stroke-width="12"/>
+<g class="split" stroke-width="12"><path d="M444 71h162" stroke="#bc89ff"/><path d="M444 150h162" stroke="#4bf3d8"/></g>
+</svg>
