@@ -1,0 +1,1584 @@
+#dash .collectionTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 32px 0 26px;
+}
+#dash .collectionTop h1 {
+  font-size: clamp(36px, 3.1vw, 46px);
+}
+#dash .collectionTop p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.collectionCount {
+  min-width: 236px;
+  display: grid;
+  gap: 7px;
+  align-self: center;
+}
+.collectionCount span:first-child {
+  font-size: 14px;
+  font-weight: 560;
+  display: flex;
+  gap: 5px;
+  align-items: baseline;
+}
+.collectionCount b {
+  font: 700 24px Space;
+  letter-spacing: -0.05em;
+}
+.collectionCount .dTrack {
+  height: 13px;
+}
+#dash .collectionCount small {
+  font: 600 13px Inter;
+  margin-left: auto;
+  color: var(--heat);
+}
+.featurePair {
+  display: grid;
+  grid-template-columns: 1.26fr 1fr;
+  gap: 22px;
+}
+.featureCard {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  min-height: 219px;
+  padding: 26px 29px;
+  position: relative;
+  overflow: clip;
+  justify-content: space-between;
+  gap: 8px;
+}
+.featureCard.gold {
+  background:
+    radial-gradient(ellipse 83% 130% at 25% 60%, #fff5d8, transparent),
+    radial-gradient(#efcb7c 1px, transparent 1px) center / 15px 15px,
+    #ffe49b;
+}
+.featureCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  z-index: 1;
+}
+.eyeline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #873805;
+}
+#dash .eyeline svg {
+  width: 17px;
+  height: 17px;
+}
+#dash .featureCard h2 {
+  font-size: clamp(26px, 2.3vw, 35px);
+  margin: 10px 0 6px;
+  text-wrap: balance;
+}
+#dash .featureCard p {
+  font-size: 14px;
+  line-height: 1.48;
+  color: #4e4960;
+}
+.heroBtns {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+#dash .heroBtns button {
+  font-size: 14px;
+}
+#dash .heroBtns .cta {
+  min-height: 41px;
+  padding: 0 16px;
+}
+#dash .heroBtns .quiet {
+  font-size: 14px;
+}
+.quiet {
+  font-size: 14px;
+  gap: 6px;
+  font-weight: 630;
+  padding: 0 1px;
+  min-height: 39px;
+}
+.quiet:hover {
+  color: var(--heat);
+}
+.featArt {
+  display: grid;
+  place-items: center;
+  width: 36%;
+  height: 100%;
+  align-self: stretch;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+}
+.featArt img,
+.featArt .halo {
+  position: absolute;
+  width: min(94%, 183px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.featArt .halo {
+  width: 150%;
+  max-width: 340px;
+  z-index: -1;
+  opacity: 0.9;
+}
+.lootStar {
+  position: absolute;
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 27%,
+    75% 27%,
+    75% 40%,
+    100% 40%,
+    100% 60%,
+    75% 60%,
+    75% 75%,
+    60% 75%,
+    60% 100%,
+    40% 100%,
+    40% 75%,
+    25% 75%,
+    25% 60%,
+    0 60%,
+    0 40%,
+    25% 40%,
+    25% 27%,
+    40% 27%
+  );
+  background: #fff;
+  top: 13%;
+  left: 1%;
+  height: 19px;
+  aspect-ratio: 1;
+}
+.lootStar:nth-last-child(2) {
+  top: 8%;
+  left: 90%;
+  background: #f99217;
+  height: 15px;
+}
+.lootStar:last-child {
+  top: 78%;
+  left: 92%;
+  height: 21px;
+}
+.near {
+  background:
+    radial-gradient(ellipse 80% 130% at 21% 56%, var(--wash), transparent),
+    radial-gradient(var(--spot) 0.9px, transparent 1px) center / 15px 15px,
+    var(--tone);
+}
+.near .eyeline {
+  color: var(--c);
+}
+#dash .near h2 {
+  font-size: clamp(23px, 1.92vw, 29px);
+}
+#dash .near p {
+  font-size: 14px;
+}
+.near .featArt {
+  width: 35%;
+}
+.near .featArt img {
+  width: 110%;
+  max-width: 178px;
+}
+.near .featArt:before {
+  content: "";
+  position: absolute;
+  background: #ffffff45;
+  border-radius: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 0 1px #ffffffbd,
+    0 0 0 13px #ffffff35;
+}
+.near .dLine {
+  height: 10px;
+  max-width: 250px;
+  background: white;
+  margin: 15px 0 6px;
+  border: 1px solid #171632;
+}
+.near .dLink {
+  color: var(--c);
+  gap: 7px;
+  margin-top: 2px;
+}
+.collectionTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 31px 0 19px;
+}
+.switches {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #eeedf3;
+  border: 1px solid #dddae3;
+}
+.switches button {
+  min-height: 37px;
+  border-radius: 8px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+  color: #55516c;
+  border: 1.4px solid transparent;
+  font-weight: 590;
+}
+.switches button[aria-pressed="true"] {
+  background: #fff;
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+.switches button:hover {
+  background: white;
+}
+.switches button span {
+  font: 650 12px Inter;
+  color: #646076;
+}
+.switches button[aria-pressed="true"] span {
+  color: #ac3804;
+}
+.toolset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toolset select,
+.shelfSearch {
+  border-radius: 9px;
+  background: #fff;
+  border: 1.3px solid #c8c5d1;
+  color: #2a2843;
+  min-height: 43px;
+  padding: 0 12px;
+  font: 550 14px Inter;
+}
+.toolset select {
+  cursor: pointer;
+}
+.shelfSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 450;
+}
+.shelfSearch input {
+  outline: none;
+  font: inherit;
+  background: none;
+  border: none;
+  width: 145px;
+  color: #171632;
+  min-width: 0;
+}
+.shelfSearch:focus-within {
+  outline: 3px solid #6232b5;
+  outline-offset: 1px;
+}
+#badgesGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 19px 17px;
+}
+#badgesGrid .medal {
+  padding: 0;
+  overflow: clip;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  border-radius: 15px;
+}
+.medalArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 70% 95% at 50% 52%, #ffffffda, transparent),
+    radial-gradient(var(--spot) 0.85px, transparent 1px) center / 15px 15px,
+    var(--tone);
+  border-bottom: 1.3px solid #171632;
+  height: clamp(139px, 11.7vw, 170px);
+}
+.medalArt img {
+  height: 85%;
+  position: absolute;
+  object-fit: contain;
+  max-width: 93%;
+  transition: transform 0.22s;
+}
+.medal:hover .medalArt img,
+.itemArt:hover img {
+  transform: scale(1.07) rotate(-4deg);
+}
+.medal:hover,
+.collectible:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px #171632;
+}
+.unowned .medalArt {
+  background:
+    radial-gradient(ellipse 70% 95% at center, #fff, transparent),
+    radial-gradient(#d7d6de 0.85px, transparent 1px) center / 15px 15px,
+    #eeedf5;
+}
+.unowned .medalArt img {
+  filter: grayscale(0.79);
+  opacity: 0.75;
+}
+.stateDot {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  background: #daffe4;
+  color: #13522c;
+  border: 1.4px solid #171632;
+  display: grid;
+  place-items: center;
+}
+#dash .stateDot svg {
+  width: 15px;
+  height: 15px;
+}
+.unowned .stateDot {
+  background: #fff;
+  color: #54526a;
+  border-color: #8a889c;
+}
+.medalText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 7px;
+  text-align: center;
+  align-items: center;
+  padding: 14px 12px 15px;
+}
+.medalText > b {
+  font: 700 clamp(16px, 1.29vw, 19px) / 1.16 Space;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  margin: auto 0;
+}
+.medalText small {
+  color: #56546b;
+  font-size: 12px;
+  font-weight: 510;
+}
+.medalText .dLine {
+  height: 6px;
+  background: #edeaf4;
+  width: 92%;
+  margin-top: 1px;
+}
+.medalText .dLine i {
+  background: var(--c);
+}
+.medalText small.owned {
+  color: #226744;
+}
+#dash .noneFound {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  background: #fff;
+  border: 1px solid #d3d0db;
+  border-radius: 12px;
+}
+#dash .noneFound h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+#dash .cFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #605e77;
+  font-size: 13px;
+  margin-top: 22px;
+}
+.cFooter button,
+.cFooter span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 0;
+}
+.cFooter button:hover {
+  text-decoration: underline;
+}
+#dash .cFooter svg {
+  width: 16px;
+  height: 16px;
+}
+#sheet:has(.awardPane) {
+  background: #fffefa;
+  text-align: center;
+  width: min(480px, 93vw);
+  padding: 24px 30px 28px;
+}
+#sheet:has(.awardPane) h2 {
+  padding: 0;
+  margin: 5px auto 0;
+  font-size: 31px;
+}
+.awardArt {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  height: 192px;
+  position: relative;
+  isolation: isolate;
+}
+.awardArt img {
+  display: block;
+  position: absolute;
+  height: 166px;
+  max-width: 86%;
+  object-fit: contain;
+}
+.awardArt .ray {
+  z-index: -1;
+  height: 239px;
+  opacity: 0.76;
+}
+.awardArt .spray {
+  z-index: -1;
+  opacity: 0;
+  height: 216px;
+  max-width: 100%;
+}
+#sheet .awardPane p {
+  font-size: 15px;
+  margin: 4px auto 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+#sheet .awardPane .skillsExample {
+  font-size: 14px;
+  text-align: left;
+  background: #faf9f5;
+  padding: 14px 15px;
+  line-height: 1.55;
+}
+#sheet .awardPane .skillsExample p {
+  font-size: 14px;
+  margin: 0;
+}
+.awardPane .skillsExample .dLine {
+  margin: 9px 0;
+  background: white;
+  border: 1px solid #171632;
+  height: 10px;
+}
+.awardPane .skillsExample .dLine i {
+  background: #ff8727;
+}
+#sheet .awardPane .cta {
+  width: 100%;
+  min-height: 47px;
+  margin-top: 10px;
+}
+.awardPane .dLink {
+  margin-top: 3px;
+}
+.dimMedal .medalMain {
+  filter: grayscale(0.72);
+}
+.awardArt.playing .medalMain {
+  animation: medalRise 1.7s ease both;
+}
+.awardArt.playing .ray {
+  animation: burstIntro 1.75s ease-out both;
+}
+.awardArt.playing .spray {
+  animation: stardust 1.7s ease-out both;
+}
+@keyframes medalRise {
+  0% {
+    transform: translateY(9px) scale(0.84);
+  }
+  26% {
+    transform: translateY(-8px) rotate(-6deg) scale(1.1);
+  }
+  49% {
+    transform: translateY(-7px) rotate(5deg) scale(1.07);
+  }
+  83% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes burstIntro {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(58deg);
+    opacity: 0.76;
+  }
+}
+@keyframes stardust {
+  0% {
+    transform: scale(0.4) translateY(10%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(18%) scale(1.1);
+    opacity: 0;
+  }
+}
+#dash .dNav button {
+  padding-inline: 13px;
+}
+#dash .dNav {
+  gap: 3px;
+}
+#dash .switches img {
+  width: 24px;
+  height: 24px;
+}
+#dash .wTools {
+  margin-top: 0;
+}
+#dash .closetStatus {
+  font-size: 14px;
+  color: var(--muted);
+  gap: 8px;
+  display: flex;
+  align-items: center;
+}
+#dash .closetStatus svg {
+  color: #276249;
+}
+#wardrobeBody {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+#heroPick {
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+#heroPick button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 10px;
+  gap: 12px;
+  padding: 6px 8px;
+  min-width: 0;
+  min-height: 70px;
+  border: 1.5px solid transparent;
+}
+#heroPick button img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+#heroPick button:hover {
+  background: #faf9f5;
+}
+#heroPick button[aria-pressed="true"] {
+  background: var(--tone);
+  border-color: #171632;
+  box-shadow: 0 2px #171632;
+}
+#heroPick button b {
+  font: 700 16px / 1.15 Space;
+  letter-spacing: -0.04em;
+  display: block;
+}
+#heroPick button small {
+  font-size: 12px;
+  color: #53506b;
+  margin-top: 3px;
+  display: block;
+}
+#wardrobePanel {
+  display: grid;
+  grid-template-columns: 41% minmax(0, 1fr);
+  align-self: stretch;
+  overflow: clip;
+}
+.wStage {
+  background:
+    radial-gradient(ellipse 75% 60% at center, #ffffffdb, transparent),
+    radial-gradient(var(--spot) 1px, transparent 1px) center / 16px 16px,
+    var(--tone);
+  border-right: 1.8px solid #171632;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px 20px 26px;
+  justify-content: space-between;
+  isolation: isolate;
+  min-height: 506px;
+}
+.wHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+.wHead button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: white;
+  border: 1.4px solid #171632;
+}
+.wHead button:hover {
+  background: #ffecd8;
+}
+.wTag {
+  font-weight: 650;
+  border: 1.4px solid #171632;
+  padding: 6px 10px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+#dash .wTag svg {
+  height: 16px;
+  width: 16px;
+}
+#closetArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 0 3%;
+  isolation: isolate;
+}
+#closetArt:before {
+  content: "";
+  width: 85%;
+  aspect-ratio: 1;
+  position: absolute;
+  background: #ffffff30;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #ffffffaf,
+    0 0 0 13px #ffffff30,
+    0 0 0 14px #ffffffa0;
+  z-index: -1;
+}
+#dash #closetArt > svg,
+#closetArt > img {
+  width: 127%;
+  height: 127%;
+  object-fit: contain;
+  position: absolute;
+  top: -21%;
+  left: -13.5%;
+}
+#closetArt > img {
+  width: 92%;
+  height: 92%;
+  top: 5%;
+  left: 4%;
+}
+#closetArt .lootStar {
+  background: var(--c);
+  opacity: 0.65;
+}
+.wStage .playSpell {
+  background: #fffefa;
+  border: 1.5px solid #171632;
+  box-shadow: 0 3px #171632;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-size: 14px;
+  gap: 8px;
+  font-weight: 650;
+  white-space: nowrap;
+  z-index: 2;
+}
+.playSpell svg {
+  fill: var(--c);
+}
+.wDetails {
+  padding: clamp(24px, 2.4vw, 36px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#dash .wDetails h2 {
+  font-size: clamp(29px, 2.55vw, 37px);
+}
+.wDetails h2 span {
+  color: var(--c);
+}
+#dash .wDetails .eyeline {
+  color: var(--c);
+  margin-bottom: 9px;
+}
+.wTrack {
+  display: flex;
+  justify-content: space-between;
+  color: #525069;
+  font-size: 13px;
+  margin: 13px 0 7px;
+}
+.wTrack strong {
+  color: #171632;
+}
+.wDetails .dLine {
+  height: 9px;
+  background: var(--tone);
+}
+#dash .formsHead {
+  margin: 22px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+#dash .formsHead h3 {
+  font: 700 19px Space;
+  letter-spacing: -0.04em;
+}
+.formsHead button {
+  font-weight: 610;
+  color: #a23605;
+  font-size: 13px;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0;
+}
+.formsHead button:hover {
+  text-decoration: underline;
+}
+#formsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+#formsGrid button {
+  flex-direction: column;
+  position: relative;
+  align-items: center;
+  border: 1.4px solid #ceccd8;
+  border-radius: 10px;
+  min-width: 0;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 13px 1px 9px;
+  line-height: 1.2;
+}
+#formsGrid button:hover {
+  background: var(--wash);
+}
+#formsGrid button[aria-pressed="true"] {
+  color: var(--c);
+  background: var(--wash);
+  border-color: var(--c);
+  box-shadow: 0 0 0 1px var(--c);
+}
+#formsGrid button img {
+  width: 87%;
+  max-width: 86px;
+  aspect-ratio: 1;
+}
+#formsGrid button svg {
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  height: 14px;
+  width: 14px;
+}
+#formsGrid button small {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wRequirement {
+  min-height: 67px;
+  padding: 16px 0 10px;
+  font-size: 14px;
+  color: #514e66;
+  line-height: 1.45;
+}
+.wRequirement b {
+  color: #171632;
+}
+#dash .wDetails .cta {
+  width: 100%;
+  min-height: 47px;
+  font-size: 15px;
+}
+#dash .wDetails .cta:disabled {
+  transform: none;
+  box-shadow: none;
+  color: #48465d;
+  background: #eeedf3;
+  border-color: #d3d2dc;
+  cursor: default;
+}
+#dash .wDetails .cta:disabled.currentLook {
+  background: #e4f9ea;
+  color: #155c40;
+  border-color: #b5e2c1;
+}
+.wCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0 15px;
+}
+.wCompare div {
+  display: grid;
+  justify-items: center;
+  padding: 14px 4px;
+  background: var(--wash);
+  border-radius: 12px;
+  text-align: center;
+}
+.wCompare img {
+  width: 100%;
+  max-width: 182px;
+  min-width: 128px;
+}
+.wCompare small {
+  font-weight: 600;
+  color: #56536b;
+}
+.wCompare b {
+  font: 700 20px Space;
+}
+#itemsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.collectible {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: clip;
+  align-items: stretch;
+}
+.itemArt {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 190px;
+  background:
+    radial-gradient(ellipse at center, #ffffffdb, transparent),
+    radial-gradient(var(--spot) 1px, transparent 1px) center / 15px 15px,
+    var(--tone);
+  border-bottom: 1px solid #171632;
+}
+.itemArt img {
+  width: 145px;
+  transition: transform 0.18s;
+}
+.itemName {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 19px 20px;
+}
+.itemName b {
+  font: 700 21px Space;
+  letter-spacing: -0.04em;
+}
+.itemName small {
+  display: block;
+  font-weight: 500;
+  color: #646078;
+  margin-top: 2px;
+}
+#dash .dFoot,
+#dash .cFooter {
+  padding-bottom: 3px;
+}
+@media (max-width: 1150px) {
+  #dash .dNav button {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  #wardrobeBody {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 15px;
+  }
+  #heroPick {
+    padding: 8px;
+  }
+  #heroPick button {
+    gap: 8px;
+    padding-inline: 5px;
+  }
+  #heroPick button img {
+    width: 41px;
+    height: 41px;
+  }
+  #heroPick button b {
+    font-size: 14px;
+  }
+  #wardrobePanel {
+    grid-template-columns: 38% 62%;
+  }
+  .wDetails {
+    padding: 23px;
+  }
+  #formsGrid button {
+    font-size: 12px;
+  }
+  .featureCard {
+    padding: 20px;
+    min-height: 205px;
+  }
+  .featureCard .heroBtns {
+    gap: 13px;
+  }
+  #dash .heroBtns .cta {
+    padding-inline: 11px;
+  }
+  #badgesGrid {
+    gap: 15px;
+  }
+}
+@media (max-width: 990px) {
+  #dash .dUser span:nth-child(2) {
+    display: none;
+  }
+  #dash .dNav button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #dash .dNav {
+    gap: 2px;
+  }
+  #wardrobeBody {
+    display: block;
+  }
+  #heroPick {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 17px;
+    gap: 8px;
+  }
+  #heroPick button {
+    display: grid;
+    justify-items: center;
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 6px 0;
+    min-height: 0;
+    border: 1px solid #cac9d5;
+    background: white;
+  }
+  #heroPick button b,
+  #heroPick button small {
+    display: none;
+  }
+  #heroPick button img {
+    width: 54px;
+    height: 54px;
+  }
+  #wardrobePanel {
+    grid-template-columns: 39% 61%;
+  }
+  .wStage {
+    min-height: 410px;
+  }
+  #badgesGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .featurePair {
+    grid-template-columns: 1.12fr 1fr;
+    gap: 15px;
+  }
+  .heroBtns {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .featureCopy {
+    min-width: 55%;
+  }
+  #dash .heroBtns button {
+    font-size: 13px;
+  }
+  #dash .featureCard p {
+    font-size: 13px;
+  }
+  #dash .featureCard h2 {
+    font-size: 24px;
+  }
+  .featureCard {
+    padding: 17px;
+  }
+  .featureCard.gold .featArt {
+    width: 30%;
+  }
+  #dash .switches button {
+    padding-inline: 10px;
+  }
+  .shelfSearch input {
+    width: 108px;
+  }
+  .collectionTools {
+    gap: 10px;
+  }
+}
+@media (max-width: 800px) {
+  #dash .dTop .dWrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 9px;
+  }
+  #dash .dUser span:nth-child(2) {
+    display: block;
+  }
+  #dash .dNav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  #dash .dNav button {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  #dash .dNav [aria-current]:before {
+    display: none;
+  }
+  #dash .collectionTop {
+    margin: 21px 0 17px;
+  }
+  #dash .collectionTop p {
+    font-size: 14px;
+  }
+  #dash .collectionTop h1 {
+    font-size: 34px;
+  }
+  .collectionCount {
+    min-width: 170px;
+  }
+  .collectionTools {
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .collectionTools .toolset {
+    flex: 1;
+  }
+  .shelfSearch {
+    min-width: 110px;
+    flex: 1;
+  }
+  .shelfSearch input {
+    width: 100%;
+  }
+  #badgesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .featureCard.gold .featArt {
+    width: 33%;
+  }
+  .heroBtns {
+    gap: 7px;
+  }
+  #dash .near h2 {
+    font-size: 21px;
+  }
+  #dash .heroBtns button {
+    font-size: 12px;
+  }
+  #dash .heroBtns button svg {
+    width: 14px;
+  }
+  .featureCard {
+    padding: 16px;
+  }
+}
+@media (max-width: 680px) {
+  #dash .collectionTop {
+    display: block;
+  }
+  .collectionCount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-top: 9px;
+  }
+  .collectionCount span:first-child {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .collectionCount b {
+    font-size: 18px;
+  }
+  #dash .collectionCount small {
+    display: none;
+  }
+  .collectionCount .dTrack {
+    flex: 1;
+  }
+  .featurePair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .featureCard {
+    padding: 17px;
+    min-height: 161px;
+  }
+  #dash .near h2 {
+    font-size: 23px;
+  }
+  #dash .heroBtns button {
+    font-size: 13px;
+  }
+  #dash .heroBtns .cta {
+    min-height: 38px;
+  }
+  #dash .near .featArt {
+    width: 30%;
+  }
+  .near .dLine {
+    margin: 10px 0 4px;
+  }
+  #badgesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .switches {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .switches button {
+    font-size: 13px;
+    gap: 5px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  #dash .switches button {
+    padding-inline: 5px;
+  }
+  .switches button span {
+    font-size: 11px;
+  }
+  #dash .closetStatus {
+    display: none;
+  }
+  #wardrobePanel {
+    display: block;
+  }
+  .wStage {
+    border-right: none;
+    border-bottom: 1.6px solid #171632;
+    padding: 10px 13px 16px;
+    min-height: 0;
+    height: 250px;
+    position: relative;
+    justify-content: flex-start;
+  }
+  #closetArt {
+    position: absolute;
+    width: 185px;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    z-index: -1;
+  }
+  #closetArt:before {
+    width: 100%;
+  }
+  .wTag {
+    font-size: 11px;
+    gap: 3px;
+    padding: 6px;
+  }
+  .wHead button {
+    width: 36px;
+    height: 36px;
+  }
+  .wStage .playSpell {
+    margin-top: auto;
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+  #heroPick {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  #heroPick button img {
+    width: 100%;
+    height: auto;
+  }
+  #heroPick button {
+    padding: 1px;
+    display: flex;
+  }
+  #heroPick button span {
+    display: none;
+  }
+  .wDetails {
+    padding: 17px 18px 21px;
+  }
+  #dash .wDetails h2 {
+    font-size: 29px;
+  }
+  #dash .wDetails .eyeline {
+    display: none;
+  }
+  #dash .formsHead {
+    margin: 14px 0 7px;
+  }
+  #formsGrid {
+    gap: 6px;
+  }
+  #formsGrid button {
+    font-size: clamp(10px, 2.9vw, 13px);
+    padding: 8px 1px;
+  }
+  #formsGrid button img {
+    width: 75%;
+  }
+  #formsGrid button small {
+    font-size: 11px;
+  }
+  #formsGrid button svg {
+    width: 11px;
+    height: 11px;
+    right: 4px;
+    top: 4px;
+  }
+  .wRequirement {
+    font-size: 13px;
+    min-height: 0;
+    padding: 12px 0;
+  }
+  .wTools {
+    margin-bottom: 13px;
+  }
+  #itemsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+  .itemArt {
+    height: 134px;
+  }
+  .itemArt img {
+    width: 111px;
+  }
+  .itemName {
+    padding: 12px;
+    gap: 2px;
+  }
+  .itemName b {
+    font-size: 16px;
+  }
+  .itemName small {
+    font-size: 11px;
+  }
+  #dash .itemName svg {
+    width: 15px;
+  }
+  #dash .cFooter {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  #sheet:has(.awardPane) {
+    padding: 22px 17px;
+  }
+  .medalText {
+    padding: 13px 8px;
+  }
+  .medalArt {
+    height: 136px;
+  }
+  .stateDot {
+    height: 23px;
+    width: 23px;
+    top: 7px;
+    right: 7px;
+  }
+  .medalText small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 550px) {
+  #dash .dNav button:nth-child(2),
+  #dash .dNav button:nth-child(3) {
+    display: none;
+  }
+  #dash .dNav button {
+    font-size: 13px;
+    padding: 0 10px;
+    height: 37px;
+  }
+  #dash .collectionTop h1 {
+    font-size: 32px;
+  }
+  #dash .collectionTop p {
+    display: none;
+  }
+  #dash .dTop .dWrap {
+    gap: 6px;
+    padding-block: 10px;
+  }
+  #dash .dUser {
+    font-size: 13px;
+  }
+  #dash .collectionTools {
+    margin-bottom: 15px;
+    gap: 12px;
+  }
+  #dash .cFooter span {
+    font-size: 11px;
+  }
+  .heroBtns {
+    flex-wrap: nowrap;
+  }
+  #dash .featureCard.gold .featArt {
+    width: 31%;
+  }
+}
+@media (max-width: 365px) {
+  #dash .dNav button {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  #dash .switches button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .switches button span {
+    display: none;
+  }
+  #dash .heroBtns .cta {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  #dash .featureCard h2 {
+    font-size: 21px;
+  }
+  #dash .heroBtns button {
+    font-size: 12px;
+  }
+  #dash .dUser span:nth-child(2) {
+    display: none;
+  }
+  .featureCard {
+    padding: 14px;
+  }
+  #badgesGrid {
+    gap: 10px;
+  }
+  .medalText > b {
+    font-size: 15px;
+  }
+  .wDetails {
+    padding-inline: 12px;
+  }
+  .wTrack {
+    font-size: 12px;
+  }
+  #sheet:has(.awardPane) {
+    padding-inline: 13px;
+  }
+  .itemName {
+    padding: 11px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .awardArt.playing img {
+    animation: none !important;
+  }
+}
+.featArt .halo {
+  max-width: 235px;
+}
+.near .featArt:before {
+  max-width: 171px;
+}
+#heroPick button {
+  cursor: pointer;
+}
+#wardrobePanel .wStage .playSpell:hover {
+  background: #fff2db;
+  transform: translateY(-1px);
+}
+#wardrobePanel .playSpell {
+  white-space: normal;
+}
+#sheet .awardPane .viewC {
+  margin: 0 auto 4px;
+  display: flex;
+}
+#dash .featureCard.gold .featArt .halo {
+  max-height: 210px;
+}
+@media (max-width: 680px) {
+  #dash .featureCard.gold .featArt .halo {
+    max-height: 155px;
+  }
+}
+@media (max-width: 365px) {
+  #sheet .wCompare img {
+    min-width: 0;
+  }
+  #dash .heroBtns {
+    gap: 9px;
+  }
+  #dash .heroBtns .quiet {
+    font-size: 12px;
+    gap: 3px;
+  }
+  #dash .heroBtns .cta {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+}
+#closetArt,
+#closetArt * {
+  pointer-events: none;
+}
+.wHead {
+  z-index: 2;
+}
+.awardArt .ray {
+  height: 188px;
+}
+.awardArt .spray {
+  height: 177px;
+}
+.awardArt .medalMain {
+  height: 145px;
+}
+.awardArt {
+  margin: 5px 0;
+}
+.awardArt.dimMedal .ray {
+  filter: grayscale(0.85);
+  opacity: 0.45;
+}
+.itemArt .lootStar:last-child {
+  left: auto;
+  right: 6%;
+}
+.itemArt .lootStar:nth-last-child(2) {
+  left: auto;
+  right: 9%;
+}
+.itemArt .lootStar:first-of-type {
+  left: 6%;
+}
+#dash #closetArt > svg {
+  overflow: visible;
+  width: 118%;
+  height: 118%;
+  left: -9%;
+  top: -15%;
+}
+.wStage {
+  overflow: clip;
+}
+@media (max-width: 680px) {
+  #closetArt {
+    width: 170px;
+    top: 40px;
+    left: calc(50% - 85px);
+    transform: none;
+  }
+  #dash #closetArt > svg {
+    width: 122%;
+    height: 122%;
+    left: -11%;
+    top: -16%;
+  }
+  #dash #closetArt.lateForm > svg {
+    width: 110%;
+    height: 110%;
+    left: -5%;
+    top: -9%;
+  }
+}
+@media (max-width: 365px) {
+  .shelfSearch input {
+    font-size: 13px;
+  }
+  .shelfSearch {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 365px) {
+  #dash .wTag svg {
+    display: none;
+  }
+  #dash .wTag {
+    font-size: 10px;
+    padding-inline: 5px;
+  }
+  #dash .wStage {
+    padding-inline: 8px;
+  }
+}

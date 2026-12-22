@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Winged XP" stroke-linejoin="round" stroke-linecap="round">
+<title>Winged XP</title>
+<desc>Silver wings and a golden halo surround an amber crystal.</desc>
+<defs>
+<linearGradient id="gxp-crystals-winged-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-crystals-winged-steel" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="33%" stop-color="#DDEAFF"/><stop offset="67%" stop-color="#A4B3DC"/><stop offset="100%" stop-color="#58608A"/></linearGradient>
+</defs>
+<g transform="translate(0)">
+<path d="M81 105Q26 85 20 44Q6 75 25 103L8 91Q10 125 35 137L15 133Q26 160 55 166L38 169Q73 198 104 167Z" fill="url(#gxp-crystals-winged-steel)" stroke-width="5" stroke="#101126"/>
+<path d="M18 68Q34 100 72 114L76 131Q27 112 18 68Z M17 105Q41 131 77 139L81 149Q39 143 17 105Z M30 143L83 156Q54 169 30 143Z" fill="#FFFFFF"/>
+<path d="M21 98Q43 125 83 134M32 135Q50 151 86 154M49 165Q74 174 91 162" fill="none" stroke-width="3" stroke="#686489"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M81 105Q26 85 20 44Q6 75 25 103L8 91Q10 125 35 137L15 133Q26 160 55 166L38 169Q73 198 104 167Z" fill="url(#gxp-crystals-winged-steel)" stroke-width="5" stroke="#101126"/>
+<path d="M18 68Q34 100 72 114L76 131Q27 112 18 68Z M17 105Q41 131 77 139L81 149Q39 143 17 105Z M30 143L83 156Q54 169 30 143Z" fill="#FFFFFF"/>
+<path d="M21 98Q43 125 83 134M32 135Q50 151 86 154M49 165Q74 174 91 162" fill="none" stroke-width="3" stroke="#686489"/>
+</g>
+<ellipse cx="128" cy="32" rx="54" ry="16" fill="none" stroke-width="15" stroke="#101126"/>
+<ellipse cx="128" cy="32" rx="54" ry="16" fill="none" stroke-width="8" stroke="url(#gxp-crystals-winged-gold)"/>
+<g transform="translate(128 137) rotate(0) scale(0.94)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(0)">
+<g transform="translate(59 69) scale(0.9)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+<rect x="41" y="196" width="10" height="10" rx="0" fill="#FFCC46"/>
+<rect x="69" y="210" width="7" height="7" rx="0" fill="#FF701F"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<g transform="translate(59 69) scale(0.9)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+<rect x="41" y="196" width="10" height="10" rx="0" fill="#FFCC46"/>
+<rect x="69" y="210" width="7" height="7" rx="0" fill="#FF701F"/>
+</g>
+</svg>

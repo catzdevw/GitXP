@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Testing" stroke-linejoin="round" stroke-linecap="round">
+<title>Testing</title>
+<desc>A golden flask with a checkmark.</desc>
+<defs>
+<linearGradient id="gxp-skills-testing-alchemist-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-skills-testing-alchemist-ice" x2="16%" y2="100%"><stop offset="0%" stop-color="#FAFFFF"/><stop offset="50%" stop-color="#A4F8FF"/><stop offset="100%" stop-color="#6097BB"/></linearGradient>
+</defs>
+<path d="M90 39H166V98L220 186Q231 213 204 219H52Q22 214 37 184L90 98Z" fill="url(#gxp-skills-testing-alchemist-ice)" stroke-width="9" stroke="#101126"/>
+<rect x="77" y="26" width="102" height="32" rx="10" fill="url(#gxp-skills-testing-alchemist-gold)" stroke-width="8" stroke="#101126"/>
+<path d="M76 142Q103 126 131 140Q159 153 178 141L211 196Q210 206 200 206H55Q39 206 47 191Z" fill="url(#gxp-skills-testing-alchemist-gold)" stroke-width="4" stroke="#101126"/>
+<path d="M92 166L117 187L165 143" fill="none" stroke-width="15" stroke="#101126"/>
+<circle cx="110" cy="105" r="9" fill="#FFFFFF"/>
+</svg>

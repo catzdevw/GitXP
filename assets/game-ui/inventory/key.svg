@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Chest key" stroke-linejoin="round" stroke-linecap="round">
+<title>Chest key</title>
+<desc>A gold key with a faceted orange bow.</desc>
+<defs>
+<linearGradient id="gxp-inventory-key-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+</defs>
+<g transform="rotate(40 128 128)">
+<path d="M115 103V235H142V213H166V192H142V181H159V161H142V103Z" fill="url(#gxp-inventory-key-gold)" stroke-width="6" stroke="#101126"/>
+<circle cx="96" cy="71" r="30" fill="none" stroke-width="24" stroke="#101126"/>
+<circle cx="96" cy="71" r="30" fill="none" stroke-width="13" stroke="url(#gxp-inventory-key-gold)"/>
+<circle cx="160" cy="71" r="30" fill="none" stroke-width="24" stroke="#101126"/>
+<circle cx="160" cy="71" r="30" fill="none" stroke-width="13" stroke="url(#gxp-inventory-key-gold)"/>
+<circle cx="128" cy="46" r="30" fill="none" stroke-width="24" stroke="#101126"/>
+<circle cx="128" cy="46" r="30" fill="none" stroke-width="13" stroke="url(#gxp-inventory-key-gold)"/>
+<rect x="101" y="111" width="55" height="20" rx="8" fill="url(#gxp-inventory-key-gold)" stroke-width="5" stroke="#101126"/>
+<path d="M123 140V223" fill="none" stroke-width="5" stroke="#FFF5AC"/>
+<g transform="translate(128 75) rotate(0) scale(0.41)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+</g>
+<g transform="translate(80 64) scale(1)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFCC46"/>
+</g>
+<rect x="193" y="171" width="11" height="11" rx="0" fill="#FF701F"/>
+</svg>

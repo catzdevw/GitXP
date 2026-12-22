@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ember streak" stroke-linejoin="round" stroke-linecap="round">
+<title>Ember streak</title>
+<desc>A small two-tone flame.</desc>
+<defs>
+<linearGradient id="gxp-streaks-ember-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-streaks-ember-fire" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFCC46"/><stop offset="50%" stop-color="#FF701F"/><stop offset="100%" stop-color="#CA2109"/></linearGradient>
+</defs>
+<path d="M130 64Q137 105 100 128L91 111C42 169 76 222 127 222Q199 222 187 151L171 167Q184 121 130 64Z" fill="url(#gxp-streaks-ember-fire)" stroke-width="5" stroke="#101126"/>
+<path d="M125 137Q125 159 104 169Q85 212 128 213Q172 208 151 157L145 174Z" fill="url(#gxp-streaks-ember-gold)"/>
+<rect x="85" y="65" width="13" height="13" rx="0" fill="#FF701F"/>
+<rect x="148" y="40" width="16" height="16" rx="0" fill="#FFCC46"/>
+<rect x="166" y="97" width="10" height="10" rx="0" fill="#FF701F"/>
+</svg>

@@ -1,0 +1,178 @@
+"""Optional Chromium smoke test. Run after building apps/web with Python Playwright installed."""
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+
+class Static(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def exercise(browser, base, width):
+    page = browser.new_page(viewport={"width": width, "height": 860})
+    page.set_default_timeout(5000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.route("**/api/**", lambda route: route.fulfill(status=401, body=""))
+    find = page.locator
+
+    def visit(path):
+        page.goto(base + "#" + path)
+        page.wait_for_function("document.querySelector('main h1') && !document.querySelector('.uLoad')")
+        page.wait_for_timeout(80)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, path)
+
+    def click(text):
+        page.get_by_role("button", name=text, exact=True).click()
+
+    visit("home")
+    expect(find("#party button")).to_have_count(7)
+    click("Characters")
+    expect(find("#earned")).to_have_text("Class preview")
+    expect(find("#liveArt svg")).to_have_count(1)
+    page.keyboard.press("ArrowRight")
+    expect(find("#tourName")).to_have_text("Backend Knight")
+    # Exercise the existing read-only integration without a database or credentials.
+    page.unroute("**/api/**")
+    ids = ["frontend-mage", "backend-knight", "database-golem", "devops-ranger",
+           "testing-alchemist", "security-sentinel", "documentation-bard"]
+    rows = [{"classId": name, "skill": name.split("-")[0], "progress": {"xp": 324},
+             "unlocked": ["initiate", "adept"], "equipped": "adept"} for name in ids]
+    page.route("**/api/**", lambda route: route.fulfill(json=rows))
+    page.route("**/api/**", lambda route: route.fulfill(status=503, body=""), times=1)
+    visit("character-2")
+    click("Retry progress")
+    expect(find("#earned")).to_contain_text("324 XP")
+    for i in range(7):
+        find("#members button").nth(i).click()
+        expect(find("#tag")).to_have_text("Adept")
+        for tier in range(4):
+            find("#looks button").nth(tier).click()
+            expect(find("#looks button").nth(tier)).to_have_attribute("aria-pressed", "true")
+            expect(find("#liveArt svg")).to_have_count(1)
+            expect(find("#liveArt parsererror")).to_have_count(0)
+    visit("sign-up")
+    click("Continue with GitHub")
+    find("#result").select_option("Access declined")
+    click("Continue demo")
+    expect(find("[role=alert]")).to_contain_text("Access declined")
+    click("Try again")
+    click("Continue demo")
+    click("Continue")
+    expect(find(".goRow .cta")).to_be_disabled()
+    find(".grantSelect").select_option("pending")
+    click("Simulate approval")
+    find(".find input").fill("no-matches")
+    click("Clear search")
+    find(".pick").first.click()
+    click("Review setup")
+    find(".summary select").select_option("partial")
+    click("Start first sync")
+    page.reload()
+    click("Retry sync")
+    expect(find(".partyDone")).to_contain_text("20 XP")
+    click("Go to dashboard")
+    expect(find(".focusCard")).to_contain_text("20 XP total")
+    visit("account")
+    click("Sign out")
+    click("Confirm sign out")
+    click("Sign in")
+    click("Sign in with GitHub")
+    click("Continue demo")
+    expect(find(".focusCard")).to_contain_text("1,935 XP total")
+    find("#rangeD").select_option("30")
+    expect(find(".plotDay")).to_have_count(30)
+    click("Activity")
+    find(".filters select").first.select_option("Pending")
+    expect(find(".eventRow")).to_have_count(2)
+    find(".eventRow").first.click()
+    page.keyboard.press("Escape")
+    click("Achievements")
+    expect(find(".medal")).to_have_count(15)
+    find(".toolset select").select_option("Unlocked")
+    expect(find(".medal")).to_have_count(5)
+    find(".medal").first.click()
+    find("dialog").get_by_role("button", name="Replay").click()
+    page.keyboard.press("Escape")
+    click("Inventory")
+    find("#formsGrid button").last.click()
+    expect(find("#applyC")).to_be_disabled()
+    find("#formsGrid button").first.click()
+    click("Equip Initiate")
+    page.reload()
+    expect(find(".wRequirement")).to_contain_text("Initiate is equipped")
+    click("Item gallery")
+    expect(find(".collectible")).to_have_count(6)
+    click("Mina Reyes, developer profile")
+    click("Choose featured character")
+    find(".leadList button").last.click()
+    expect(find(".nameP")).to_contain_text("Documentation Bard")
+    click("Share profile")
+    click("Select all")
+    click("Review visitor view")
+    with page.expect_download() as pending:
+        click("Download SVG")
+    card = pending.value.path().read_text()
+    assert "1,035 XP" in card and "data:image/svg+xml;base64," in card
+    assert all(value not in card for value in ["1,935", "quest-api", "field-notes", "/assets/"])
+    click("Confirm public preview")
+    click("Visitor view")
+    page.keyboard.press("Escape")
+    click("Unpublish")
+    click("Withdraw preview")
+    click("Preferences")
+    click("Moonlight")
+    page.get_by_role("switch").click()
+    page.reload()
+    expect(find("#dash.night.still")).to_be_visible()
+    visit("character-0")
+    expect(find("#liveArt img")).to_be_visible()
+    expect(find("#motionToggle")).to_be_disabled()
+    visit("connection")
+    click("Disconnect")
+    click("Confirm disconnect")
+    visit("activity")
+    expect(find(".dBlank")).to_contain_text("Activity hidden")
+    visit("sharing")
+    expect(find(".blankP")).to_contain_text("Sharing unavailable")
+    visit("connection")
+    click("Reconnect")
+    click("Simulate reconnection")
+    expect(find(".statusP")).to_have_text("Connected")
+    visit("dashboard")
+    click("Demo options")
+    find("#mode").select_option("empty")
+    click("Apply demo")
+    expect(find(".focusCard")).to_contain_text("0 XP total")
+    visit("account")
+    click("Delete account")
+    click("Verify sample account")
+    expect(find("dialog .cta")).to_be_disabled()
+    find("#confirm").fill("DELETE")
+    click("Delete demo account")
+    expect(find("#home")).to_be_visible()
+    visit("profile")
+    expect(find("#uError")).to_contain_text("Sign in again")
+    visit("unknown")
+    expect(find("#uError")).to_contain_text("404")
+    assert not errors, errors
+    print(f"All eight flows passed at {width}px", flush=True)
+    page.close()
+
+
+if __name__ == "__main__":
+    dist = Path(__file__).resolve().parents[1] / "apps/web/dist"
+    assert (dist / "index.html").exists(), "Build apps/web first"
+    handler = partial(Static, directory=str(dist))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as playwright:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+        for width in (1440, 390):
+            exercise(browser, f"http://127.0.0.1:{server.server_port}/", width)
+        browser.close()
+        server.shutdown()

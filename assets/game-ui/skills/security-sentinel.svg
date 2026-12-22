@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Security" stroke-linejoin="round" stroke-linecap="round">
+<title>Security</title>
+<desc>A red shield with a brass lock.</desc>
+<defs>
+<linearGradient id="gxp-skills-security-sentinel-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-skills-security-sentinel-red" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFB081"/><stop offset="33%" stop-color="#FF3C59"/><stop offset="67%" stop-color="#A50C38"/><stop offset="100%" stop-color="#56183D"/></linearGradient>
+</defs>
+<path d="M128 20L222 60L212 138Q204 195 128 232Q49 194 43 138L34 60Z" fill="url(#gxp-skills-security-sentinel-red)" stroke-width="9" stroke="#101126"/>
+<path d="M128 44L194 74Q197 157 128 203Q58 157 62 74Z" fill="#661944" stroke-width="5" stroke="#101126"/>
+<path d="M101 116V94A27 27 0 0 1 155 94V116" fill="none" stroke-width="14" stroke="#FFF5AC"/>
+<rect x="87" y="109" width="82" height="56" rx="9" fill="url(#gxp-skills-security-sentinel-gold)" stroke-width="6" stroke="#101126"/>
+<circle cx="128" cy="131" r="10" fill="#101126"/>
+<rect x="123" y="133" width="10" height="19" rx="0" fill="#101126"/>
+</svg>

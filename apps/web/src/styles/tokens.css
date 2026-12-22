@@ -1,0 +1,30 @@
+:root {
+  --gx-midnight: #101126;
+  --gx-paper: #ffffff;
+  --gx-flame: #ff701f;
+  --gx-ember: #b63d08;
+  --gx-core: #ffcc46;
+  --gx-portal: #5944bd;
+  --gx-ink: #171632;
+  --gx-canvas: #faf9f5;
+  --gx-muted: #5d5a70;
+  --gx-line: #dddbe5;
+  --gx-night: #18172e;
+  --gx-night-card: #262445;
+  --gx-night-ink: #f9f6ff;
+  --gx-night-muted: #c4bfda;
+  --gx-night-link: #ffad72;
+  --gx-night-line: #4d496b;
+  --gx-night-focus: #ff9b47;
+  --gx-card-radius: 16px;
+  --gx-button-radius: 10px;
+  --gx-dialog-radius: 20px;
+  --gx-edge: 2px;
+  --gx-depth: 3px;
+  --gx-hit: 44px;
+  --gx-wrap: 1200px;
+  --gx-page-gap: 24px;
+  --gx-title-font: Space, "Space Grotesk", sans-serif;
+  --gx-body-font: Inter, sans-serif;
+  --gx-number-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}

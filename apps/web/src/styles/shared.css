@@ -1,0 +1,557 @@
+:root {
+  --ink: var(--gx-ink);
+  --orange: var(--gx-flame);
+  --gold: var(--gx-core);
+  background: var(--gx-canvas);
+  font-family: var(--gx-body-font);
+}
+#home,
+#account,
+#setup,
+#tour,
+#dash,
+#uError,
+#uGuide {
+  --ink: var(--gx-ink);
+  --muted: var(--gx-muted);
+  --line: var(--gx-line);
+  --heat: var(--gx-ember);
+}
+#account {
+  --line: var(--gx-ink);
+  --ember: var(--gx-ember);
+}
+#setup {
+  --navy: var(--gx-ink);
+  --accent: var(--gx-ember);
+}
+#dash.night {
+  --muted: var(--gx-night-muted);
+  --line: var(--gx-night-line);
+  --ink: var(--gx-night-ink);
+  --paper: var(--gx-night-card);
+  --heat: var(--gx-night-link);
+  background-color: var(--gx-night);
+}
+#dash .dCard,
+.uBlock,
+.uTile,
+.uExample,
+.uBanner {
+  border-radius: var(--gx-card-radius);
+  border-width: var(--gx-edge);
+}
+#sheet {
+  border-radius: var(--gx-dialog-radius);
+  border-color: var(--gx-ink);
+}
+:is(#home, #account, #setup, #tour, #dash, #uError, #uGuide, #sheet) .cta,
+#home .primary,
+.uOutline {
+  border: var(--gx-edge) solid var(--gx-ink);
+  background-color: var(--gx-flame);
+  color: var(--gx-midnight);
+  box-shadow: 0 var(--gx-depth) var(--gx-ink);
+  border-radius: var(--gx-button-radius);
+}
+:is(#home, #account, #setup, #tour, #dash, #uError, #uGuide, #sheet) .cta:enabled:hover,
+#home .primary:hover {
+  background: #ff914a;
+}
+#dash .cta,
+#uGuide .cta,
+.uOutline,
+#uError .cta {
+  min-height: var(--gx-hit);
+  font-size: 14px;
+  padding-inline: 17px;
+  gap: 8px;
+}
+#dash .cta:disabled,
+#uGuide .cta:disabled,
+#sheet .cta:disabled,
+#setup .cta:disabled {
+  color: #59556a;
+  background: #e7e6ed;
+  border-color: #cdccd6;
+  box-shadow: none;
+  cursor: default;
+  opacity: 1;
+}
+#dash .cta.working {
+  cursor: progress;
+}
+#dash .cta.currentLook:disabled {
+  background: #e4f9ea;
+  color: #155c40;
+  border-color: #b5e2c1;
+}
+#dash .dLine,
+#dash .dTrack,
+.dTrack {
+  border-radius: 6px;
+}
+#dash .dWrap,
+.uWrap {
+  max-width: var(--gx-wrap);
+}
+#dash .dTop .dWrap {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+#dash .dNav button {
+  display: inline-flex;
+  font-weight: 600;
+  padding-inline: 12px;
+  height: 44px;
+}
+#dash .dNav button > svg {
+  display: none;
+}
+.uUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+}
+#dash .uUser button[aria-current] {
+  background: var(--violet);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+#dash .uUser .dUser {
+  padding: 4px 10px 4px 4px;
+}
+.uGear {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 0;
+}
+#dash .uGear svg {
+  width: 21px;
+  height: 21px;
+}
+.uGear:hover {
+  background: var(--violet);
+}
+#dash .uNotice {
+  display: flex;
+  gap: 16px;
+  text-align: left;
+  background: #fff2d9;
+  padding: 16px 20px;
+  margin-bottom: 23px;
+  border-radius: 13px;
+}
+#dash .uNotice > svg {
+  width: 26px;
+  height: 26px;
+  color: #a23e04;
+}
+#dash .uNotice strong {
+  font: 700 19px var(--gx-title-font);
+  color: #552708;
+}
+#dash .uNotice p {
+  margin: 3px 0 6px;
+}
+.uNotice small {
+  font-weight: 600;
+}
+.uNotice .uOutline {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.uOutline {
+  background: white;
+  font-weight: 640;
+  white-space: nowrap;
+}
+.uOutline:hover {
+  background: #fff0d9;
+}
+#dash .uEmpty,
+#sheet .uEmpty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 9px;
+  gap: 4px;
+  line-height: 1.5;
+}
+#dash .uEmpty strong,
+#sheet .uEmpty strong {
+  font: 700 19px var(--gx-title-font);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+#dash .uEmpty img,
+#sheet .uEmpty img {
+  width: 79px;
+  height: 79px;
+  display: block;
+}
+#dash .noneFound {
+  padding: 20px;
+  background: var(--paper);
+}
+#dash .uEmpty .dLink,
+#sheet .uEmpty .dLink {
+  min-height: 42px;
+}
+#dash .uLoad > p {
+  margin: -12px 0 30px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.uSkeleton,
+.uSkParty {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 30px;
+}
+.uSkParty {
+  grid-template-columns: repeat(7, 1fr);
+}
+.uLoad .dCard {
+  padding: 20px;
+}
+.uLoad i {
+  display: block;
+  margin: 12px 0;
+  height: 17px;
+  border-radius: 7px;
+  background-color: var(--line);
+  animation: uPulse 1.3s ease-in-out infinite alternate;
+}
+.uLoad i:first-child {
+  height: 52px;
+  width: 61%;
+}
+.uLoad i:last-child {
+  width: 82%;
+}
+.uSkParty i:first-child {
+  height: 110px;
+  width: 100%;
+}
+@keyframes uPulse {
+  0% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+#dash .dNav button,
+#dash .dUser,
+#dash .dLogo,
+#dash .uGear,
+.tabsP button,
+.uUser button,
+.uHead button,
+.uTile,
+.uExample,
+#uTools button {
+  touch-action: manipulation;
+}
+#dash .trackText,
+#dash .evGain,
+#dash .plotDay small,
+#dash .medalText small,
+#dash .remainingP,
+#dash .descP small,
+#dash .wTrack,
+#dash .collectionCount b,
+#pct,
+.uGrid code,
+.uBlock code {
+  font-family: var(--gx-number-font);
+  font-variant-numeric: tabular-nums;
+}
+#dash .descP small {
+  font-size: 11px;
+}
+#uGuide,
+#uError {
+  --ink: var(--gx-ink);
+  background:
+    radial-gradient(#dedce2 0.85px, transparent 1px) center / 23px 23px,
+    var(--gx-canvas);
+  min-height: 100svh;
+  color: var(--ink);
+}
+#uGuide svg,
+#uError svg,
+#uTools svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#uGuide :is(h1, h2, h3, p),
+#uError :is(h1, p) {
+  margin: 0;
+}
+#uGuide h1,
+#uError h1 {
+  font: 700 clamp(38px, 4.2vw, 62px) / 1.07 var(--gx-title-font);
+  letter-spacing: -0.066em;
+  outline: none;
+}
+#uGuide p,
+#uError p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #504d66;
+}
+#savedP {
+  color: #166042;
+  font-size: 13px;
+}
+#uError {
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.uErrorBox {
+  padding: 30px 38px 25px;
+  text-align: center;
+  width: min(495px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.uErrorBox img {
+  width: 155px;
+}
+.uErrorBox > span {
+  background: #fff0da;
+  color: #893703;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#uError h1 {
+  font-size: 36px;
+}
+#uError .cta {
+  margin-top: 7px;
+  width: 100%;
+}
+#uGuide :focus-visible,
+#uTools :focus-visible,
+#uError :focus-visible,
+#dash button:focus-visible,
+#home button:focus-visible,
+#sheet :focus-visible,
+#account button:focus-visible {
+  outline: 3px solid var(--gx-portal);
+  outline-offset: 3px;
+}
+#dash.night button:focus-visible,
+#uTools :focus-visible {
+  outline-color: var(--gx-night-focus);
+}
+html[data-less="true"] :is(main, dialog, footer) * {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-less="true"] :is(main, dialog, footer) button:is(:hover, :active) {
+  transform: none !important;
+}
+@media (max-width: 1120px) {
+  #dash .dNav button {
+    padding-inline: 8px;
+  }
+  #dash .uUser .dUser > span:last-child {
+    display: none;
+  }
+  #dash .uUser .dUser {
+    padding: 2px;
+  }
+}
+@media (max-width: 910px) {
+  #dash .dTop .dWrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-block: 11px;
+    justify-content: space-between;
+  }
+  #dash .dNav {
+    width: 100%;
+    order: 3;
+    justify-content: space-evenly;
+  }
+  #dash .dNav button {
+    font-size: 14px;
+  }
+  #dash .uUser .dUser > span:last-child {
+    display: block;
+  }
+}
+@media (max-width: 740px) {
+  .uSkParty {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .uSkeleton {
+    grid-template-columns: 1fr;
+  }
+  .uSkeleton .dCard {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    padding: 8px 16px;
+  }
+  .uSkeleton i:last-child {
+    display: none;
+  }
+  #dash .uNotice {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+  }
+  #dash .uNotice > div {
+    flex: 1;
+    min-width: 70%;
+  }
+  #dash .uNotice .uOutline {
+    margin-left: 36px;
+  }
+  #dash .uNotice p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  #dash .dNav {
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  #dash .dNav button,
+  #dash .dNav button:nth-child(2),
+  #dash .dNav button:nth-child(3) {
+    display: flex;
+    flex-direction: column;
+    min-width: 44px;
+    height: 52px;
+    gap: 4px;
+    font-size: clamp(10px, 2.8vw, 13px);
+    letter-spacing: -0.035em;
+    padding: 3px clamp(3px, 1vw, 7px);
+    border-radius: 10px;
+  }
+  #dash .dNav button > svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  #dash .dNav button[aria-current]:before {
+    display: none;
+  }
+  #dash .dTop .dWrap {
+    padding-block: 8px;
+  }
+  #dash .dLogo img {
+    width: 123px;
+  }
+  #dash .dNav button:nth-child(2) svg {
+    fill: currentColor;
+  }
+  #dash .dNav button[aria-current] {
+    background: #ffe7cb;
+    color: var(--gx-ink);
+    border-color: var(--gx-ink);
+  }
+  #dash .uUser .dUser {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #dash .uUser {
+    gap: 5px;
+  }
+  #dash .uUser .face {
+    width: 37px;
+    height: 37px;
+  }
+  #dash .cta {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 405px) {
+  #dash .uUser .dUser > span:last-child {
+    display: none;
+  }
+  #dash .dNav button {
+    padding-inline: 3px !important;
+  }
+  #dash .dNav {
+    gap: 0;
+  }
+  .uErrorBox {
+    padding: 20px;
+  }
+}
+@media (max-width: 350px) {
+  #dash .dNav button,
+  #dash .dNav button:nth-child(2),
+  #dash .dNav button:nth-child(3) {
+    font-size: 9.7px;
+    letter-spacing: -0.055em;
+    padding-inline: 2px !important;
+  }
+}
+
+#uGuide h1:focus,
+#uError h1:focus,
+#tagline:focus {
+  outline: none;
+}
+#dash .uNotice {
+  margin-top: 0;
+}
+.uGear {
+  width: 44px;
+  height: 44px;
+}
+#dash .uNotice .uOutline:disabled {
+  color: #5e4b44;
+  cursor: progress;
+}
+#dash :is(.statusLink, .dLink),
+.uShort button {
+  min-height: 40px;
+}
+@media (max-width: 740px) {
+  #dash .uNotice {
+    position: relative;
+  }
+  #dash .uNotice .uOutline {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  #dash .trackText {
+    font-size: 11px;
+  }
+  #dash .dTop .dWrap {
+    width: 96vw;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  #party button span {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.2;
+    bottom: auto;
+    top: 100%;
+    text-align: center;
+  }
+}

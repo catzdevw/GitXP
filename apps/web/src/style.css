@@ -1,64 +1,126 @@
-@import "tailwindcss";
-:root{font-family:"Inter Variable",sans-serif;color:#f9f9ff;background:#101126;color-scheme:dark}
-button{cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
-button:focus-visible{outline:3px solid #ffcc46;outline-offset:4px}
-.wrap{width:min(1160px,91%);margin-inline:auto}
-header{border-bottom:1px solid #ffffff12}
-header .wrap{height:82px}
-.help,.arrow{font-size:14px;color:#eeeefe;font-weight:600;padding:10px 16px;border:1px solid #3a3a59;border-radius:9px;background:#1a1b34}
-.help svg{color:#ffcc46}
-.help:hover,.arrow:hover{background:#303150}
-.world{background:linear-gradient(90deg,#11122a 15%,#151630ed 31%,#17163266 54%,transparent 72%),url('./valley.svg') center bottom/cover no-repeat}
-.hero{display:grid;grid-template-columns:54% 46%;min-height:clamp(424px,34vw,548px);align-items:center}
-.copy{padding-block:46px 60px;z-index:1}
-.eyebrow,legend,.stages span,.locked{font:700 12px/1.4 "Space Grotesk Variable",sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.eyebrow,.progress{color:#ffcc46}
-.spark{width:11px;height:11px;background:#ffcc46;transform:rotate(45deg);box-shadow:0 0 12px #ffcc4650}
-.rule{width:26px;height:1px;background:#b39256}
-h1,h2,.card{font-family:"Space Grotesk Variable",sans-serif;font-weight:700}
-h1{font-size:clamp(40px,4.7vw,66px);line-height:1.06;letter-spacing:-.055em;margin:18px 0}
-.description{max-width:470px;font-size:17px;line-height:1.65;color:#dbdbee}
-.progress{margin-top:8px;font-size:14px}
-fieldset{margin-top:32px;max-width:480px;min-width:0}
-legend{color:#b9bad3;margin-bottom:12px}
-.stages button{min-height:66px;border:1px solid #575679;border-radius:9px;font-size:14px;font-weight:650;background:#1c1d3cda}
-.stages span{display:block;letter-spacing:.04em;font-size:11px;color:#c3c4d9;margin-bottom:4px}
-.stages button[aria-pressed=true]{background:#ffcc46;color:#241804;border-color:#ffcc46;box-shadow:0 3px #c88323}
-.stages button[aria-pressed=true] span{color:#5c4005}
-.scene{display:grid;place-items:center;position:relative;align-self:stretch;isolation:isolate}
-.aura{position:absolute;inset:0;background:radial-gradient(ellipse closest-side,#e7c8ff7a,transparent);z-index:-1}
-.scene img{position:absolute;bottom:14%;width:auto;height:80%;max-width:96%;object-fit:contain;filter:drop-shadow(0 12px 14px #160b3280)}
-.locked{position:absolute;bottom:6%;color:#ffcc46;background:#101126;border-radius:8px;padding:5px 10px}
-.classes{padding:34px 0 48px}
-h2{font-size:26px;letter-spacing:-.035em}
-.arrow{padding:9px}
-.card{position:relative;background:linear-gradient(#242346,#191930);border:1px solid #373755;border-radius:13px;padding:13px 4px 18px;font-size:14px;line-height:1.3;letter-spacing:-.02em}
-.card img{margin:0 auto 12px;width:min(110px,94%)}
-.card[aria-pressed=true]{background:linear-gradient(#46354a,#241e34);border-color:#ffcc46;color:#ffcc46;box-shadow:inset 0 0 0 1px #ffcc46}
-.card[aria-pressed=true]:before{content:"";position:absolute;right:12px;top:12px;width:7px;height:7px;transform:rotate(45deg);background:#ffcc46}
-.card:hover,.stages button:hover{border-color:#ffcc46;transform:translateY(-3px)}
-dialog{margin:auto;width:min(480px,90vw);border:1px solid #47466a;border-radius:16px;background:#191935;padding:28px;color:white}
-dialog::backdrop{background:#06061cce}
-dialog p{margin:16px 0;color:#ddddef;line-height:1.65}
-dialog dl>div{padding-block:9px;border-bottom:1px solid #383757}
-dialog dd{white-space:nowrap;color:#ffcc46;font-weight:700}
-dialog button{background:#ffcc46;color:#101126;font-weight:700;border-radius:8px;width:100%;padding:12px}
-@media(max-width:1000px){
- .world{background-position:0 0,61% bottom}
- .scene img{height:auto;bottom:auto}
- .stages button{font-size:12px}
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./styles/base.css";
+@import "./styles/entry.css";
+@import "./styles/setup.css";
+@import "./styles/tour.css";
+@import "./styles/dashboard.css";
+@import "./styles/collection.css";
+@import "./styles/settings.css";
+@import "./styles/tokens.css";
+@import "./styles/shared.css";
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
-@media(max-width:740px){
- header .wrap{height:68px}.help{padding:8px 10px;font-size:12px}
- .world{background:linear-gradient(180deg,transparent 30%,#101126 51%),url('./valley.svg') 82% top/auto 310px no-repeat}
- .hero{display:flex;flex-direction:column-reverse}
- .scene{height:277px}
- .scene img{height:248px;bottom:8%}
- .copy{padding:4px 0;width:100%}
- h1{font-size:clamp(32px,8vw,45px);margin:12px 0}
- h2{font-size:22px}.description{font-size:15px}
- .eyebrow,legend{font-size:11px}
- fieldset{margin-top:22px;max-width:100%}.stages{gap:5px}.stages button{font-size:clamp(10px,3vw,14px)}
- .classes{padding-top:28px}
+@font-face {
+  font-family: Space;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2");
+  font-weight: 300 700;
+  font-display: swap;
 }
-@media(prefers-reduced-motion:reduce){button{transition:none}.card:hover,.stages button:hover{transform:none}}
+
+
+#dash #closetArt #liveArt {
+  inset: -15% -9% auto;
+  width: 118%;
+  height: 118%;
+}
+#dash #closetArt #liveArt svg,
+#dash .shareGraphic,
+#sheet .shareGraphic {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#dash #closetArt #liveArt svg {
+  height: 100%;
+  overflow: visible;
+}
+#dash .barsP span {
+  background: #8966df;
+  min-height: 3px;
+}
+.compareForms {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.compareForms button {
+  flex-direction: column;
+  font-size: 14px;
+  font-weight: 650;
+}
+.compareForms img {
+  width: 100%;
+  max-width: 160px;
+}
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.filters select {
+  padding: 10px;
+  border-radius: 10px;
+  font: inherit;
+  max-width: 100%;
+}
+#sheet input:not([type="checkbox"]) {
+  max-width: 100%;
+  font: inherit;
+}
+#sheet .subtle {
+  margin-top: 10px;
+}
+#sheet .find svg {
+  width: 20px;
+}
+#sheet .repoList {
+  --navy: #171632;
+}
+#sheet .repoList svg {
+  width: 14px;
+}
+#sheet .line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#dash .themePic img.pSky {
+  max-height: none;
+}
+#dash h1:focus,
+#home h1:focus {
+  outline: none;
+}
+@media (max-width: 500px) {
+  .compareForms button {
+    font-size: 12px;
+  }
+  .filters select {
+    width: 100%;
+  }
+}
+
+#setup .grantSelect,
+#sheet .grantSelect {
+  width: auto;
+  height: 38px;
+  padding-block: 4px;
+  font-size: 13px;
+  max-width: 65%;
+}
+#dash .noticeBar {
+  flex-wrap: wrap;
+}
+#dash.night .filters select {
+  background: var(--paper);
+  color: var(--ink);
+}
+#dash .dNav button[aria-current] {
+  line-height: 1.1;
+}

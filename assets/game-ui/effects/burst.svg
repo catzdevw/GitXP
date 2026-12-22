@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="XP burst" stroke-linejoin="round" stroke-linecap="round">
+<title>XP burst</title>
+<desc>Gold rays radiate from an open center.</desc>
+<defs>
+<linearGradient id="gxp-effects-burst-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+</defs>
+<g transform="rotate(0 128 128)">
+<path d="M119 51L128 8L137 51L128 69Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(30 128 128)">
+<path d="M123 46L128 23L133 46L128 59Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(60 128 128)">
+<path d="M119 51L128 8L137 51L128 69Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(90 128 128)">
+<path d="M123 46L128 23L133 46L128 59Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(120 128 128)">
+<path d="M119 51L128 8L137 51L128 69Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(150 128 128)">
+<path d="M123 46L128 23L133 46L128 59Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(180 128 128)">
+<path d="M119 51L128 8L137 51L128 69Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(210 128 128)">
+<path d="M123 46L128 23L133 46L128 59Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(240 128 128)">
+<path d="M119 51L128 8L137 51L128 69Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(270 128 128)">
+<path d="M123 46L128 23L133 46L128 59Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(300 128 128)">
+<path d="M119 51L128 8L137 51L128 69Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+<g transform="rotate(330 128 128)">
+<path d="M123 46L128 23L133 46L128 59Z" fill="url(#gxp-effects-burst-gold)" stroke-width="2" stroke="#101126"/>
+<g transform="translate(151 37) scale(0.5)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</g>
+</svg>

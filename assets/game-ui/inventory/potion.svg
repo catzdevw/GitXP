@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Elixir" stroke-linejoin="round" stroke-linecap="round">
+<title>Elixir</title>
+<desc>A corked glass flask filled with teal elixir.</desc>
+<defs>
+<linearGradient id="gxp-inventory-potion-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-inventory-potion-teal" x2="16%" y2="100%"><stop offset="0%" stop-color="#C4FFF9"/><stop offset="50%" stop-color="#33DEC9"/><stop offset="100%" stop-color="#007189"/></linearGradient>
+<linearGradient id="gxp-inventory-potion-bronze" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFDA8D"/><stop offset="50%" stop-color="#C67E49"/><stop offset="100%" stop-color="#683243"/></linearGradient>
+<linearGradient id="gxp-inventory-potion-ice" x2="16%" y2="100%"><stop offset="0%" stop-color="#FAFFFF"/><stop offset="50%" stop-color="#A4F8FF"/><stop offset="100%" stop-color="#6097BB"/></linearGradient>
+</defs>
+<path d="M89 47H167V88C247 121 242 227 128 227C14 227 9 121 89 88Z" fill="url(#gxp-inventory-potion-ice)" stroke-width="7" stroke="#101126"/>
+<path d="M56 143Q85 125 121 138T200 136C238 238 16 240 56 143Z" fill="url(#gxp-inventory-potion-teal)" stroke-width="5" stroke="#101126"/>
+<path d="M92 23H164L157 77H99Z" fill="url(#gxp-inventory-potion-bronze)" stroke-width="6" stroke="#101126"/>
+<rect x="79" y="48" width="98" height="23" rx="9" fill="url(#gxp-inventory-potion-ice)" stroke-width="6" stroke="#101126"/>
+<rect x="85" y="79" width="86" height="20" rx="8" fill="url(#gxp-inventory-potion-gold)" stroke-width="5" stroke="#101126"/>
+<path d="M157 91Q191 88 179 115L195 127" fill="none" stroke-width="8" stroke="#93401C"/>
+<circle cx="81" cy="161" r="10" fill="#9DFFE9" stroke-width="3" stroke="#088C89"/>
+<circle cx="109" cy="181" r="6" fill="#9DFFE9" stroke-width="3" stroke="#088C89"/>
+<circle cx="162" cy="158" r="8" fill="#9DFFE9" stroke-width="3" stroke="#088C89"/>
+<path d="M68 132Q72 118 88 113" fill="none" stroke-width="9" stroke="#FFFFFF"/>
+<g transform="translate(152 192) scale(0.87)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</svg>
