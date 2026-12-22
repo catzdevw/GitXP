@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Radiant streak" stroke-linejoin="round" stroke-linecap="round">
+<title>Radiant streak</title>
+<desc>A sunburst and gem surrounding Pixel Flame.</desc>
+<defs>
+<linearGradient id="gxp-streaks-radiant-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-streaks-radiant-fire" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFCC46"/><stop offset="50%" stop-color="#FF701F"/><stop offset="100%" stop-color="#CA2109"/></linearGradient>
+</defs>
+<g transform="rotate(0 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(30 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(60 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(90 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(120 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(150 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(180 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(210 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(240 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(270 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(300 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<g transform="rotate(330 128 128)">
+<path d="M123 49L128 7L133 49Z" fill="url(#gxp-streaks-radiant-gold)"/>
+</g>
+<circle cx="128" cy="128" r="97" fill="none" stroke-width="4" stroke="#FFCC46"/>
+<g transform="translate(0)">
+<path d="M95 222Q20 217 19 138L45 159Q22 104 56 67Q50 111 73 130L97 176Z" fill="url(#gxp-streaks-radiant-fire)" stroke-width="4" stroke="#101126"/>
+<path d="M40 171L65 186L54 147L86 210Q60 209 40 171Z" fill="#FFF5AC"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M95 222Q20 217 19 138L45 159Q22 104 56 67Q50 111 73 130L97 176Z" fill="url(#gxp-streaks-radiant-fire)" stroke-width="4" stroke="#101126"/>
+<path d="M40 171L65 186L54 147L86 210Q60 209 40 171Z" fill="#FFF5AC"/>
+</g>
+<g transform="translate(62 44) scale(5.5)">
+
+<path fill="#FF701F" fill-rule="evenodd" d="M18 0h2v2h-2zM21 5h3v3h-3zM11 3h4v2h2v6h2V9h2v3h2v4h1v7h-2v3h-2v2h-3v2H7v-2H4v-2H2v-3H0v-7h2v-3h2v-3h2V9h2v3h2V9h3V5h-2Z"/>
+<path fill="#FFCC46" fill-rule="evenodd" d="M8 13h2v2h4v-2h2v2h2v2h2v7h-2v2H6v-2H4v-7h2v-2h2Z"/>
+<path fill="#101126" fill-rule="evenodd" d="M8 18h2v5H8zM14 18h2v5h-2z"/>
+
+</g>
+<g transform="translate(57 62) scale(1)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+<g transform="translate(203 125) scale(0.74)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+<g transform="translate(128 221) rotate(0) scale(0.21)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+</svg>

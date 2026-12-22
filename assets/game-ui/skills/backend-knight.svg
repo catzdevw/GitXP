@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Backend" stroke-linejoin="round" stroke-linecap="round">
+<title>Backend</title>
+<desc>Two blue server units with cyan status lights.</desc>
+<defs>
+<linearGradient id="gxp-skills-backend-knight-blue" x2="16%" y2="100%"><stop offset="0%" stop-color="#A5F4FF"/><stop offset="50%" stop-color="#3DA7FF"/><stop offset="100%" stop-color="#184FA8"/></linearGradient>
+</defs>
+<rect x="28" y="50" width="200" height="73" rx="15" fill="url(#gxp-skills-backend-knight-blue)" stroke-width="9" stroke="#101126"/>
+<rect x="45" y="67" width="166" height="39" rx="9" fill="#101126"/>
+<circle cx="68" cy="86" r="10" fill="#6DFFF1"/>
+<path d="M117 86h15m16 0h15m16 0h13" fill="none" stroke-width="8" stroke="#99D8FF"/>
+<rect x="28" y="132" width="200" height="73" rx="15" fill="url(#gxp-skills-backend-knight-blue)" stroke-width="9" stroke="#101126"/>
+<rect x="45" y="149" width="166" height="39" rx="9" fill="#101126"/>
+<circle cx="68" cy="168" r="10" fill="#6DFFF1"/>
+<path d="M117 168h15m16 0h15m16 0h13" fill="none" stroke-width="8" stroke="#99D8FF"/>
+</svg>

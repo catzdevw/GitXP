@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Treasure chest" stroke-linejoin="round" stroke-linecap="round">
+<title>Treasure chest</title>
+<desc>A scarlet chest secured with an XP gem.</desc>
+<defs>
+<linearGradient id="gxp-inventory-chest-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-inventory-chest-red" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFB081"/><stop offset="33%" stop-color="#FF3C59"/><stop offset="67%" stop-color="#A50C38"/><stop offset="100%" stop-color="#56183D"/></linearGradient>
+</defs>
+<rect x="28" y="51" width="200" height="163" rx="36" fill="url(#gxp-inventory-chest-red)" stroke-width="7" stroke="#101126"/>
+<rect x="31" y="118" width="194" height="95" rx="10" fill="url(#gxp-inventory-chest-red)" stroke-width="6" stroke="#101126"/>
+<g transform="translate(0)">
+<path d="M47 111Q47 57 68 51H91Q70 63 72 109V201H47Z" fill="url(#gxp-inventory-chest-gold)" stroke-width="5" stroke="#101126"/>
+<rect x="36" y="181" width="46" height="37" rx="6" fill="url(#gxp-inventory-chest-gold)" stroke-width="5" stroke="#101126"/>
+<circle cx="59" cy="197" r="6" fill="#93401C"/>
+<circle cx="63" cy="81" r="5" fill="#FFF5AC" stroke-width="2" stroke="#93401C"/>
+<circle cx="58" cy="159" r="5" fill="#FFCC46" stroke-width="2" stroke="#93401C"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M47 111Q47 57 68 51H91Q70 63 72 109V201H47Z" fill="url(#gxp-inventory-chest-gold)" stroke-width="5" stroke="#101126"/>
+<rect x="36" y="181" width="46" height="37" rx="6" fill="url(#gxp-inventory-chest-gold)" stroke-width="5" stroke="#101126"/>
+<circle cx="59" cy="197" r="6" fill="#93401C"/>
+<circle cx="63" cy="81" r="5" fill="#FFF5AC" stroke-width="2" stroke="#93401C"/>
+<circle cx="58" cy="159" r="5" fill="#FFCC46" stroke-width="2" stroke="#93401C"/>
+</g>
+<rect x="28" y="194" width="200" height="17" rx="4" fill="url(#gxp-inventory-chest-gold)" stroke-width="4" stroke="#101126"/>
+<rect x="20" y="103" width="216" height="30" rx="6" fill="url(#gxp-inventory-chest-gold)" stroke-width="6" stroke="#101126"/>
+<path d="M128 71L171 117L128 166L85 117Z" fill="url(#gxp-inventory-chest-gold)" stroke-width="6" stroke="#101126"/>
+<g transform="translate(128 117) rotate(0) scale(0.34)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+<path d="M87 66H158" fill="none" stroke-width="5" stroke="#FFC6AF"/>
+<g transform="translate(0)">
+<path d="M86 147C86 169 119 146 119 182" fill="none" stroke-width="7" stroke="#FFCC46"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<path d="M86 147C86 169 119 146 119 182" fill="none" stroke-width="7" stroke="#FFCC46"/>
+</g>
+</svg>

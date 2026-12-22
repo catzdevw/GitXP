@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Reward box" stroke-linejoin="round" stroke-linecap="round">
+<title>Reward box</title>
+<desc>A violet gift wrapped in a gold ribbon.</desc>
+<defs>
+<linearGradient id="gxp-inventory-gift-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-inventory-gift-red" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFB081"/><stop offset="33%" stop-color="#FF3C59"/><stop offset="67%" stop-color="#A50C38"/><stop offset="100%" stop-color="#56183D"/></linearGradient>
+<linearGradient id="gxp-inventory-gift-violet" x2="16%" y2="100%"><stop offset="0%" stop-color="#FAD0FF"/><stop offset="33%" stop-color="#BD69FF"/><stop offset="67%" stop-color="#5944BD"/><stop offset="100%" stop-color="#301355"/></linearGradient>
+</defs>
+<rect x="41" y="112" width="174" height="108" rx="18" fill="url(#gxp-inventory-gift-violet)" stroke-width="7" stroke="#101126"/>
+<path d="M126 85C72 -33 7 69 57 94L126 108L193 96C250 67 186 -25 126 85Z" fill="url(#gxp-inventory-gift-red)" stroke-width="7" stroke="#101126"/>
+<path d="M107 86Q73 37 64 67Q62 78 107 86Z M149 86Q185 37 194 67Q196 78 149 86Z" fill="#721145" stroke-width="3" stroke="#101126"/>
+<rect x="26" y="90" width="204" height="46" rx="10" fill="url(#gxp-inventory-gift-violet)" stroke-width="6" stroke="#101126"/>
+<rect x="109" y="95" width="38" height="125" rx="2" fill="url(#gxp-inventory-gift-gold)" stroke-width="4" stroke="#101126"/>
+<g transform="translate(128 112) rotate(0) scale(0.33)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+<g transform="translate(69 162) scale(0.9)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+<g transform="translate(182 185) scale(0.68)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFF5AC"/>
+</g>
+</svg>

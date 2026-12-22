@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 16" role="img" aria-label="Skill fill" stroke-linejoin="round" stroke-linecap="round">
+<title>Skill fill</title>
+<desc>Striped fill for the progress track.</desc>
+<defs>
+<linearGradient id="gxp-progress-skill-violet" x2="16%" y2="100%"><stop offset="0%" stop-color="#FAD0FF"/><stop offset="33%" stop-color="#BD69FF"/><stop offset="67%" stop-color="#5944BD"/><stop offset="100%" stop-color="#301355"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="300" height="16" rx="0" fill="url(#gxp-progress-skill-violet)"/>
+<path d="M8 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M32 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M56 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M80 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M104 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M128 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M152 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M176 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M200 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M224 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M248 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<path d="M272 16l9 -16h6l-9 16Z" fill="#FFFFFF" fill-opacity=".2"/>
+<rect x="0" y="2" width="300" height="3" rx="0" fill="#FFFFFF" fill-opacity=".53"/>
+</svg>

@@ -1,0 +1,458 @@
+{
+  "assets": [
+    {
+      "id": "crystals/shard",
+      "name": "XP shard",
+      "category": "crystals",
+      "path": "crystals/shard.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A single amber crystal with a bright central glint."
+    },
+    {
+      "id": "crystals/cluster",
+      "name": "XP cluster",
+      "category": "crystals",
+      "path": "crystals/cluster.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Three orange crystals radiating gold sparks."
+    },
+    {
+      "id": "crystals/cache",
+      "name": "XP cache",
+      "category": "crystals",
+      "path": "crystals/cache.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A mound of six overlapping amber shards."
+    },
+    {
+      "id": "crystals/winged",
+      "name": "Winged XP",
+      "category": "crystals",
+      "path": "crystals/winged.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Silver wings and a golden halo surround an amber crystal."
+    },
+    {
+      "id": "frames/initiate",
+      "name": "Initiate frame",
+      "category": "frames",
+      "path": "frames/initiate.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Faceted silver around a transparent portrait opening.",
+      "tier": "initiate",
+      "level": 1,
+      "openingRadius": 68
+    },
+    {
+      "id": "frames/adept",
+      "name": "Adept frame",
+      "category": "frames",
+      "path": "frames/adept.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Gold with ember gems around a transparent portrait opening.",
+      "tier": "adept",
+      "level": 10,
+      "openingRadius": 68
+    },
+    {
+      "id": "frames/ascendant",
+      "name": "Ascendant frame",
+      "category": "frames",
+      "path": "frames/ascendant.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Gold with violet crystals around a transparent portrait opening.",
+      "tier": "ascendant",
+      "level": 25,
+      "openingRadius": 68
+    },
+    {
+      "id": "frames/mythic",
+      "name": "Mythic frame",
+      "category": "frames",
+      "path": "frames/mythic.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Crowned gold with silver wings around a transparent portrait opening.",
+      "tier": "mythic",
+      "level": 50,
+      "openingRadius": 68
+    },
+    {
+      "id": "streaks/ember",
+      "name": "Ember streak",
+      "category": "streaks",
+      "path": "streaks/ember.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A small two-tone flame."
+    },
+    {
+      "id": "streaks/active",
+      "name": "Active streak",
+      "category": "streaks",
+      "path": "streaks/active.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Pixel Flame with dancing embers."
+    },
+    {
+      "id": "streaks/blazing",
+      "name": "Blazing streak",
+      "category": "streaks",
+      "path": "streaks/blazing.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Pixel Flame flanked by fire."
+    },
+    {
+      "id": "streaks/radiant",
+      "name": "Radiant streak",
+      "category": "streaks",
+      "path": "streaks/radiant.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A sunburst and gem surrounding Pixel Flame."
+    },
+    {
+      "id": "progress/track",
+      "name": "Progress track",
+      "category": "progress",
+      "path": "progress/track.svg",
+      "viewBox": [
+        0,
+        0,
+        320,
+        32
+      ],
+      "description": "A midnight capsule with a recessed channel.",
+      "channel": [
+        10,
+        8,
+        300,
+        16
+      ]
+    },
+    {
+      "id": "progress/xp",
+      "name": "XP fill",
+      "category": "progress",
+      "path": "progress/xp.svg",
+      "viewBox": [
+        0,
+        0,
+        300,
+        16
+      ],
+      "description": "Striped fill for the progress track."
+    },
+    {
+      "id": "progress/skill",
+      "name": "Skill fill",
+      "category": "progress",
+      "path": "progress/skill.svg",
+      "viewBox": [
+        0,
+        0,
+        300,
+        16
+      ],
+      "description": "Striped fill for the progress track."
+    },
+    {
+      "id": "progress/streak",
+      "name": "Streak fill",
+      "category": "progress",
+      "path": "progress/streak.svg",
+      "viewBox": [
+        0,
+        0,
+        300,
+        16
+      ],
+      "description": "Striped fill for the progress track."
+    },
+    {
+      "id": "skills/frontend-mage",
+      "name": "Frontend",
+      "category": "skills",
+      "path": "skills/frontend-mage.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A violet browser window with code brackets.",
+      "classId": "frontend-mage"
+    },
+    {
+      "id": "skills/backend-knight",
+      "name": "Backend",
+      "category": "skills",
+      "path": "skills/backend-knight.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Two blue server units with cyan status lights.",
+      "classId": "backend-knight"
+    },
+    {
+      "id": "skills/database-golem",
+      "name": "Database",
+      "category": "skills",
+      "path": "skills/database-golem.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Three stacked jade database disks.",
+      "classId": "database-golem"
+    },
+    {
+      "id": "skills/devops-ranger",
+      "name": "DevOps",
+      "category": "skills",
+      "path": "skills/devops-ranger.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "An orange arrow forms an infinity loop.",
+      "classId": "devops-ranger"
+    },
+    {
+      "id": "skills/testing-alchemist",
+      "name": "Testing",
+      "category": "skills",
+      "path": "skills/testing-alchemist.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A golden flask with a checkmark.",
+      "classId": "testing-alchemist"
+    },
+    {
+      "id": "skills/security-sentinel",
+      "name": "Security",
+      "category": "skills",
+      "path": "skills/security-sentinel.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A red shield with a brass lock.",
+      "classId": "security-sentinel"
+    },
+    {
+      "id": "skills/documentation-bard",
+      "name": "Documentation",
+      "category": "skills",
+      "path": "skills/documentation-bard.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "An open book with teal lines.",
+      "classId": "documentation-bard"
+    },
+    {
+      "id": "inventory/chest",
+      "name": "Treasure chest",
+      "category": "inventory",
+      "path": "inventory/chest.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A scarlet chest secured with an XP gem."
+    },
+    {
+      "id": "inventory/key",
+      "name": "Chest key",
+      "category": "inventory",
+      "path": "inventory/key.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A gold key with a faceted orange bow."
+    },
+    {
+      "id": "inventory/pack",
+      "name": "Gear pack",
+      "category": "inventory",
+      "path": "inventory/pack.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A violet rucksack with a crystal clasp."
+    },
+    {
+      "id": "inventory/potion",
+      "name": "Elixir",
+      "category": "inventory",
+      "path": "inventory/potion.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A corked glass flask filled with teal elixir."
+    },
+    {
+      "id": "inventory/scroll",
+      "name": "Quest scroll",
+      "category": "inventory",
+      "path": "inventory/scroll.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A rolled parchment with a red wax seal."
+    },
+    {
+      "id": "inventory/gift",
+      "name": "Reward box",
+      "category": "inventory",
+      "path": "inventory/gift.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "A violet gift wrapped in a gold ribbon."
+    },
+    {
+      "id": "effects/burst",
+      "name": "XP burst",
+      "category": "effects",
+      "path": "effects/burst.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Gold rays radiate from an open center."
+    },
+    {
+      "id": "effects/orbit",
+      "name": "Crystal orbit",
+      "category": "effects",
+      "path": "effects/orbit.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Purple crystals and golden sparks follow a circle."
+    },
+    {
+      "id": "effects/confetti",
+      "name": "Pixel confetti",
+      "category": "effects",
+      "path": "effects/confetti.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Multicolored square embers scatter around a clear center."
+    },
+    {
+      "id": "effects/ascent",
+      "name": "Level ascent",
+      "category": "effects",
+      "path": "effects/ascent.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "description": "Amber chevrons point upward on both sides."
+    }
+  ]
+}

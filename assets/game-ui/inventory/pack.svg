@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Gear pack" stroke-linejoin="round" stroke-linecap="round">
+<title>Gear pack</title>
+<desc>A violet rucksack with a crystal clasp.</desc>
+<defs>
+<linearGradient id="gxp-inventory-pack-gold" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFF5AC"/><stop offset="33%" stop-color="#FFCC46"/><stop offset="67%" stop-color="#FF9E09"/><stop offset="100%" stop-color="#93401C"/></linearGradient>
+<linearGradient id="gxp-inventory-pack-bronze" x2="16%" y2="100%"><stop offset="0%" stop-color="#FFDA8D"/><stop offset="50%" stop-color="#C67E49"/><stop offset="100%" stop-color="#683243"/></linearGradient>
+<linearGradient id="gxp-inventory-pack-leather" x2="16%" y2="100%"><stop offset="0%" stop-color="#CE8ADC"/><stop offset="50%" stop-color="#8A4094"/><stop offset="100%" stop-color="#4C215C"/></linearGradient>
+</defs>
+<path d="M96 60V45C96 11 160 11 160 45V60" fill="none" stroke-width="24" stroke="#101126"/>
+<path d="M96 60V45C96 11 160 11 160 45V60" fill="none" stroke-width="12" stroke="url(#gxp-inventory-pack-bronze)"/>
+<g transform="translate(0)">
+<rect x="17" y="125" width="53" height="85" rx="15" fill="url(#gxp-inventory-pack-leather)" stroke-width="6" stroke="#101126"/>
+<rect x="16" y="126" width="56" height="40" rx="13" fill="url(#gxp-inventory-pack-leather)" stroke-width="5" stroke="#101126"/>
+<circle cx="32" cy="149" r="6" fill="#FFCC46" stroke-width="2" stroke="#101126"/>
+</g>
+<g transform="translate(256 0) scale(-1 1)">
+<rect x="17" y="125" width="53" height="85" rx="15" fill="url(#gxp-inventory-pack-leather)" stroke-width="6" stroke="#101126"/>
+<rect x="16" y="126" width="56" height="40" rx="13" fill="url(#gxp-inventory-pack-leather)" stroke-width="5" stroke="#101126"/>
+<circle cx="32" cy="149" r="6" fill="#FFCC46" stroke-width="2" stroke="#101126"/>
+</g>
+<rect x="46" y="52" width="164" height="175" rx="30" fill="url(#gxp-inventory-pack-leather)" stroke-width="7" stroke="#101126"/>
+<rect x="64" y="154" width="128" height="57" rx="12" fill="url(#gxp-inventory-pack-leather)" stroke-width="5" stroke="#101126"/>
+<rect x="109" y="115" width="38" height="110" rx="5" fill="url(#gxp-inventory-pack-bronze)" stroke-width="5" stroke="#101126"/>
+<rect x="97" y="157" width="62" height="32" rx="6" fill="url(#gxp-inventory-pack-gold)" stroke-width="5" stroke="#101126"/>
+<path d="M46 84Q46 48 81 48H175Q211 48 211 84L204 120Q185 145 128 146Q69 144 52 120Z" fill="url(#gxp-inventory-pack-leather)" stroke-width="7" stroke="#101126"/>
+<path d="M64 79Q65 62 82 62H166M67 103Q69 125 112 126M189 103Q187 125 144 126" fill="none" stroke-width="4" stroke="#F7ABCB"/>
+<g transform="translate(128 131) rotate(0) scale(0.32)">
+<path d="M0 -100L82 0L0 100L-82 0Z" fill="#FFCC46" stroke-width="7" stroke="#101126"/>
+<path d="M0 -94L77 0H0Z" fill="#FF701F"/>
+<path d="M0 94L-77 0H0Z" fill="#EF4404"/>
+<path d="M0 94L77 0H0Z" fill="#B51E05"/>
+<path d="M0 -88L-47 0H0Z" fill="#FFF5AC"/>
+<path d="M0 -88L0 0H51Z" fill="#FFCC46"/>
+<path d="M-47 0L0 85L0 0Z" fill="#FF701F"/>
+<path d="M0 0L0 85L51 0Z" fill="#EF4404"/>
+<path d="M-76 0H76M0 -91V91" fill="none" stroke-width="2.5" stroke="#FFF5AC"/>
+<path d="M-66 -6L-8 -80L-46 -16Z" fill="#FFFFFF"/>
+<path d="M0 -97L79 0L0 97L-79 0Z" fill="none" stroke-width="3" stroke="#FF701F"/>
+<g transform="translate(0 0) scale(1.55)">
+<path d="M0 -19Q1 -2 15 0Q1 2 0 19Q-1 2 -15 0Q-1 -2 0 -19Z" fill="#FFFFFF"/>
+</g>
+</g>
+</svg>

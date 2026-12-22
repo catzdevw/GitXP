@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Database" stroke-linejoin="round" stroke-linecap="round">
+<title>Database</title>
+<desc>Three stacked jade database disks.</desc>
+<defs>
+<linearGradient id="gxp-skills-database-golem-green" x2="16%" y2="100%"><stop offset="0%" stop-color="#DAFF93"/><stop offset="50%" stop-color="#68D37C"/><stop offset="100%" stop-color="#166250"/></linearGradient>
+</defs>
+<path d="M41 148v37c0 45 174 45 174 0v-37Z" fill="url(#gxp-skills-database-golem-green)" stroke-width="8" stroke="#101126"/>
+<ellipse cx="128" cy="148" rx="87" ry="31" fill="url(#gxp-skills-database-golem-green)" stroke-width="8" stroke="#101126"/>
+<circle cx="78" cy="194" r="6" fill="#FFF5AC"/>
+<path d="M41 103v37c0 45 174 45 174 0v-37Z" fill="url(#gxp-skills-database-golem-green)" stroke-width="8" stroke="#101126"/>
+<ellipse cx="128" cy="103" rx="87" ry="31" fill="url(#gxp-skills-database-golem-green)" stroke-width="8" stroke="#101126"/>
+<circle cx="78" cy="149" r="6" fill="#FFF5AC"/>
+<path d="M41 58v37c0 45 174 45 174 0v-37Z" fill="url(#gxp-skills-database-golem-green)" stroke-width="8" stroke="#101126"/>
+<ellipse cx="128" cy="58" rx="87" ry="31" fill="url(#gxp-skills-database-golem-green)" stroke-width="8" stroke="#101126"/>
+<circle cx="78" cy="104" r="6" fill="#FFF5AC"/>
+<ellipse cx="128" cy="58" rx="59" ry="14" fill="#D6FFA0"/>
+</svg>
