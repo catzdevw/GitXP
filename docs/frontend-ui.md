@@ -1,5 +1,7 @@
 # Meet the Party web UI
 
+Phase 12 uses [real GitHub App authorization](github-auth.md) by default. The sample journeys below require **Explore with sample data** or the explicit `?demo=1` query before the hash. The demo never sends player API requests.
+
 Start the app with the [workspace instructions](../README.md). To review just the frontend, run the following after installing dependencies with the pinned pnpm version and Node 24.
 
 ```sh
@@ -7,7 +9,7 @@ pnpm --filter @gitxp/domain build
 pnpm --filter @gitxp/web dev
 ```
 
-Use [the local app](http://127.0.0.1:5173). Hash routes support browser history and reloads on the existing static server. The public character tour can show a retry action when running without the API.
+Use [the local demo](http://localhost:5173/?demo=1). Hash routes support browser history and reloads on the existing static server. The public character tour can show a retry action when running without the API.
 
 ## Review the eight flows
 

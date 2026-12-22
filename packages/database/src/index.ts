@@ -32,7 +32,7 @@ export function connect(service: "api" | "worker") {
       throw new Error("Unexpected skill catalog");
     }
   }
-  async function roster(token: string): Promise<Character[] | null> {
+  async function read(token: string) {
     if (service !== "api") throw new Error("API connection required");
     return db.transaction(
       async (tx) => {
@@ -43,6 +43,12 @@ export function connect(service: "api" | "worker") {
             id: players.playerId,
             version: players.activeVersion,
             balances: snapshots.balances,
+            scoringZone: players.scoringZone,
+            throughDate: snapshots.throughDate,
+            publishedAt: sql<string>`to_char(${snapshots.publishedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`,
+            ruleset: snapshots.ruleset,
+            currentStreak: snapshots.currentStreak,
+            bestStreak: snapshots.bestStreak,
           })
           .from(players)
           .leftJoin(
@@ -69,7 +75,7 @@ export function connect(service: "api" | "worker") {
             and(eq(grants.playerId, equipment.playerId), eq(grants.skillId, equipment.skillId)),
           )
           .where(eq(equipment.playerId, owner.id));
-        return skills.map(([skill, classId], i) => {
+        const characters: Character[] = skills.map(([skill, classId], i) => {
           const slot = rows.filter((r) => r.skillId === i + 1);
           const first = slot[0];
           const unlocked = tiers.filter((t) => slot.some((r) => r.tier === t));
@@ -85,9 +91,46 @@ export function connect(service: "api" | "worker") {
             wardrobeRevision: String(first.revision),
           };
         });
+        const {
+          scoringZone,
+          version,
+          balances,
+          throughDate,
+          ruleset,
+          currentStreak,
+          bestStreak,
+          publishedAt,
+        } = owner;
+        const settled =
+          version === null || !balances
+            ? null
+            : {
+                version: String(version),
+                throughDate,
+                ruleset,
+                publishedAt,
+                currentStreak,
+                bestStreak,
+                characters,
+                player: levelProgress(balances.reduce((sum, n) => sum + n, 0)),
+                allocation: {
+                  skills: Object.fromEntries(skills.map(([skill], i) => [skill, balances[i]])),
+                  general: balances[7],
+                },
+              };
+        return {
+          characters,
+          overview: { scoringZone, settled, today: null, lastSync: null, latestChange: null },
+        };
       },
       { isolationLevel: "repeatable read", accessMode: "read only" },
     );
   }
-  return { ready, roster, close: () => pool.end() };
+  return {
+    ready,
+    roster: async (token: string) => (await read(token))?.characters ?? null,
+    overview: async (token: string) => (await read(token))?.overview ?? null,
+    close: () => pool.end(),
+  };
 }
+export { connectIdentity } from "./identity.js";

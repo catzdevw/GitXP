@@ -1,0 +1,495 @@
+import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { asset, cast, image } from "./art";
+import { guides } from "./catalog";
+import { Squad } from "./Dashboard";
+import { EntryNav } from "./Entry";
+import { Twinkles, useGame, Zone } from "./game";
+import { ApiError, authorize, type Live, type Repository, signOut, sources, write } from "./github";
+import { Icon } from "./Icon";
+import { get, num } from "./model";
+import { Track } from "./Track";
+
+const issues: Record<string, string> = {
+  "auth-denied": "GitHub access was declined. You can try again whenever you’re ready.",
+  "auth-expired": "This sign-in request expired or was already used. Start again in this browser.",
+  "auth-mismatch": "Use the GitHub account you signed in with to verify this action.",
+  "auth-configuration": "GitHub sign-in needs a configured GitHub App on this server.",
+  "auth-unavailable": "GitHub couldn’t complete sign-in. Try again in a moment.",
+};
+export function AuthNotice() {
+  const { route, signed, go } = useGame();
+  return (
+    <main id="uError">
+      <div className="uErrorBox">
+        <img alt="" src={image(5, 1)} />
+        <h1>Sign-in paused</h1>
+        <p role="alert">
+          {issues[route] ?? "Couldn’t check your session. Check your connection and try again."}
+        </p>
+        <button
+          type="button"
+          className="cta"
+          onClick={() => {
+            if (!issues[route]) location.reload();
+            else go(signed ? "home" : "sign-in");
+          }}
+        >
+          {!issues[route] ? "Retry" : signed ? "Return home" : "Back to sign in"}
+        </button>
+        {route === "auth-configuration" && <a href="/?demo=1#sign-in">Explore the demo</a>}
+      </div>
+    </main>
+  );
+}
+
+export function GitHubSetup({ live }: { live: Live }) {
+  const { go, logout } = useGame();
+  const editing = !live.session.onboardingRequired;
+  const [step, move] = useState(editing ? 1 : 0);
+  const [zone, setZone] = useState(
+    live.selection.scoringZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
+  );
+  const [list, setList] = useState<Repository[]>([]);
+  const [selected, choose] = useState(live.selection.repoIds);
+  const [install, url] = useState("");
+  const [status, setStatus] = useState("loading");
+  const [attempt, refresh] = useState(0);
+  const [query, search] = useState("");
+  const [busy, wait] = useState(false);
+  const [failure, fail] = useState("");
+  const saveKey = useRef({ body: "", id: "" });
+  const [id, message, bg, dots, glint] = get(guides, step);
+  useEffect(() => {
+    const ac = new AbortController();
+    if (attempt > 0) setStatus("loading");
+    sources(ac.signal)
+      .then((data) => {
+        if (ac.signal.aborted) return;
+        setList(data.items);
+        url(data.installationUrl);
+        choose((previous) => previous.filter((x) => data.items.some((r) => r.repoId === x)));
+        setStatus(data.access);
+      })
+      .catch((e) => {
+        if (!ac.signal.aborted) setStatus(e instanceof ApiError ? e.code : "unavailable");
+      });
+    return () => ac.abort();
+  }, [attempt]);
+  const visible = list.filter((r) => r.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const chosen = list.filter((r) => selected.includes(r.repoId));
+  const loaded = ["ready", "limited", "installation_required"].includes(status);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (step >= 0) heading.current?.focus();
+  }, [step]);
+  async function save() {
+    if (busy) return;
+    wait(true);
+    fail("");
+    const changes = {
+      repoIds: selected,
+      scoringZone: zone,
+      expectedRevision: live.selection.revision,
+    };
+    const body = JSON.stringify(changes);
+    if (body !== saveKey.current.body) saveKey.current = { body, id: crypto.randomUUID() };
+    try {
+      await write(live, "me/sources", changes, saveKey.current.id);
+      location.replace(editing ? "/#connection" : "/#dashboard");
+      location.reload();
+    } catch (e) {
+      wait(false);
+      fail(e instanceof ApiError ? e.code : "unavailable");
+    }
+  }
+  return (
+    <main id="setup">
+      <EntryNav setup />
+      <div id="journey">
+        <ol aria-label="Setup progress" id="track">
+          {["Profile", "Repositories", "Review"].map((name, n) => (
+            <li key={name} className={n < step ? "past" : n === step ? "active" : "future"}>
+              <button
+                type="button"
+                aria-current={step === n ? "step" : undefined}
+                disabled={busy || n >= step}
+                onClick={() => move(n)}
+              >
+                <b>{n < step ? <Icon name="check" /> : n + 1}</b>
+                {name}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="box">
+          <aside
+            className="guide"
+            style={{ "--bg": bg, "--dots": dots, "--glint": glint } as CSSProperties}
+          >
+            <div className="toon">
+              <Twinkles />
+              <img src={image(id)} alt="" />
+            </div>
+            <div>
+              <h2>{get(cast, id).name}</h2>
+              <p>{message}</p>
+            </div>
+          </aside>
+          <section className={`content ${step === 1 ? "repos" : step === 2 ? "summary" : ""}`}>
+            <h1 ref={heading} tabIndex={-1}>
+              {step === 0 ? (
+                <>
+                  Welcome to <span>GitXP!</span>
+                </>
+              ) : step === 1 ? (
+                <>
+                  Choose <span>repositories.</span>
+                </>
+              ) : (
+                <>
+                  Review <span>access.</span>
+                </>
+              )}
+            </h1>
+            {step === 0 && (
+              <>
+                <p className="intro">Confirm your GitHub account and daily scoring calendar.</p>
+                <div className="player">
+                  <Icon name="github" />
+                  <div className="who">
+                    <strong>@{live.session.handle}</strong>
+                    <small>Connected with GitHub</small>
+                  </div>
+                  <button type="button" className="subtle" onClick={logout}>
+                    Switch account
+                  </button>
+                </div>
+                <label className="fieldTitle" htmlFor="tz">
+                  <Icon name="globe" />
+                  Scoring time zone
+                </label>
+                {editing ? <b>{zone}</b> : <Zone value={zone} onChange={setZone} />}
+                <p className="hint">
+                  Each day starts at midnight in this zone. It locks when you confirm setup.
+                </p>
+              </>
+            )}
+            {step === 1 && (
+              <>
+                <p className="intro">
+                  Only repositories shared with the GitHub App and accessible to @
+                  {live.session.handle} appear here.
+                </p>
+                {loaded && !!list.length && (
+                  <label className="find">
+                    <Icon name="search" />
+                    <input
+                      type="search"
+                      aria-label="Search repositories"
+                      placeholder="Search repositories"
+                      value={query}
+                      onChange={(e) => search(e.target.value)}
+                    />
+                  </label>
+                )}
+                <div className="repoList">
+                  {!loaded ? (
+                    <div className="emptyList" role="status">
+                      {status === "loading" ? (
+                        "Checking GitHub access…"
+                      ) : status === "reauthorization_required" ? (
+                        <button type="button" className="subtle" onClick={() => authorize(true)}>
+                          Reconnect GitHub
+                        </button>
+                      ) : status === "github_rate_limited" ? (
+                        "GitHub rate limit reached. Try again later."
+                      ) : (
+                        "Couldn’t load repositories. Retry the access check."
+                      )}
+                    </div>
+                  ) : !visible.length ? (
+                    <div className="emptyList">
+                      <strong>{list.length ? "No matches" : "No repositories available"}</strong>
+                      {!list.length &&
+                        "Install the GitHub App or ask your organization owner to approve access."}
+                    </div>
+                  ) : (
+                    visible.map((r) => (
+                      <label key={r.repoId} className="pick">
+                        <input
+                          type="checkbox"
+                          checked={selected.includes(r.repoId)}
+                          onChange={(e) =>
+                            choose(
+                              e.target.checked
+                                ? [...selected, r.repoId]
+                                : selected.filter((x) => x !== r.repoId),
+                            )
+                          }
+                        />
+                        <i>
+                          <Icon name="check" />
+                        </i>
+                        <b title={r.name}>{r.name}</b>
+                        <small>
+                          {r.visibility !== "public" && <Icon name="lock" />}
+                          {r.visibility}
+                        </small>
+                      </label>
+                    ))
+                  )}
+                </div>
+                <div className="line">
+                  <span>{selected.length} selected</span>
+                  {install && (
+                    <a className="subtle" href={install} target="_blank" rel="noopener noreferrer">
+                      Install app
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    className="subtle"
+                    disabled={status === "loading"}
+                    onClick={() => refresh(attempt + 1)}
+                  >
+                    Check again
+                  </button>
+                </div>
+              </>
+            )}
+            {step === 2 && (
+              <>
+                <p className="intro">
+                  Saving your selection won’t award XP. Contributions will be imported separately.
+                </p>
+                <div className="fact">
+                  <Icon name="repo" />
+                  <div>
+                    <strong>{chosen.length} selected</strong>
+                    <small>
+                      {chosen.map((r) => r.name).join(", ") || "Disable every repository"}
+                    </small>
+                  </div>
+                </div>
+                <div className="fact">
+                  <Icon name="globe" />
+                  <div>
+                    <strong>{zone}</strong>
+                    <small>Scoring time zone</small>
+                  </div>
+                </div>
+                {failure && (
+                  <p role="alert">
+                    {failure === "selection_conflict"
+                      ? "Selection changed in another session."
+                      : failure === "repository_access_changed"
+                        ? "GitHub permissions changed."
+                        : "Couldn’t save the selection."}{" "}
+                    <button type="button" className="subtle" onClick={() => location.reload()}>
+                      Reload access
+                    </button>
+                  </p>
+                )}
+              </>
+            )}
+            <div className="goRow">
+              {(step > 0 || editing) && (
+                <button
+                  type="button"
+                  className="goBack"
+                  disabled={busy}
+                  onClick={() => (editing && step < 2 ? go("connection") : move(step - 1))}
+                >
+                  <Icon name="left" />
+                  Back
+                </button>
+              )}
+              <button
+                type="button"
+                className="cta"
+                disabled={busy || (step === 1 && (!loaded || (!editing && !selected.length)))}
+                onClick={() => (step === 2 ? save() : move(step + 1))}
+              >
+                {busy ? "Saving…" : ["Continue", "Review setup", "Save selection"][step]}
+                <Icon name="right" />
+              </button>
+            </div>
+          </section>
+        </div>
+        <p className="below">
+          <Icon name="lock" />
+          Private by default · GitHub connected
+        </p>
+      </div>
+    </main>
+  );
+}
+
+function Disconnect({ live }: { live: Live }) {
+  const [failed, set] = useState(false);
+  const [busy, wait] = useState(false);
+  const stale = Date.now() - Date.parse(live.session.authenticatedAt) > 295000;
+  return (
+    <>
+      <p>
+        Disconnecting stops collection, withdraws shared access and signs you out everywhere.
+        Settled progress is kept.
+      </p>
+      {failed && <p role="alert">Verify your GitHub account and try again.</p>}
+      <button
+        type="button"
+        className="cta"
+        disabled={busy}
+        onClick={() => {
+          if (stale || failed) return authorize(true);
+          wait(true);
+          signOut(live, true).catch(() => {
+            set(true);
+            wait(false);
+          });
+        }}
+      >
+        {stale || failed ? "Verify with GitHub" : "Confirm disconnect"}
+      </button>
+    </>
+  );
+}
+export function GitHubSettings({ live }: { live: Live }) {
+  const { go, route, show, logout } = useGame();
+  if (route === "sharing")
+    return (
+      <section className="dCard panelP">
+        <h2>Private profile</h2>
+        <p>
+          Public sharing is unavailable for connected accounts. Your GitHub repositories remain
+          private in GitXP.
+        </p>
+      </section>
+    );
+  return (
+    <section className="dCard panelP">
+      <h2>{route === "account" ? "Account" : "GitHub connection"}</h2>
+      <div className="rowP">
+        <div>
+          <h3>
+            <Icon name="github" /> @{live.session.handle}
+          </h3>
+          <p>Signed in with GitHub</p>
+        </div>
+        <button type="button" className="outlineP" onClick={logout}>
+          Sign out
+        </button>
+      </div>
+      <div className="rowP">
+        <div>
+          <h3>Repository access</h3>
+          <p>{live.selection.repoIds.length} selected</p>
+        </div>
+        <button type="button" className="outlineP" onClick={() => go("setup")}>
+          Manage repositories
+        </button>
+      </div>
+      <div className="rowP">
+        <div>
+          <h3>Verify account</h3>
+          <p>Reconnect the same GitHub identity.</p>
+        </div>
+        <button type="button" className="outlineP" onClick={() => authorize(true)}>
+          Verify with GitHub
+        </button>
+      </div>
+      <div className="rowP">
+        <div>
+          <h3>Disconnect GitHub</h3>
+          <p>Revoke GitXP sessions and clear stored credentials.</p>
+        </div>
+        <button
+          type="button"
+          className="outlineP danger"
+          onClick={() => show("Disconnect GitHub?", <Disconnect live={live} />)}
+        >
+          Disconnect
+        </button>
+      </div>
+    </section>
+  );
+}
+export function AccessSummary({ live }: { live: Live }) {
+  const { go } = useGame();
+  return (
+    <section className="dCard dSection">
+      <div className="sectionHead">
+        <h2>GitHub connected</h2>
+        <button type="button" className="dLink" onClick={() => go("connection")}>
+          Manage access <Icon name="right" />
+        </button>
+      </div>
+      <p>
+        @{live.session.handle} · {live.selection.repoIds.length}{" "}
+        {live.selection.repoIds.length === 1 ? "repository" : "repositories"} selected
+      </p>
+      <p>
+        {live.snapshot
+          ? "Showing your last published progress."
+          : "No settled activity yet. Saving repository access doesn’t start an XP import."}
+      </p>
+    </section>
+  );
+}
+export function ConnectedDashboard({ live }: { live: Live }) {
+  const { go, data } = useGame();
+  const p = data.progress;
+  return (
+    <>
+      <div className="greet">
+        <h1>
+          Welcome, <span>{live.session.handle}!</span>
+        </h1>
+        <button type="button" className="cta" onClick={() => go("connection")}>
+          <Icon name="github" />
+          GitHub settings
+        </button>
+      </div>
+      <div className="dCols">
+        <button type="button" className="dCard stat focusCard" onClick={() => go("profile")}>
+          <img className="wing" src={asset("crystals/winged")} alt="" />
+          <span>
+            <span className="big">Level {p.level}</span>
+            <span className="total">{num(p.xp)} XP total</span>
+          </span>
+          <span>
+            <Track big value={p.percent} />
+            <span className="trackText">
+              {p.remaining} XP to level {p.level + 1}
+            </span>
+          </span>
+        </button>
+        <button type="button" className="dCard stat streakCard" onClick={() => go("activity")}>
+          <img
+            className="streakFire"
+            alt=""
+            src={asset(data.streak ? "streaks/active" : "streaks/ember")}
+          />
+          <span>
+            <span className="kicker">Streak</span>
+            <span className="big">{data.streak} days</span>
+          </span>
+          <span className="kicker">Personal best · {data.best}</span>
+        </button>
+        <button type="button" className="dCard stat" onClick={() => go("setup")}>
+          <span>
+            <span className="kicker">Repositories</span>
+            <span className="big">{live.selection.repoIds.length} selected</span>
+          </span>
+          <span className="dLink">
+            Review access <Icon name="right" />
+          </span>
+        </button>
+      </div>
+      <Squad />
+      <div className="connectedSummary">
+        <AccessSummary live={live} />
+      </div>
+    </>
+  );
+}

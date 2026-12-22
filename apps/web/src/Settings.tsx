@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { image } from "./art";
 import { projects } from "./catalog";
+import { GitHubSettings } from "./GitHubViews";
 import { useGame, Zone } from "./game";
 import { Icon } from "./Icon";
 import { get } from "./model";
@@ -298,7 +299,7 @@ function Account() {
   );
 }
 export function Settings() {
-  const { route, go, prefs, look } = useGame();
+  const { route, go, prefs, look, live } = useGame();
   return (
     <>
       <div className="pTop">
@@ -315,7 +316,8 @@ export function Settings() {
               <img alt="" src={image(prefs.lead, look(prefs.lead))} />
             </span>
             <span>
-              Mina Reyes<small>@mina-dev</small>
+              {live?.session.handle ?? "Mina Reyes"}
+              <small>@{live?.session.handle ?? "mina-dev"}</small>
             </span>
             <Icon name="next" />
           </button>
@@ -336,6 +338,8 @@ export function Settings() {
         <div id="paneP">
           {route === "settings" ? (
             <Preferences />
+          ) : live ? (
+            <GitHubSettings live={live} />
           ) : route === "sharing" ? (
             <Sharing />
           ) : route === "connection" ? (

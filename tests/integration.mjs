@@ -77,6 +77,13 @@ try {
       assert(!JSON.stringify(rows).includes(a.id));
     }),
   );
+  const overview = await (
+    await fetch(`${url}/api/v1/me/overview`, { headers: { cookie: `__Host-gitxp=${a.token}` } })
+  ).json();
+  assert.equal(overview.settled.player.xp, 324);
+  assert.equal(overview.settled.characters[0].equipped, "adept");
+  assert.equal(overview.settled.allocation.skills.frontend, 324);
+  assert.match(overview.settled.throughDate, /^\d{4}-\d{2}-\d{2}$/);
   sql(`UPDATE gitxp.app_session SET revoked_at=now() WHERE player_id='${a.id}'`);
   await read(a.token, 401);
   await read(randomUUID(), 401);

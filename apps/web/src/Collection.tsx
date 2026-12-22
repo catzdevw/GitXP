@@ -1,4 +1,4 @@
-import { levelProgress } from "@gitxp/domain";
+import { levelProgress, tiers } from "@gitxp/domain";
 import { lazy, Suspense, useState } from "react";
 import { asset, badge, cast, image } from "./art";
 import { items } from "./catalog";
@@ -263,7 +263,7 @@ export function Achievements() {
   );
 }
 function Wardrobe({ i }: { i: number }) {
-  const { look, data, go, update, player, less, show } = useGame();
+  const { look, data, go, update, player, less, show, live } = useGame();
   const current = look(i);
   const [t, pick] = useState(current);
   const [stop, pause] = useState(false);
@@ -271,7 +271,9 @@ function Wardrobe({ i }: { i: number }) {
   const still = less || stop;
   const hero = get(cast, i);
   const p = levelProgress(get(data.points, i));
-  const locked = t > maxTier(p.xp);
+  const lockedAt = (n: number) =>
+    live ? !live.characters[i]?.unlocked.includes(get(tiers, n)) : n > maxTier(p.xp);
+  const locked = lockedAt(t);
   const fallback = <img alt="" src={image(i, t)} />;
   return (
     <div id="wardrobeBody">
@@ -397,7 +399,7 @@ function Wardrobe({ i }: { i: number }) {
                 }}
               >
                 <img src={image(i, j)} alt="" />
-                {j === current ? <Icon name="check" /> : j > maxTier(p.xp) && <Icon name="lock" />}
+                {j === current ? <Icon name="check" /> : lockedAt(j) && <Icon name="lock" />}
                 {name}
                 <small>Lv. {levels[j]}</small>
               </button>
@@ -412,13 +414,15 @@ function Wardrobe({ i }: { i: number }) {
                 "."
               : current === t
                 ? `${forms[t]} is equipped. You’ll see this form on your dashboard.`
-                : "Change this appearance without affecting your skill XP."}
+                : live
+                  ? "This form is available for preview."
+                  : "Change this appearance without affecting your skill XP."}
           </div>
           <button
             type="button"
             id="applyC"
             className={`cta ${current === t ? "currentLook" : ""}`}
-            disabled={locked || t === current}
+            disabled={!!live || locked || t === current}
             onClick={() => {
               if (!locked) update({ looks: { ...player.looks, [i]: t } });
             }}
@@ -427,7 +431,9 @@ function Wardrobe({ i }: { i: number }) {
               ? "Equipped"
               : locked
                 ? `Locked · Level ${levels[t]}`
-                : `Equip ${forms[t]}`}
+                : live
+                  ? "Preview only"
+                  : `Equip ${forms[t]}`}
           </button>
         </div>
       </section>
@@ -435,13 +441,17 @@ function Wardrobe({ i }: { i: number }) {
   );
 }
 export function Inventory({ i, gallery }: { i: number; gallery: boolean }) {
-  const { go, data, show } = useGame();
+  const { go, data, show, live } = useGame();
   return (
     <>
       <Heading
         title="Inventory"
         desc="Choose a look for every member of your party."
-        count={data.points.slice(0, 7).reduce((n, x) => n + maxTier(x) + 1, 0)}
+        count={
+          live
+            ? live.characters.reduce((n, c) => n + c.unlocked.length, 0)
+            : data.points.slice(0, 7).reduce((n, x) => n + maxTier(x) + 1, 0)
+        }
         max={28}
       />
       <div className="collectionTools wTools">

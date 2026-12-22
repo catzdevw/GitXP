@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { cast, image, lineup, logo } from "./art";
 import { useGame } from "./game";
+import { authorize, demo } from "./github";
 import { Icon } from "./Icon";
 import { get } from "./model";
 
@@ -121,7 +122,7 @@ export function EntryNav({ setup = false, tour = false }: { setup?: boolean; tou
               "Signing in with GitHub",
               <p>
                 Choose the same GitHub account each time, even after a rename. If a request expires,
-                start again. This demo never asks for credentials.
+                start again. Enter credentials only on GitHub.
               </p>,
             )
           }
@@ -170,7 +171,9 @@ export function Account({ signup }: { signup: boolean }) {
   const { go, show } = useGame();
   const [error, fail] = useState("");
   const start = () =>
-    show("GitHub authorization", <Authorize signup={signup} fail={fail} />, "Sample account");
+    !demo
+      ? authorize()
+      : show("GitHub authorization", <Authorize signup={signup} fail={fail} />, "Sample account");
   return (
     <main id="account">
       <EntryNav />
@@ -230,6 +233,11 @@ export function Account({ signup }: { signup: boolean }) {
               "Trouble signing in?"
             )}
           </button>
+          {!demo && (
+            <a className="demoLink" href={`/?demo=1#${signup ? "sign-up" : "sign-in"}`}>
+              Explore with sample data
+            </a>
+          )}
         </section>
         <div className="switch">
           {signup ? "Already have an account?" : "New to GitXP?"}

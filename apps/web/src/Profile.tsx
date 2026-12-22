@@ -2,6 +2,7 @@ import { asset, badge, cast, image } from "./art";
 import { Rack } from "./Collection";
 import { History, Squad } from "./Dashboard";
 import day from "./day.svg";
+import { AccessSummary } from "./GitHubViews";
 import { useGame } from "./game";
 import { Icon } from "./Icon";
 import { forms, get, num } from "./model";
@@ -35,7 +36,7 @@ export function Lead() {
   );
 }
 export function Profile() {
-  const { go, look, data, show, prefs, session } = useGame();
+  const { go, look, data, show, prefs, session, live } = useGame();
   const i = prefs.lead,
     p = data.progress,
     latest = data.earned[0];
@@ -50,7 +51,7 @@ export function Profile() {
           </button>
           <button type="button" className="cta" onClick={() => go("sharing")}>
             <Icon name="share" />
-            {session.shared ? "Manage sharing" : "Share profile"}
+            {live ? "Privacy" : session.shared ? "Manage sharing" : "Share profile"}
           </button>
         </div>
       </div>
@@ -73,10 +74,9 @@ export function Profile() {
               <Icon name={session.shared ? "globe" : "lock"} />
               {session.shared ? "Public preview" : "Private profile"}
             </button>
-            <h2>Mina Reyes</h2>
+            <h2>{live?.session.handle ?? "Mina Reyes"}</h2>
             <div className="handleP">
-              <Icon name="github" />
-              @mina-dev
+              <Icon name="github" />@{live?.session.handle ?? "mina-dev"}
             </div>
             <button type="button" className="nameP" onClick={() => go(`inventory-${i}`)}>
               {get(cast, i).name} · {forms[look(i)]} <Icon name="next" />
@@ -123,7 +123,7 @@ export function Profile() {
       <div className="lowerP">
         <Rack profile />
         <section className="dCard dSection">
-          <History compact />
+          {live ? <AccessSummary live={live} /> : <History compact />}
         </section>
       </div>
     </>
