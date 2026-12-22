@@ -2,7 +2,7 @@
 
 > **Purpose:** Describe the end-to-end journey from a visitor's first GitHub sign-in to ongoing coding activity, RPG progression, and account management.
 >
-> **Status:** Product flow / implementation guide. This repository is currently empty, so this document describes the intended experience; it does not claim these features are implemented.
+> **Status:** Product flow and implementation guide. See the [XP economy pilot](xp-economy.md) for daily rewards, skill allocation and corrections. Live account sync and scoring remain planned.
 
 ## End-to-end flow
 
@@ -38,7 +38,7 @@ flowchart TD
         T -->|Yes| X[Skip duplicate event]
         T -->|No| U{Does event qualify under XP rules?}
         U -->|No| Y[Skip unsupported or ineligible event]
-        U -->|Yes| V[Record XP award with its source event ID]
+        U -->|Yes| V[Record evidence and recompute daily rewards]
         V --> W[Recalculate XP, skills, level, streaks, and achievements]
         X --> Z[Save sync status and current progress]
         Y --> Z
@@ -82,7 +82,7 @@ flowchart TD
 1. **Discover and authenticate** — The visitor explores GitXP and chooses GitHub sign-in. GitHub handles authorization; GitXP validates the callback and creates an authenticated session.
 2. **Create or return to an account** — A first-time user gets a GitXP account linked to their GitHub identity. A returning user loads their existing account.
 3. **Connect and sync** — GitXP retrieves only the GitHub data allowed by the granted connection. Initial sync imports available history; later syncs process new activity.
-4. **Validate and award progress** — Activity is normalized, checked against the published XP rules, and deduplicated by its source event ID. Only eligible events create XP ledger entries.
+4. **Validate and award progress** — Activity is normalized, checked against the published XP rules, and deduplicated by its source event ID. Eligible events contribute to daily rewards. Store all qualifying sources and post only the change in each reward.
 5. **Update the RPG profile** — The system updates total XP, skill XP, level, streaks, and achievements, then makes the latest progress available on the dashboard.
 6. **Explore and share** — The user reviews their overview, activity history, skills, achievements, and public profile. Public visibility should be controlled by the user.
 7. **Keep playing by doing real work** — The user continues working on GitHub. A scheduled or user-triggered sync processes new eligible activity and refreshes progression.

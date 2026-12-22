@@ -57,7 +57,7 @@ The SVG preview in `assets/character-upgrades.svg` shows the base character with
 - `user_equipped_cosmetics`: user, character key, equipped cosmetic key.
 - `xp_ledger`: source event ID, event type, XP awarded, skill allocation, rule version, timestamp.
 
-Unique constraints should prevent duplicate source-event awards and duplicate cosmetic unlock records for the same user and cosmetic.
+See the [XP economy pilot](xp-economy.md) for daily reward slots, source references and revision handling. Unique constraints should prevent duplicate source-event awards and duplicate cosmetic unlock records for the same user and cosmetic.
 
 ## User experience
 
@@ -76,6 +76,6 @@ Unique constraints should prevent duplicate source-event awards and duplicate co
 5. Add character previews, locked-state treatment, and wardrobe UI.
 6. Add tests for duplicate syncs, threshold crossings, multiple skill attribution, and public-profile visibility.
 
-## Open balancing decision
+## Pilot balancing
 
-The class-level milestones (10, 25, 50, 75, 100) are a starting point. The XP required to reach them should be tuned only after representative GitHub activity has been replayed through the XP engine. Do not choose arbitrary XP multipliers before the activity-to-skill rules are defined.
+The [pilot curve](xp-economy.md) proposes the same formula for global and skill levels, with illustrated unlocks at 10, 25 and 50. Levels 75 and 100 are future design targets. Review broader activity histories before finalizing the curve.
