@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="security-sentinel-adept-title security-sentinel-adept-desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="security-sentinel-adept-title">Security Sentinel · Adept</title>
+<desc id="security-sentinel-adept-desc">A masked crimson guardian carrying a lock shield and blade, with a gilded class insignia. Level 10.</desc>
+<defs>
+<linearGradient id="security-sentinel-adept-m" x2="25%" y2="100%"><stop offset="0%" stop-color="#ffc2bd"/><stop offset="33%" stop-color="#ff5866"/><stop offset="67%" stop-color="#bb234b"/><stop offset="100%" stop-color="#601743"/></linearGradient>
+<linearGradient id="security-sentinel-adept-v" x2="25%" y2="100%"><stop offset="0%" stop-color="#ff5866"/><stop offset="50%" stop-color="#bb234b"/><stop offset="100%" stop-color="#601743"/></linearGradient>
+<linearGradient id="security-sentinel-adept-g" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffac0"/><stop offset="50%" stop-color="#ffc854"/><stop offset="100%" stop-color="#ac502d"/></linearGradient>
+<linearGradient id="security-sentinel-adept-s" x2="25%" y2="100%"><stop offset="0%" stop-color="#f4ffff"/><stop offset="50%" stop-color="#99b8dc"/><stop offset="100%" stop-color="#43547c"/></linearGradient>
+<linearGradient id="security-sentinel-adept-l" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffbea"/><stop offset="50%" stop-color="#ff906b"/><stop offset="100%" stop-color="#ff5866"/></linearGradient>
+<linearGradient id="security-sentinel-adept-f" x2="25%" y2="100%"><stop offset="0%" stop-color="#fff0cb"/><stop offset="50%" stop-color="#ffcb96"/><stop offset="100%" stop-color="#d97462"/></linearGradient>
+<linearGradient id="security-sentinel-adept-hair" x2="25%" y2="100%"><stop offset="0%" stop-color="#272138"/><stop offset="50%" stop-color="#272138"/><stop offset="100%" stop-color="#16182f"/></linearGradient>
+<linearGradient id="security-sentinel-adept-boot" x2="25%" y2="100%"><stop offset="0%" stop-color="#535575"/><stop offset="50%" stop-color="#282743"/><stop offset="100%" stop-color="#17182e"/></linearGradient>
+</defs>
+<ellipse cx="125" cy="230" rx="83" ry="9" fill="#16182f" opacity="0.17"/>
+<path d="M99 116Q63 130 52 166T19 202Q43 204 51 198L43 211Q67 214 86 205Q123 227 181 206L201 214L197 200L222 204Q186 182 176 133L147 118Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="4"/>
+<path d="M88 137Q66 180 39 197L63 192L55 205Q76 201 101 178L146 184L189 203L183 191L204 198L158 139Z" fill="#601743"/>
+<path d="M30 199Q57 195 68 177L55 207L84 194M166 182L192 204L187 192L209 199" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2"/>
+<g transform="translate(0)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#601743" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#security-sentinel-adept-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#601743" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#security-sentinel-adept-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<path d="M94 123L153 121L160 159L177 186L151 195L124 211L100 193L73 188L91 154Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M95 146L107 164L89 184L108 180L123 205L150 185L167 184L150 148Z" fill="#601743"/>
+<path d="M101 132L124 150L149 131L145 171L124 198L102 171Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="2.5"/>
+<path d="M109 140L124 156L139 140M113 177L124 190L135 177" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2.4"/>
+<path d="M89 161Q122 168 157 160L160 172Q125 182 87 172Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#security-sentinel-adept-s)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#security-sentinel-adept-g)"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#security-sentinel-adept-s)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#security-sentinel-adept-g)"/>
+</g>
+<path d="M89 120L124 137L159 120L152 145L124 161L96 144Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M99 133L124 144L148 133L124 155Z" fill="#601743"/>
+<path d="M114 145l10 -12 10 12 -10 12Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 145l7 -9 7 9 -7 9Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 145l6 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<path d="M101 169L146 169L163 201L144 198L124 218L103 198L87 201Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M107 171L124 179L141 171L137 197L124 209L111 197Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="2"/>
+<path d="M115 189L124 196L133 189" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2.3"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M78 84Q74 42 121 42Q175 39 170 92L157 118L135 130L114 130L88 116Z" fill="url(#security-sentinel-adept-hair)" stroke="#16182f" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M86 88C63 77 70 111 89 106Z" fill="url(#security-sentinel-adept-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M86 88C63 77 70 111 89 106Z" fill="url(#security-sentinel-adept-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<path d="M80 78Q79 48 124 49Q168 48 168 79L165 104Q161 121 134 128Q124 132 113 128Q85 120 83 104Z" fill="url(#security-sentinel-adept-f)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M83 93L87 72L158 60L165 99L156 84L149 89L132 77L108 91L110 81Z" fill="#ae514a" opacity="0.39"/>
+<g transform="translate(0)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#bb234b"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#ff5866"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 83L112 88" fill="none" stroke="#272138" stroke-width="3"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#bb234b"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#ff5866"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 83L112 88" fill="none" stroke="#272138" stroke-width="3"/>
+</g>
+<path d="M118 115Q124 112 130 115" fill="none" stroke="#16182f" stroke-width="2.2"/>
+<path d="M122 105L120 108H124" fill="none" stroke="#b75c50" stroke-width="1.6"/>
+<path d="M76 90L84 49L163 48L172 94L150 76L126 83L111 71L90 80L85 97Z" fill="url(#security-sentinel-adept-hair)" stroke="#16182f" stroke-width="3"/>
+<path d="M89 69Q98 59 117 59L103 65L110 64L93 73Z M138 55L154 61L158 70Z" fill="#fff" opacity="0.24"/>
+<path d="M73 90L66 64L85 40L112 37L124 17L136 37L162 40L183 64L174 92L155 70L124 80L94 70Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M71 55L96 62L124 36L151 62L177 55L157 74L124 65L91 74Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="2.5"/>
+<path d="M113 55l11 -15 11 15 -11 15Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M116 55l8 -12 8 12 -8 12Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M117 55l7 -11v11Z" fill="#fffbea" opacity="0.85"/>
+<path d="M84 106L124 114L164 106L153 125L124 140L95 125Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="3"/>
+<path d="M97 113L124 120L151 113M110 121L124 128L138 121" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="2"/>
+<g transform="translate(0)">
+<path d="M79 77L62 68L65 106L87 120Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M69 92l5 -9 5 9 -5 9Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M79 77L62 68L65 106L87 120Z" fill="url(#security-sentinel-adept-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M69 92l5 -9 5 9 -5 9Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(0)">
+<path d="M74 73L54 40L83 53L104 70L90 75Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M63 49L79 59L86 69L78 67Z" fill="#bb234b"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M74 73L54 40L83 53L104 70L90 75Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M63 49L79 59L86 69L78 67Z" fill="#bb234b"/>
+</g>
+<path d="M109 124L124 128L140 124L124 136Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="1.5"/>
+<g transform="translate(51 166) scale(0.96)">
+<path d="M0 -44L34 -30L32 7Q29 32 0 49Q-29 32 -32 7L-34 -30Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="4"/>
+<path d="M0 -36L27 -25L25 9Q20 29 0 40Q-23 24 -25 9L-27 -25Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="2.7"/>
+<path d="M0 -33L-24 -23L-21 10L0 35Z" fill="#ff5866"/>
+<path d="M-10 -4V-10A10 10 0 0 1 10 -10V-4" fill="none" stroke="url(#security-sentinel-adept-g)" stroke-width="6"/>
+<path d="M-15 -4H15V13L0 22L-15 13Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.6"/>
+<ellipse cx="0" cy="5" rx="4" ry="4" fill="#16182f"/>
+<path d="M0 8V13" fill="none" stroke="#16182f" stroke-width="3"/>
+<ellipse cx="-21" cy="-21" rx="3" ry="3" fill="#fffbea" stroke="#16182f" stroke-width="1.5"/>
+<ellipse cx="21" cy="-21" rx="3" ry="3" fill="#fffbea" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-7 30l7 -8 7 8 -7 8Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-4 30l4 -5 4 5 -4 5Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-3 30l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(192 164) rotate(16)">
+<path d="M-5 32H5V-18L-5 -18Z" fill="#601743" stroke="#16182f" stroke-width="3"/>
+<path d="M-13 -19L-10 -84L0 -110L11 -84L14 -19L0 -7Z" fill="url(#security-sentinel-adept-s)" stroke="#16182f" stroke-width="3.4"/>
+<path d="M0 -105L0 -17L-10 -24L-7 -81Z" fill="#fffbea"/>
+<path d="M0 -83V-28" fill="none" stroke="#bb234b" stroke-width="3"/>
+<path d="M-25 -32L-10 -25H11L25 -32L21 -17L0 -12L-22 -18Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M-9 -21l9 -11 9 11 -9 11Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-6 -21l6 -8 6 8 -6 8Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-5 -21l5 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M-7 29l7 -9 7 9 -7 9Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-4 29l4 -6 4 6 -4 6Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-3 29l3 -5v5Z" fill="#fffbea" opacity="0.85"/>
+<path d="M-9 9L0 17L9 9L7 23L0 28L-7 23Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2"/>
+<path d="M-12 -59L0 -75L12 -59L0 -42Z" fill="url(#security-sentinel-adept-v)" stroke="#16182f" stroke-width="2"/>
+<path d="M-8 -58l8 -11 8 11 -8 11Z" fill="url(#security-sentinel-adept-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-5 -58l5 -8 5 8 -5 8Z" fill="#ff906b" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-4 -58l4 -7v7Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(191 164)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#security-sentinel-adept-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#security-sentinel-adept-s)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+</svg>

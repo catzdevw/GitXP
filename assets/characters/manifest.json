@@ -1,0 +1,201 @@
+{
+  "viewBox": "0 0 256 256",
+  "characters": [
+    {
+      "id": "frontend-mage",
+      "name": "Frontend Mage",
+      "tier": "initiate",
+      "level": 1,
+      "path": "frontend-mage/initiate.svg"
+    },
+    {
+      "id": "frontend-mage",
+      "name": "Frontend Mage",
+      "tier": "adept",
+      "level": 10,
+      "path": "frontend-mage/adept.svg"
+    },
+    {
+      "id": "frontend-mage",
+      "name": "Frontend Mage",
+      "tier": "ascendant",
+      "level": 25,
+      "path": "frontend-mage/ascendant.svg"
+    },
+    {
+      "id": "frontend-mage",
+      "name": "Frontend Mage",
+      "tier": "mythic",
+      "level": 50,
+      "path": "frontend-mage/mythic.svg"
+    },
+    {
+      "id": "backend-knight",
+      "name": "Backend Knight",
+      "tier": "initiate",
+      "level": 1,
+      "path": "backend-knight/initiate.svg"
+    },
+    {
+      "id": "backend-knight",
+      "name": "Backend Knight",
+      "tier": "adept",
+      "level": 10,
+      "path": "backend-knight/adept.svg"
+    },
+    {
+      "id": "backend-knight",
+      "name": "Backend Knight",
+      "tier": "ascendant",
+      "level": 25,
+      "path": "backend-knight/ascendant.svg"
+    },
+    {
+      "id": "backend-knight",
+      "name": "Backend Knight",
+      "tier": "mythic",
+      "level": 50,
+      "path": "backend-knight/mythic.svg"
+    },
+    {
+      "id": "database-golem",
+      "name": "Database Golem",
+      "tier": "initiate",
+      "level": 1,
+      "path": "database-golem/initiate.svg"
+    },
+    {
+      "id": "database-golem",
+      "name": "Database Golem",
+      "tier": "adept",
+      "level": 10,
+      "path": "database-golem/adept.svg"
+    },
+    {
+      "id": "database-golem",
+      "name": "Database Golem",
+      "tier": "ascendant",
+      "level": 25,
+      "path": "database-golem/ascendant.svg"
+    },
+    {
+      "id": "database-golem",
+      "name": "Database Golem",
+      "tier": "mythic",
+      "level": 50,
+      "path": "database-golem/mythic.svg"
+    },
+    {
+      "id": "devops-ranger",
+      "name": "DevOps Ranger",
+      "tier": "initiate",
+      "level": 1,
+      "path": "devops-ranger/initiate.svg"
+    },
+    {
+      "id": "devops-ranger",
+      "name": "DevOps Ranger",
+      "tier": "adept",
+      "level": 10,
+      "path": "devops-ranger/adept.svg"
+    },
+    {
+      "id": "devops-ranger",
+      "name": "DevOps Ranger",
+      "tier": "ascendant",
+      "level": 25,
+      "path": "devops-ranger/ascendant.svg"
+    },
+    {
+      "id": "devops-ranger",
+      "name": "DevOps Ranger",
+      "tier": "mythic",
+      "level": 50,
+      "path": "devops-ranger/mythic.svg"
+    },
+    {
+      "id": "testing-alchemist",
+      "name": "Testing Alchemist",
+      "tier": "initiate",
+      "level": 1,
+      "path": "testing-alchemist/initiate.svg"
+    },
+    {
+      "id": "testing-alchemist",
+      "name": "Testing Alchemist",
+      "tier": "adept",
+      "level": 10,
+      "path": "testing-alchemist/adept.svg"
+    },
+    {
+      "id": "testing-alchemist",
+      "name": "Testing Alchemist",
+      "tier": "ascendant",
+      "level": 25,
+      "path": "testing-alchemist/ascendant.svg"
+    },
+    {
+      "id": "testing-alchemist",
+      "name": "Testing Alchemist",
+      "tier": "mythic",
+      "level": 50,
+      "path": "testing-alchemist/mythic.svg"
+    },
+    {
+      "id": "security-sentinel",
+      "name": "Security Sentinel",
+      "tier": "initiate",
+      "level": 1,
+      "path": "security-sentinel/initiate.svg"
+    },
+    {
+      "id": "security-sentinel",
+      "name": "Security Sentinel",
+      "tier": "adept",
+      "level": 10,
+      "path": "security-sentinel/adept.svg"
+    },
+    {
+      "id": "security-sentinel",
+      "name": "Security Sentinel",
+      "tier": "ascendant",
+      "level": 25,
+      "path": "security-sentinel/ascendant.svg"
+    },
+    {
+      "id": "security-sentinel",
+      "name": "Security Sentinel",
+      "tier": "mythic",
+      "level": 50,
+      "path": "security-sentinel/mythic.svg"
+    },
+    {
+      "id": "documentation-bard",
+      "name": "Documentation Bard",
+      "tier": "initiate",
+      "level": 1,
+      "path": "documentation-bard/initiate.svg"
+    },
+    {
+      "id": "documentation-bard",
+      "name": "Documentation Bard",
+      "tier": "adept",
+      "level": 10,
+      "path": "documentation-bard/adept.svg"
+    },
+    {
+      "id": "documentation-bard",
+      "name": "Documentation Bard",
+      "tier": "ascendant",
+      "level": 25,
+      "path": "documentation-bard/ascendant.svg"
+    },
+    {
+      "id": "documentation-bard",
+      "name": "Documentation Bard",
+      "tier": "mythic",
+      "level": 50,
+      "path": "documentation-bard/mythic.svg"
+    }
+  ]
+}

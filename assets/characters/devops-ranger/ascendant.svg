@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="devops-ranger-ascendant-title devops-ranger-ascendant-desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="devops-ranger-ascendant-title">DevOps Ranger · Ascendant</title>
+<desc id="devops-ranger-ascendant-desc">A hooded orange archer with a recurved bow, wearing enchanted regalia with a charged relic. Level 25.</desc>
+<defs>
+<linearGradient id="devops-ranger-ascendant-m" x2="25%" y2="100%"><stop offset="0%" stop-color="#ffdf93"/><stop offset="33%" stop-color="#ff973e"/><stop offset="67%" stop-color="#ce4829"/><stop offset="100%" stop-color="#732843"/></linearGradient>
+<linearGradient id="devops-ranger-ascendant-v" x2="25%" y2="100%"><stop offset="0%" stop-color="#ff973e"/><stop offset="50%" stop-color="#ce4829"/><stop offset="100%" stop-color="#732843"/></linearGradient>
+<linearGradient id="devops-ranger-ascendant-g" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffac0"/><stop offset="50%" stop-color="#ffc854"/><stop offset="100%" stop-color="#ac502d"/></linearGradient>
+<linearGradient id="devops-ranger-ascendant-s" x2="25%" y2="100%"><stop offset="0%" stop-color="#f4ffff"/><stop offset="50%" stop-color="#99b8dc"/><stop offset="100%" stop-color="#43547c"/></linearGradient>
+<linearGradient id="devops-ranger-ascendant-l" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffbea"/><stop offset="50%" stop-color="#aeffdd"/><stop offset="100%" stop-color="#ff973e"/></linearGradient>
+<linearGradient id="devops-ranger-ascendant-f" x2="25%" y2="100%"><stop offset="0%" stop-color="#ffd09f"/><stop offset="50%" stop-color="#d8895f"/><stop offset="100%" stop-color="#994551"/></linearGradient>
+<linearGradient id="devops-ranger-ascendant-hair" x2="25%" y2="100%"><stop offset="0%" stop-color="#522c2e"/><stop offset="50%" stop-color="#522c2e"/><stop offset="100%" stop-color="#16182f"/></linearGradient>
+<linearGradient id="devops-ranger-ascendant-boot" x2="25%" y2="100%"><stop offset="0%" stop-color="#535575"/><stop offset="50%" stop-color="#282743"/><stop offset="100%" stop-color="#17182e"/></linearGradient>
+</defs>
+<g transform="translate(23 75) scale(0.6)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(42 45) scale(0.9)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(225 130) scale(0.7)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(35 218) scale(0.6)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(216 206) scale(1.0)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<path d="M91 118Q52 81 25 105Q42 106 57 132L28 122Q47 165 102 135Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="3"/>
+<ellipse cx="125" cy="230" rx="83" ry="9" fill="#16182f" opacity="0.17"/>
+<path d="M99 116Q63 130 52 166T19 202Q43 204 51 198L43 211Q67 214 86 205Q123 227 181 206L201 214L197 200L222 204Q186 182 176 133L147 118Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="4"/>
+<path d="M88 137Q66 180 39 197L63 192L55 205Q76 201 101 178L146 184L189 203L183 191L204 198L158 139Z" fill="#732843"/>
+<path d="M30 199Q57 195 68 177L55 207L84 194M166 182L192 204L187 192L209 199" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2"/>
+<g transform="translate(0)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#devops-ranger-ascendant-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#devops-ranger-ascendant-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#732843" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#devops-ranger-ascendant-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#devops-ranger-ascendant-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#devops-ranger-ascendant-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#732843" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#devops-ranger-ascendant-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<path d="M94 123L153 121L160 159L177 186L151 195L124 211L100 193L73 188L91 154Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M95 146L107 164L89 184L108 180L123 205L150 185L167 184L150 148Z" fill="#732843"/>
+<path d="M101 132L124 150L149 131L145 171L124 198L102 171Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="2.5"/>
+<path d="M109 140L124 156L139 140M113 177L124 190L135 177" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2.4"/>
+<path d="M89 161Q122 168 157 160L160 172Q125 182 87 172Z" fill="url(#devops-ranger-ascendant-boot)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#devops-ranger-ascendant-g)"/>
+<path d="M85 127L52 114L60 130L43 126L54 145L74 139Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M74 130L60 122L65 132L51 131L57 139Z" fill="#732843"/>
+<path d="M60 135l5 -4 5 4 -5 4Z" fill="#aeffdd" stroke="#16182f" stroke-width="1"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#devops-ranger-ascendant-g)"/>
+<path d="M85 127L52 114L60 130L43 126L54 145L74 139Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M74 130L60 122L65 132L51 131L57 139Z" fill="#732843"/>
+<path d="M60 135l5 -4 5 4 -5 4Z" fill="#aeffdd" stroke="#16182f" stroke-width="1"/>
+</g>
+<path d="M89 120L124 137L159 120L152 145L124 161L96 144Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M99 133L124 144L148 133L124 155Z" fill="#732843"/>
+<path d="M114 145l10 -12 10 12 -10 12Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 145l7 -9 7 9 -7 9Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 145l6 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<path d="M97 131L159 169L152 178L89 141Z" fill="#633134" stroke="#16182f" stroke-width="2.8"/>
+<path d="M94 135L154 172" fill="none" stroke="#ffa672" stroke-width="1.4"/>
+<path d="M102 171L140 177L115 211L86 194Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="3"/>
+<path d="M101 182L122 185L107 194L111 189Z" fill="#ffdf93"/>
+<path d="M138 173L162 170L166 190L145 196Z" fill="#83422f" stroke="#16182f" stroke-width="2.7"/>
+<path d="M138 173L162 170L155 183Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M78 84Q74 42 121 42Q175 39 170 92L157 118L135 130L114 130L88 116Z" fill="url(#devops-ranger-ascendant-hair)" stroke="#16182f" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M86 86L65 76Q66 102 90 107Z" fill="url(#devops-ranger-ascendant-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M86 86L65 76Q66 102 90 107Z" fill="url(#devops-ranger-ascendant-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<path d="M80 78Q79 48 124 49Q168 48 168 79L165 104Q161 121 134 128Q124 132 113 128Q85 120 83 104Z" fill="url(#devops-ranger-ascendant-f)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M83 93L87 72L158 60L165 99L156 84L149 89L132 77L108 91L110 81Z" fill="#ae514a" opacity="0.39"/>
+<g transform="translate(0)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#ce4829"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#ff973e"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 83L112 88" fill="none" stroke="#522c2e" stroke-width="3"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#ce4829"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#ff973e"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 83L112 88" fill="none" stroke="#522c2e" stroke-width="3"/>
+</g>
+<path d="M117 115Q125 118 132 111" fill="none" stroke="#16182f" stroke-width="2.2"/>
+<path d="M122 105L120 108H124" fill="none" stroke="#b75c50" stroke-width="1.6"/>
+<path d="M77 95L79 54L147 47L171 69L167 93L147 70L125 82L131 69L102 81L104 72L89 83L85 97Z" fill="url(#devops-ranger-ascendant-hair)" stroke="#16182f" stroke-width="3"/>
+<path d="M89 69Q98 59 117 59L103 65L110 64L93 73Z M138 55L154 61L158 70Z" fill="#fff" opacity="0.24"/>
+<path d="M72 111Q56 90 66 62Q78 31 126 24Q171 29 183 66Q190 96 171 110L161 74L125 51L87 75Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M72 96L76 68L123 39L171 66L176 95L165 72L125 48L83 74Z" fill="#ffdf93"/>
+<path d="M93 57L124 36L155 55L124 46Z" fill="#732843" stroke="#16182f" stroke-width="2"/>
+<path d="M73 109Q113 137 173 109L174 129L134 150L86 133Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M84 118Q128 140 162 120L132 139Z" fill="#ff973e"/>
+<path d="M78 125l9 -10 9 10 -9 10Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M81 125l6 -7 6 7 -6 7Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M82 125l5 -6v6Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(83 66) rotate(-53) scale(0.85)">
+<path d="M0 0Q-18 -15 -12 -33L-6 -28L-11 -41Q-7 -59 4 -67Q18 -47 13 -26L6 -18L12 -20Q9 -7 0 0Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 0L4 -57Q-6 -40 0 0Z" fill="#ffdf93"/>
+<path d="M0 9L3 -48" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2"/>
+</g>
+<path d="M73 66L124 26L174 65L153 59L124 42L90 64Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M115 40l9 -11 9 11 -9 11Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M118 40l6 -8 6 8 -6 8Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M119 40l5 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M124 139L115 128L124 131L134 128Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="1.6"/>
+<g transform="translate(0)">
+<path d="M110 48L85 22L87 38L65 30L75 58L84 68Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="3"/>
+<path d="M79 52L74 39L93 47L91 38L101 49L83 61Z" fill="#ffdf93"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M110 48L85 22L87 38L65 30L75 58L84 68Z" fill="url(#devops-ranger-ascendant-v)" stroke="#16182f" stroke-width="3"/>
+<path d="M79 52L74 39L93 47L91 38L101 49L83 61Z" fill="#ffdf93"/>
+</g>
+<g transform="translate(59 165)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#devops-ranger-ascendant-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<path d="M45 163L162 152" fill="none" stroke="#16182f" stroke-width="6"/>
+<path d="M45 163L162 152" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="2.5"/>
+<path d="M35 151L54 157L61 163L52 171L33 176L42 163Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M155 141L181 150L157 161Z" fill="url(#devops-ranger-ascendant-s)" stroke="#16182f" stroke-width="2"/>
+<g transform="translate(192 164) rotate(16)">
+<path d="M-2 -90Q34 -65 14 -27L6 -8L8 10Q35 44 0 68L9 46Q14 30 -4 12V-13Q15 -48 7 -63Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M5 -66Q17 -57 10 -42M9 24L15 38" fill="none" stroke="url(#devops-ranger-ascendant-g)" stroke-width="3"/>
+<path d="M-2 -19l8 -10 8 10 -8 10Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M1 -19l5 -7 5 7 -5 7Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M2 -19l4 -6v6Z" fill="#fffbea" opacity="0.85"/>
+<path d="M-9 9L0 17L9 9L7 23L0 28L-7 23Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2"/>
+<path d="M11 -46L25 -71L21 -40L11 -23Z M13 31L29 47L19 23L6 15Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(191 164)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#devops-ranger-ascendant-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#devops-ranger-ascendant-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(192 164) rotate(16)">
+<path d="M0 -108Q36 -64 13 -32L4 -27Q18 -53 0 -108Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 -96L-27 -2L0 64" fill="none" stroke="#aeffdd" stroke-width="2"/>
+<path d="M3 -56l9 -14 9 14 -9 14Z" fill="url(#devops-ranger-ascendant-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M6 -56l6 -11 6 11 -6 11Z" fill="#aeffdd" stroke="#16182f" stroke-width="1.5"/>
+<path d="M7 -56l5 -10v10Z" fill="#fffbea" opacity="0.85"/>
+</g>
+</svg>

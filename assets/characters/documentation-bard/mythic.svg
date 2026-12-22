@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="documentation-bard-mythic-title documentation-bard-mythic-desc" stroke-linejoin="round" stroke-linecap="round">
+<title id="documentation-bard-mythic-title">Documentation Bard · Mythic</title>
+<desc id="documentation-bard-mythic-desc">A teal elven scribe with an open codex and feather pen, in a radiant halo with flying manuscript pages. Level 50.</desc>
+<defs>
+<linearGradient id="documentation-bard-mythic-m" x2="25%" y2="100%"><stop offset="0%" stop-color="#b9fff1"/><stop offset="33%" stop-color="#38e2c6"/><stop offset="67%" stop-color="#08898f"/><stop offset="100%" stop-color="#114664"/></linearGradient>
+<linearGradient id="documentation-bard-mythic-v" x2="25%" y2="100%"><stop offset="0%" stop-color="#38e2c6"/><stop offset="50%" stop-color="#08898f"/><stop offset="100%" stop-color="#114664"/></linearGradient>
+<linearGradient id="documentation-bard-mythic-g" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffac0"/><stop offset="50%" stop-color="#ffc854"/><stop offset="100%" stop-color="#ac502d"/></linearGradient>
+<linearGradient id="documentation-bard-mythic-s" x2="25%" y2="100%"><stop offset="0%" stop-color="#f4ffff"/><stop offset="50%" stop-color="#99b8dc"/><stop offset="100%" stop-color="#43547c"/></linearGradient>
+<linearGradient id="documentation-bard-mythic-l" x2="25%" y2="100%"><stop offset="0%" stop-color="#fffbea"/><stop offset="50%" stop-color="#ffef88"/><stop offset="100%" stop-color="#38e2c6"/></linearGradient>
+<linearGradient id="documentation-bard-mythic-f" x2="25%" y2="100%"><stop offset="0%" stop-color="#ffd09f"/><stop offset="50%" stop-color="#d8895f"/><stop offset="100%" stop-color="#994551"/></linearGradient>
+<linearGradient id="documentation-bard-mythic-hair" x2="25%" y2="100%"><stop offset="0%" stop-color="#17394b"/><stop offset="50%" stop-color="#17394b"/><stop offset="100%" stop-color="#16182f"/></linearGradient>
+<linearGradient id="documentation-bard-mythic-boot" x2="25%" y2="100%"><stop offset="0%" stop-color="#535575"/><stop offset="50%" stop-color="#282743"/><stop offset="100%" stop-color="#17182e"/></linearGradient>
+</defs>
+<ellipse cx="124" cy="119" rx="106" ry="106" fill="none" stroke="#114664" stroke-width="4"/>
+<ellipse cx="124" cy="119" rx="106" ry="106" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+<ellipse cx="124" cy="119" rx="99" ry="99" fill="none" stroke="#38e2c6" stroke-width="1"/>
+<g transform="translate(124 119) rotate(0)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(30)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(60)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(90)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(120)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(150)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(180)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(210)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(240)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(270)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(300)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(124 119) rotate(330)">
+<path d="M-4 -106l4 -8 4 8 -4 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(0)">
+<path d="M82 141Q52 129 18 112L27 95L14 85L24 49Q64 66 86 96Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M76 129Q54 106 27 105L33 94L21 82L28 60Q57 78 70 106Z" fill="#fffbea" stroke="#16182f" stroke-width="2"/>
+<path d="M32 73L52 89M32 81L45 92M40 98L57 105" fill="none" stroke="#08898f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M82 141Q52 129 18 112L27 95L14 85L24 49Q64 66 86 96Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M76 129Q54 106 27 105L33 94L21 82L28 60Q57 78 70 106Z" fill="#fffbea" stroke="#16182f" stroke-width="2"/>
+<path d="M32 73L52 89M32 81L45 92M40 98L57 105" fill="none" stroke="#08898f" stroke-width="2"/>
+</g>
+<g transform="translate(23 75) scale(0.6)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(42 45) scale(0.9)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(225 130) scale(0.7)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(35 218) scale(0.6)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(216 206) scale(1.0)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(32 88) rotate(8)">
+<path d="M0 0V-18L10 -12L0 -11Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.2"/>
+<ellipse cx="-4" cy="0" rx="5" ry="4" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(51 54) rotate(8)">
+<path d="M0 0V-18L10 -12L0 -11Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.2"/>
+<ellipse cx="-4" cy="0" rx="5" ry="4" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(183 109) rotate(8)">
+<path d="M0 0V-18L10 -12L0 -11Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.2"/>
+<ellipse cx="-4" cy="0" rx="5" ry="4" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<ellipse cx="125" cy="230" rx="83" ry="9" fill="#16182f" opacity="0.17"/>
+<path d="M99 116Q63 130 52 166T19 202Q43 204 51 198L43 211Q67 214 86 205Q123 227 181 206L201 214L197 200L222 204Q186 182 176 133L147 118Z" fill="url(#documentation-bard-mythic-v)" stroke="#16182f" stroke-width="4"/>
+<path d="M88 137Q66 180 39 197L63 192L55 205Q76 201 101 178L146 184L189 203L183 191L204 198L158 139Z" fill="#114664"/>
+<path d="M30 199Q57 195 68 177L55 207L84 194M166 182L192 204L187 192L209 199" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+<g transform="translate(0)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#documentation-bard-mythic-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#documentation-bard-mythic-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#114664" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#documentation-bard-mythic-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M91 175L121 177L112 217L85 214Z" fill="url(#documentation-bard-mythic-boot)" stroke="#16182f" stroke-width="3.5"/>
+<path d="M83 193L117 198L112 217Q119 221 115 230Q90 235 67 229Q64 215 80 212Z" fill="url(#documentation-bard-mythic-boot)" stroke="#16182f" stroke-width="4"/>
+<path d="M68 224Q86 229 115 225L115 230Q91 235 68 229Z" fill="#114664" stroke="#16182f" stroke-width="2"/>
+<path d="M80 212Q89 210 95 218Q76 217 71 222Q73 215 80 212Z" fill="url(#documentation-bard-mythic-s)" stroke="#16182f" stroke-width="1.8"/>
+<path d="M81 191L118 195L116 206L98 211L80 202Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M84 196L99 202L114 200" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+<path d="M91 202l7 -8 7 8 -7 8Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M94 202l4 -5 4 5 -4 5Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M95 202l3 -4v4Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<path d="M94 123L153 121L160 159L177 186L151 195L124 211L100 193L73 188L91 154Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M95 146L107 164L89 184L108 180L123 205L150 185L167 184L150 148Z" fill="#114664"/>
+<path d="M101 132L124 150L149 131L145 171L124 198L102 171Z" fill="url(#documentation-bard-mythic-v)" stroke="#16182f" stroke-width="2.5"/>
+<path d="M109 140L124 156L139 140M113 177L124 190L135 177" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2.4"/>
+<path d="M89 161Q122 168 157 160L160 172Q125 182 87 172Z" fill="url(#documentation-bard-mythic-boot)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#documentation-bard-mythic-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#documentation-bard-mythic-g)"/>
+<path d="M85 127L52 114L60 130L43 126L54 145L74 139Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M74 130L60 122L65 132L51 131L57 139Z" fill="#114664"/>
+<path d="M60 135l5 -4 5 4 -5 4Z" fill="#ffef88" stroke="#16182f" stroke-width="1"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M95 125Q73 123 65 140L49 161L67 180L90 161L100 142Z" fill="url(#documentation-bard-mythic-v)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M61 149L82 166L73 177L52 158Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="2.6"/>
+<path d="M56 155L75 171" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2.6"/>
+<path d="M100 129Q73 111 61 127L48 146L69 144L84 156Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="3.3"/>
+<path d="M55 142L68 128L89 133L69 135Z" fill="url(#documentation-bard-mythic-g)"/>
+<path d="M85 127L52 114L60 130L43 126L54 145L74 139Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M74 130L60 122L65 132L51 131L57 139Z" fill="#114664"/>
+<path d="M60 135l5 -4 5 4 -5 4Z" fill="#ffef88" stroke="#16182f" stroke-width="1"/>
+</g>
+<path d="M89 120L124 137L159 120L152 145L124 161L96 144Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.8"/>
+<path d="M99 133L124 144L148 133L124 155Z" fill="#114664"/>
+<path d="M114 145l10 -12 10 12 -10 12Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 145l7 -9 7 9 -7 9Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 145l6 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<path d="M147 127L161 137L106 181L94 171Z" fill="#884229" stroke="#16182f" stroke-width="3"/>
+<path d="M149 132L100 173" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+<path d="M96 157L117 168L110 187L88 180Z" fill="#b1673d" stroke="#16182f" stroke-width="2.7"/>
+<path d="M96 157L117 168L101 175L91 169Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2"/>
+<path d="M145 170L163 169L177 205L164 200L160 217L142 201Z" fill="url(#documentation-bard-mythic-v)" stroke="#16182f" stroke-width="2.7"/>
+<path d="M152 180L162 205M157 179L161 189" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="1.8"/>
+<path d="M114 170l10 -11 10 11 -10 11Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 170l7 -8 7 8 -7 8Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 170l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M78 84Q74 42 121 42Q175 39 170 92L157 118L135 130L114 130L88 116Z" fill="url(#documentation-bard-mythic-hair)" stroke="#16182f" stroke-width="4"/>
+<g transform="translate(0)">
+<path d="M86 86L65 76Q66 102 90 107Z" fill="url(#documentation-bard-mythic-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M86 86L65 76Q66 102 90 107Z" fill="url(#documentation-bard-mythic-f)" stroke="#16182f" stroke-width="3"/>
+<path d="M81 96L75 91" fill="none" stroke="#a9524b" stroke-width="2"/>
+<path d="M73 106l4 -7 4 7 -4 7Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2"/>
+</g>
+<path d="M80 78Q79 48 124 49Q168 48 168 79L165 104Q161 121 134 128Q124 132 113 128Q85 120 83 104Z" fill="url(#documentation-bard-mythic-f)" stroke="#16182f" stroke-width="3.6"/>
+<path d="M83 93L87 72L158 60L165 99L156 84L149 89L132 77L108 91L110 81Z" fill="#ae514a" opacity="0.39"/>
+<g transform="translate(0)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#08898f"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#38e2c6"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 85Q102 80 111 85" fill="none" stroke="#17394b" stroke-width="3"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<ellipse cx="96" cy="108" rx="7" ry="3" fill="#f35455" opacity="0.42"/>
+<path d="M94 95Q96 86 109 93Q116 109 102 108Q94 107 94 95Z" fill="#fffbea" stroke="#16182f" stroke-width="1.7"/>
+<ellipse cx="104" cy="99" rx="7" ry="9" fill="#16182f"/>
+<ellipse cx="104" cy="102" rx="5" ry="5" fill="#08898f"/>
+<ellipse cx="104" cy="104" rx="4" ry="2" fill="#38e2c6"/>
+<ellipse cx="102" cy="96" rx="2.4" ry="2.6" fill="#fff"/>
+<path d="M91 89Q100 93 111 92Q100 87 91 89Z" fill="#16182f" stroke="#16182f" stroke-width="1.6"/>
+<path d="M94 85Q102 80 111 85" fill="none" stroke="#17394b" stroke-width="3"/>
+</g>
+<path d="M117 113Q127 122 133 111Z" fill="#fffbea" stroke="#16182f" stroke-width="2.2"/>
+<path d="M122 105L120 108H124" fill="none" stroke="#b75c50" stroke-width="1.6"/>
+<path d="M80 101Q59 69 93 45L152 42Q179 62 168 97L152 71L142 80L130 68Q121 80 101 83L110 69L89 83Z" fill="url(#documentation-bard-mythic-hair)" stroke="#16182f" stroke-width="3"/>
+<path d="M89 69Q98 59 117 59L103 65L110 64L93 73Z M138 55L154 61L158 70Z" fill="#fff" opacity="0.24"/>
+<path d="M65 73Q41 50 87 34Q139 14 172 45L190 64L169 73Q130 52 65 73Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="4"/>
+<path d="M69 54Q87 31 138 34L95 42L86 52Z" fill="#b9fff1"/>
+<path d="M66 65Q129 42 175 65L170 76Q128 57 73 77Z" fill="url(#documentation-bard-mythic-v)" stroke="#16182f" stroke-width="3"/>
+<g transform="translate(163 65) rotate(39) scale(0.98)">
+<path d="M0 0Q-18 -15 -12 -33L-6 -28L-11 -41Q-7 -59 4 -67Q18 -47 13 -26L6 -18L12 -20Q9 -7 0 0Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 0L4 -57Q-6 -40 0 0Z" fill="#b9fff1"/>
+<path d="M0 9L3 -48" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+</g>
+<path d="M154 64l10 -11 10 11 -10 11Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M157 64l7 -8 7 8 -7 8Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M158 64l6 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<path d="M73 119L95 125L124 145L150 126L173 118L158 143L147 142L138 157L124 150L110 157L101 142L90 144Z" fill="#fffbea" stroke="#16182f" stroke-width="2.7"/>
+<g transform="translate(163 64) rotate(12) scale(0.74)">
+<path d="M0 0Q-18 -15 -12 -33L-6 -28L-11 -41Q-7 -59 4 -67Q18 -47 13 -26L6 -18L12 -20Q9 -7 0 0Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 0L4 -57Q-6 -40 0 0Z" fill="#b9fff1"/>
+<path d="M0 9L3 -48" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+</g>
+<path d="M152 64l11 -12 11 12 -11 12Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M155 64l8 -9 8 9 -8 9Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M156 64l7 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<path d="M73 62Q100 49 152 56" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="3"/>
+<path d="M84 61l9 -11 9 11 -9 11Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M87 61l6 -8 6 8 -6 8Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M88 61l5 -7v7Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0)">
+<path d="M110 57Q90 34 70 39L80 50L62 48Q73 69 93 71Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.7"/>
+<path d="M99 56L80 44L88 55L72 53L89 64Z" fill="#ffef88"/>
+</g>
+<g transform="translate(248 0) scale(-1 1)">
+<path d="M110 57Q90 34 70 39L80 50L62 48Q73 69 93 71Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.7"/>
+<path d="M99 56L80 44L88 55L72 53L89 64Z" fill="#ffef88"/>
+</g>
+<path d="M114 58l10 -12 10 12 -10 12Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M117 58l7 -9 7 9 -7 9Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M118 58l6 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(100 50) rotate(-40) scale(0.78)">
+<path d="M0 0Q-18 -15 -12 -33L-6 -28L-11 -41Q-7 -59 4 -67Q18 -47 13 -26L6 -18L12 -20Q9 -7 0 0Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 0L4 -57Q-6 -40 0 0Z" fill="#b9fff1"/>
+<path d="M0 9L3 -48" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+</g>
+<g transform="translate(114 45) rotate(-12) scale(0.52)">
+<path d="M0 0Q-18 -15 -12 -33L-6 -28L-11 -41Q-7 -59 4 -67Q18 -47 13 -26L6 -18L12 -20Q9 -7 0 0Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 0L4 -57Q-6 -40 0 0Z" fill="#b9fff1"/>
+<path d="M0 9L3 -48" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+</g>
+<path d="M94 49l11 -14 11 14 -11 14Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M97 49l8 -11 8 11 -8 11Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M98 49l7 -10v10Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(59 167)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#documentation-bard-mythic-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(52 159) rotate(-13)">
+<path d="M-31 -25L0 -18L32 -25V21L0 29L-31 20Z" fill="url(#documentation-bard-mythic-v)" stroke="#16182f" stroke-width="3"/>
+<path d="M-27 -30Q-9 -29 0 -21Q10 -29 27 -30V13Q9 14 0 22Q-10 14 -27 13Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="3"/>
+<path d="M-24 -26Q-10 -25 0 -18Q10 -26 24 -26V10Q9 11 0 18Q-9 11 -24 10Z" fill="#fffbea" stroke="#16182f" stroke-width="1.4"/>
+<path d="M0 -18V18M-19 -15L-6 -10M-19 -9L-7 -5M-19 -3L-10 0M6 -10L19 -15M6 -4L19 -9M6 2L15 -2" fill="none" stroke="#114664" stroke-width="1.8"/>
+<path d="M-8 15l8 -10 8 10 -8 10Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-5 15l5 -7 5 7 -5 7Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-4 15l4 -6v6Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(192 164) rotate(16)">
+<path d="M-2 -64L-4 32L0 51L5 32L3 -62Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="3"/>
+<g transform="translate(0 -25) rotate(0) scale(1.19)">
+<path d="M0 0Q-18 -15 -12 -33L-6 -28L-11 -41Q-7 -59 4 -67Q18 -47 13 -26L6 -18L12 -20Q9 -7 0 0Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 0L4 -57Q-6 -40 0 0Z" fill="#b9fff1"/>
+<path d="M0 9L3 -48" fill="none" stroke="url(#documentation-bard-mythic-g)" stroke-width="2"/>
+</g>
+<path d="M0 35V48" fill="none" stroke="#16182f" stroke-width="1.6"/>
+<path d="M-9 9L0 17L9 9L7 23L0 28L-7 23Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2"/>
+<path d="M-9 -44l9 -12 9 12 -9 12Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-6 -44l6 -9 6 9 -6 9Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-5 -44l5 -8v8Z" fill="#fffbea" opacity="0.85"/>
+</g>
+<g transform="translate(191 164)">
+<path d="M-11 -5Q-8 -14 2 -9Q12 -11 12 -2L11 6Q8 14 -4 10Q-15 9 -11 -5Z" fill="url(#documentation-bard-mythic-boot)" stroke="#16182f" stroke-width="3"/>
+<path d="M-10 -4Q-6 -14 3 -9L6 -4L-2 0L-5 6Q-14 5 -10 -4Z" fill="url(#documentation-bard-mythic-m)" stroke="#16182f" stroke-width="2"/>
+<path d="M4 1L11 0M4 5L10 4" fill="none" stroke="#16182f" stroke-width="1.6"/>
+</g>
+<g transform="translate(192 164) rotate(16)">
+<path d="M0 -113Q-28 -95 -18 -70L-13 -78L-16 -60L0 -38L16 -60L13 -77L19 -70Q26 -94 0 -113Z" fill="url(#documentation-bard-mythic-l)" stroke="#16182f" stroke-width="3"/>
+<path d="M0 -101V-41M-12 -85L0 -73L13 -87M-10 -68L0 -58L11 -68" fill="none" stroke="#114664" stroke-width="2"/>
+<path d="M-10 -43l10 -12 10 12 -10 12Z" fill="url(#documentation-bard-mythic-g)" stroke="#16182f" stroke-width="2.4"/>
+<path d="M-7 -43l7 -9 7 9 -7 9Z" fill="#ffef88" stroke="#16182f" stroke-width="1.5"/>
+<path d="M-6 -43l6 -8v8Z" fill="#fffbea" opacity="0.85"/>
+<g transform="translate(0 -128) scale(0.7)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+<g transform="translate(0 40) scale(0.7)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+</g>
+<g transform="translate(48 111) scale(1.3)">
+<path d="M0 -14Q1 -2 10 0Q1 1 0 14Q-1 1 -10 0Q-1 -2 0 -14Z" fill="#ffef88" stroke="#16182f" stroke-width="1.2"/>
+<path d="M-2 0l2 -6 2 6 -2 6Z" fill="#fffbea"/>
+</g>
+</svg>
