@@ -1,8 +1,6 @@
 <p align="center">
-  <a href="#meet-the-party"><img src="../assets/readme/party.svg" width="100%" alt="GitXP — Meet the seven characters in a moonlit valley"></a>
+  <a href="#run-the-app"><img src="../assets/readme/homepage.webp" width="100%" alt="GitXP — Level up as you code. The homepage shows all seven characters. Select the image for dashboard setup instructions."></a>
 </p>
-
-<h1 align="center">GitXP · Level up as you code.</h1>
 
 <p align="center">
   <a href="#guess-the-xp"><strong>Guess the XP</strong></a> &nbsp; · &nbsp;
