@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="GitXP">
+<title>GitXP</title>
+<desc>Small pixel flame.</desc>
+<rect x="0" y="0" width="16" height="16" rx="3" fill="#101126"/><path fill="#FF701F" fill-rule="evenodd" d="M11 1h1v1h-1zM13 3h1v1h-1zM7 2h2v1h1v3h2v1h1v2h1v3h-1v1h-2v1H5v-1H3v-1H2V9h1V7h1V5h1v1h2z"/><path fill="#FFCC46" fill-rule="evenodd" d="M6 7h1v1h2V7h1v1h1v1h1v3h-2v1H6v-1H4V9h1V8h1z"/><path fill="#101126" fill-rule="evenodd" d="M6 9h1v2H6zM9 9h1v2H9z"/>
+</svg>
