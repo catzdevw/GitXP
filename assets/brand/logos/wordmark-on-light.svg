@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 14" width="64" height="14" role="img" aria-label="GitXP">
+<title>GitXP</title>
+<desc>The GitXP name in custom pixel lettering.</desc>
+<g transform="translate(0 0) scale(2)">
+<path fill="#101126" fill-rule="evenodd" d="M1 0H6V1H7V2H5V1.5H2V5.5H5V4.5H3.5V3H7V6H6V7H1V6H0V1H1Z M8 0H10V1.5H8Z M8 2.5H10V7H8Z M12 0H14V1.5H16V3H14V5.5H16V7H13V6H12V3H11V1.5H12Z"/>
+<path fill="#B63D08" fill-rule="evenodd" d="M17 0H19V1H20V2H21V1H22V0H24V2H23V3H22V4H23V5H24V7H22V6H21V5H20V6H19V7H17V5H18V4H19V3H18V2H17Z M25 0H31V1H32V4H31V5H27V7H25Z M27 1.5V3.5H30V1.5Z"/>
+</g>
+</svg>

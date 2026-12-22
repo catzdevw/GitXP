@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="GitXP">
+<title>GitXP</title>
+<desc>Pixel Flame with stepped violet mountains and scattered embers.</desc>
+<rect x="0" y="0" width="1200" height="630" rx="0" fill="#101126"/>
+<rect x="110" y="102" width="10" height="10" rx="0" fill="#FF701F"/>
+<rect x="126" y="76" width="6" height="6" rx="0" fill="#FFCC46"/>
+<rect x="986" y="87" width="9" height="9" rx="0" fill="#FFCC46"/>
+<rect x="1048" y="169" width="6" height="6" rx="0" fill="#FF701F"/>
+<rect x="210" y="489" width="8" height="8" rx="0" fill="#FFCC46"/>
+<rect x="1016" y="481" width="10" height="10" rx="0" fill="#FF701F"/>
+<rect x="1040" y="454" width="6" height="6" rx="0" fill="#FFCC46"/>
+<rect x="160" y="328" width="5" height="5" rx="0" fill="#FFCC46"/>
+<rect x="1090" y="290" width="5" height="5" rx="0" fill="#FFCC46"/>
+<rect x="888" y="110" width="6" height="6" rx="0" fill="#FF701F"/>
+<rect x="396" y="142" width="5" height="5" rx="0" fill="#FFCC46"/>
+<path fill="#20213E" fill-rule="evenodd" d="M0 380H40V410H80V460H120V530H190V550H250V590H410V630H0Z"/><path fill="#5944BD" fill-rule="evenodd" d="M0 470H30V505H70V558H110V585H170V604H290V630H0Z"/><path fill="#FF701F" fill-rule="evenodd" d="M0 560H20V580H50V600H88V620H118V630H0Z"/>
+<g transform="translate(1200 0) scale(-1 1)">
+<path fill="#20213E" fill-rule="evenodd" d="M0 380H40V410H80V460H120V530H190V550H250V590H410V630H0Z"/><path fill="#5944BD" fill-rule="evenodd" d="M0 470H30V505H70V558H110V585H170V604H290V630H0Z"/><path fill="#FF701F" fill-rule="evenodd" d="M0 560H20V580H50V600H88V620H118V630H0Z"/>
+</g>
+<g transform="translate(216 185) scale(8)">
+<path fill="#FF701F" fill-rule="evenodd" d="M18 0h2v2h-2zM21 5h3v3h-3zM11 3h4v2h2v6h2V9h2v3h2v4h1v7h-2v3h-2v2h-3v2H7v-2H4v-2H2v-3H0v-7h2v-3h2v-3h2V9h2v3h2V9h3V5h-2Z"/>
+<path fill="#FFCC46" fill-rule="evenodd" d="M8 13h2v2h4v-2h2v2h2v2h2v7h-2v2H6v-2H4v-7h2v-2h2Z"/>
+<path fill="#101126" fill-rule="evenodd" d="M8 18h2v5H8zM14 18h2v5h-2z"/>
+<g transform="translate(32 10) scale(2)">
+<path fill="#FFFFFF" fill-rule="evenodd" d="M1 0H6V1H7V2H5V1.5H2V5.5H5V4.5H3.5V3H7V6H6V7H1V6H0V1H1Z M8 0H10V1.5H8Z M8 2.5H10V7H8Z M12 0H14V1.5H16V3H14V5.5H16V7H13V6H12V3H11V1.5H12Z"/>
+<path fill="#FF701F" fill-rule="evenodd" d="M17 0H19V1H20V2H21V1H22V0H24V2H23V3H22V4H23V5H24V7H22V6H21V5H20V6H19V7H17V5H18V4H19V3H18V2H17Z M25 0H31V1H32V4H31V5H27V7H25Z M27 1.5V3.5H30V1.5Z"/>
+</g>
+</g>
+</svg>
