@@ -35,7 +35,9 @@ export function SyncPanel({ live }: { live: Live }) {
           : job.phase === "scanning"
             ? "Checking commits, merged pull requests, reviews and issues…"
             : job.phase === "delayed"
-              ? "GitHub is busy. Your sync will retry automatically."
+              ? blocked === "github_rate_limited"
+                ? "GitHub’s request limit was reached. GitXP will retry automatically."
+                : "GitXP couldn’t finish reading GitHub history. It will retry automatically."
               : job.phase === "complete"
                 ? snapshot?.player.xp === 0
                   ? "No eligible work on closed days yet."
@@ -54,7 +56,8 @@ export function SyncPanel({ live }: { live: Live }) {
           <p role="status">{syncError || feedback}</p>
           {gap && (
             <small>
-              Incomplete {gap.source} history · {gap.fromDate} – {gap.toDate}
+              Incomplete {gap.source === "pr" ? "pull request" : gap.source} history ·{" "}
+              {gap.fromDate} – {gap.toDate}
             </small>
           )}
           {snapshot && (

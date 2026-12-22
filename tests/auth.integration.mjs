@@ -71,7 +71,6 @@ const github = async (url, init) => {
         merged_at: date,
         user: { id: subject, type: "User" },
         base: { ref: "main" },
-        merge_commit_sha: String(n).repeat(40),
       };
     });
     if (!testDate) testDate = pulls;

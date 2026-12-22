@@ -174,7 +174,9 @@ def connected(browser, base, width):
     ids = ["frontend-mage", "backend-knight", "database-golem", "devops-ranger",
            "testing-alchemist", "security-sentinel", "documentation-bard"]
     done = False
-    job = {"id": "import", "phase": "queued", "pollAfterSeconds": 1}
+    job = {"id": "import", "phase": "delayed", "pollAfterSeconds": 1,
+           "blocker": "github_rate_limited" if width < 600 else "github_unavailable",
+           "coverage": {"gaps": [{"source": "pr", "fromDate": "2026-09-24", "toDate": "2026-12-22"}]}}
 
     def respond(route):
         nonlocal done
@@ -191,7 +193,7 @@ def connected(browser, base, width):
             assert request.method == "POST" and request.headers["x-csrf-token"] == "fixture"
             assert request.headers["idempotency-key"]
         if path == "syncs/import":
-            job.update(phase="complete", pollAfterSeconds=None)
+            job.update(phase="complete", pollAfterSeconds=None, blocker=None, coverage={"gaps": []})
             done = True
         payload = {
             "session": {"handle": "player", "csrfToken": "fixture",
@@ -207,7 +209,10 @@ def connected(browser, base, width):
     page.route("**/api/**", respond)
     page.goto(base + "#dashboard")
     page.get_by_role("button", name="Sync GitHub").click()
+    expect(page.get_by_text("Incomplete pull request history", exact=False)).to_be_visible()
+    expect(page.get_by_text("request limit" if width < 600 else "couldn’t finish reading", exact=False)).to_be_visible()
     expect(page.get_by_text("Today · provisional")).to_be_visible()
+    expect(page.get_by_text("Incomplete pull request history", exact=False)).to_have_count(0)
     expect(page.get_by_text("20 XP total", exact=True)).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.get_by_role("button", name="View activity").click()

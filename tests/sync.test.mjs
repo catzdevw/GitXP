@@ -165,7 +165,6 @@ function provider(path, url) {
         merged_at: at,
         updated_at: at,
         user: user(n),
-        merge_commit_sha: String(n).repeat(40),
       })),
       { headers: { link: `<https://api.github.com${root}/pulls?page=2>; rel="next"` } },
     );
@@ -202,21 +201,37 @@ function provider(path, url) {
       closed_at: at,
       body: "Steps to reproduce the error when saving an empty array",
     }));
-  if (p.endsWith("/timeline"))
-    return [{ event: "closed", commit_id: (p.includes("11") ? "1" : "3").repeat(40) }];
+  if (p.endsWith("/timeline")) {
+    const id = Number(p.split("/")[2]);
+    const commit = String(id % 10).repeat(40);
+    return id < 10
+      ? [{ event: "merged", commit_id: commit }]
+      : [
+          {
+            event: "closed",
+            commit_id: commit,
+            commit_url: `https://api.github.com${root}/commits/${commit}`,
+          },
+        ];
+  }
   if (p === "/activity")
     return [{ ref: "refs/heads/main", before, after, pushed_at: at, pusher: user(1) }];
   if (p.startsWith("/compare/"))
     return {
       status: "ahead",
-      total_commits: 3,
+      total_commits: 4,
       commits: [
         { author: user(1), sha: after, parents: [{}] },
         { author: user(1), sha: "f".repeat(40), parents: [{}] },
+        { author: user(1), sha: "1".repeat(40), parents: [{}] },
         { author: { type: "Bot", id: 1 }, sha: "c".repeat(40) },
       ],
     };
-  if (p.endsWith("/pulls")) return p.includes("fff") ? [{ merged_at: at }] : [];
+  if (p.endsWith("/pulls")) {
+    const commit = p.split("/")[2];
+    if (commit === after) return [];
+    return [{ number: commit.startsWith("f") ? 4 : Number(commit[0]), merged_at: at }];
+  }
   if (p === `/commits/${after}`)
     return {
       author: user(1),
@@ -232,6 +247,7 @@ test("Selected repository import verifies independent collaboration, inline revi
     paths.push(url.href);
     assert.equal(url.origin, "https://api.github.com");
     assert.equal(init.redirect, "error");
+    assert.equal(init.headers["X-GitHub-Api-Version"], "2026-03-10");
     const data = provider(url.pathname, url);
     return data instanceof Response ? data : Response.json(data);
   };
@@ -243,7 +259,28 @@ test("Selected repository import verifies independent collaboration, inline revi
   assert.equal(evidence[0].bug, true);
   assert.equal(evidence[0].oss, true);
   assert.ok(paths.some((p) => p.endsWith("page=2")));
+  assert.equal(paths.filter((p) => p.includes(`/commits/${"1".repeat(40)}/pulls`)).length, 1);
   assert.deepEqual(calc(evidence).balances, [30, 0, 10, 0, 0, 0, 0, 5]);
+});
+test("Merged PRs without merge_commit_sha earn XP, but intermediate commits and ambiguous links cannot prove a fix", async () => {
+  const evidence = await new Collector("fixture", scope, async (path) => {
+    const u = new URL(path);
+    if (u.pathname.endsWith("/issues/1/timeline"))
+      return Response.json([{ event: "merged", commit_id: before }]);
+    if (u.pathname.endsWith(`/commits/${"3".repeat(40)}/pulls`))
+      return Response.json([
+        { number: 3, merged_at: at },
+        { number: 2, merged_at: at },
+      ]);
+    const data = provider(u.pathname, u);
+    return data instanceof Response ? data : Response.json(data);
+  }).collect();
+  assert.deepEqual(
+    evidence.map((e) => e.kind),
+    ["pr", "review", "direct"],
+  );
+  assert.equal(evidence[0].bug, false);
+  assert.equal(calc(evidence).balances[0], 30);
 });
 test("Quota, scan ceiling and partial reads fail closed", async () => {
   await assert.rejects(

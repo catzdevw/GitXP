@@ -171,7 +171,6 @@ export class Collector extends GithubReader {
       const files = await this.all(`${path}/files`);
       if (files.length >= 3000) throw new Failure(503, "scan_limit");
       const changes = classify(files);
-      const merge = sha(pr.merge_commit_sha);
       const ship =
         author === github
           ? {
@@ -187,7 +186,8 @@ export class Collector extends GithubReader {
         evidence.push(ship);
       }
       if (changes.reason) continue;
-      landed.set(merge, { fix, by: author, at, ship });
+      // REST 2026-03-10 omits merge_commit_sha. A PR's head can differ from its landing commit.
+      landed.set(ref, { fix, by: author, at, ship });
       if (!candidates.length) continue;
       gap.source = "review";
       const comments = await this.all(`${path}/comments`);
@@ -246,7 +246,15 @@ export class Collector extends GithubReader {
         ship.oss = typeof license === "string" && !["NOASSERTION", "NONE"].includes(license);
       }
     }
-    // A closed issue alone does not prove a fix. Require a closing timeline event for the verified merge.
+    const associations = new Map<string, Row[]>();
+    const associatedPulls = async (commit: string) => {
+      const known = associations.get(commit);
+      if (known) return known;
+      const pulls = await this.all(`${root}/commits/${commit}/pulls`);
+      associations.set(commit, pulls);
+      return pulls;
+    };
+    // Resolve only potential fixes. A PR association alone could also be an intermediate commit.
     gap.source = "issue";
     if (meta.has_issues !== false) {
       for await (const issue of this.list(
@@ -272,11 +280,20 @@ export class Collector extends GithubReader {
           continue;
         const events = await this.all(`${root}/issues/${ref}/timeline`);
         const close = events.filter((e) => e.event === "closed").at(-1);
-        const match =
-          close?.commit_id && typeof close.commit_id === "string"
-            ? landed.get(close.commit_id)
-            : undefined;
+        const commit = close?.commit_id;
+        if (!landed.size || typeof commit !== "string" || !/^[a-f0-9]{40}$/.test(commit)) continue;
+        if (
+          close?.commit_url &&
+          close.commit_url !== `https://api.github.com${root}/commits/${commit}`
+        )
+          continue;
+        const pulls = (await associatedPulls(commit)).filter((p) => p.merged_at);
+        if (pulls.length !== 1 || !pulls[0]) continue;
+        const pr = number(pulls[0].number);
+        const match = landed.get(pr);
         if (!match || created >= match.at || reporter === match.by) continue;
+        const timeline = await this.all(`${root}/issues/${pr}/timeline`);
+        if (!timeline.some((e) => e.event === "merged" && e.commit_id === commit)) continue;
         if (match.ship) match.ship.bug = true;
         if (reporter === github && inside(created))
           evidence.push({
@@ -302,7 +319,6 @@ export class Collector extends GithubReader {
         continue;
       const before = sha(push.before),
         after = sha(push.after);
-      if (landed.has(after)) continue;
       const comparison = await this.page(`${root}/compare/${before}...${after}?per_page=100`);
       const data = row(comparison.data),
         list = rows(data.commits);
@@ -310,8 +326,7 @@ export class Collector extends GithubReader {
         throw new Failure(503, "incomplete_push");
       for (const item of list) {
         const ref = sha(item.sha);
-        if (human(item.author) !== github || landed.has(ref) || rows(item.parents).length > 1)
-          continue;
+        if (human(item.author) !== github || rows(item.parents).length > 1) continue;
         const prior = commits.get(ref);
         if (prior) {
           if (at < prior.at) {
@@ -321,7 +336,7 @@ export class Collector extends GithubReader {
           }
           continue;
         }
-        const associated = await this.all(`${root}/commits/${ref}/pulls`);
+        const associated = await associatedPulls(ref);
         if (associated.some((p) => p.merged_at)) continue;
         const detail = await this.page(`${root}/commits/${ref}`);
         if (detail.next) throw new Failure(503, "incomplete_push");
