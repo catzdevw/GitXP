@@ -1,3 +1,4 @@
+import { tiers } from "@gitxp/domain";
 import { expired, Failure, invalid, same } from "@gitxp/github";
 import {
   type ArgumentsHost,
@@ -18,6 +19,11 @@ import type { Request, Response } from "express";
 import { type Identity, lifetime } from "./identity.js";
 import { problem } from "./problem.js";
 
+function revision(v: unknown) {
+  if (typeof v !== "string" || !/^[1-9]\d{0,18}$/.test(v) || BigInt(v) > 9223372036854775807n)
+    return invalid();
+  return v;
+}
 function uuid(value: string | undefined) {
   if (!value || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value)) return invalid();
   return value;
@@ -110,6 +116,27 @@ export class AuthController implements OnApplicationShutdown {
       throw new Failure(403, "csrf_failed");
     await this.auth.owner(t);
     return t;
+  }
+  @Put("me/characters/:class/equipment")
+  async equip(@Req() req: Request) {
+    only(req.query, []);
+    this.limit(req);
+    const t = await this.write(req);
+    const key = uuid(req.get("Idempotency-Key"));
+    const data = await body(req);
+    only(data, ["tier", "expectedRevision"]);
+    const tier = tiers.find((v) => v === data.tier);
+    if (!tier) return invalid();
+    return this.auth.equip(t, String(req.params.class), tier, revision(data.expectedRevision), key);
+  }
+  @Post("me/rewards/seen")
+  async seen(@Req() req: Request, @Res() res: Response) {
+    only(req.query, []);
+    const t = await this.write(req);
+    const data = await body(req);
+    only(data, ["version"]);
+    await this.auth.acknowledge(t, revision(data.version));
+    return res.status(204).end();
   }
   @Post("syncs")
   async sync(@Req() req: Request, @Res() res: Response) {

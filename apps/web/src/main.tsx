@@ -1,4 +1,5 @@
 import { AccessSummary, AuthNotice, ConnectedDashboard, GitHubSetup } from "./GitHubViews";
+import { RewardStrip } from "./Rewards";
 import { Ledger } from "./SyncPanel";
 import "./style.css";
 import { Component, type ReactNode, useEffect, useState } from "react";
@@ -283,6 +284,7 @@ function App() {
           <div className="pTop">
             <h1>Activity</h1>
           </div>
+          <RewardStrip live={live} />
           <AccessSummary live={live} />
           <Ledger
             key={live.snapshot?.throughDate + String(live.lastSync?.id) + live.lastSync?.phase}

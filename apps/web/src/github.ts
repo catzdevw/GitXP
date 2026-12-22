@@ -1,4 +1,10 @@
-import { type Character, levelProgress, skills } from "@gitxp/domain";
+import {
+  badgeProgress,
+  type Character,
+  levelProgress,
+  type RewardRecap,
+  type Tier,
+} from "@gitxp/domain";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { parseRoster, summarize } from "./model";
 
@@ -54,8 +60,15 @@ type Snapshot = {
   bestStreak: number;
   allocation: { general: number };
 };
-export type Live = Data & { sync: () => Promise<void>; syncError: string; busy: boolean };
+export type Live = Data & {
+  equip: (character: Character, tier: Tier, key: string) => Promise<void>;
+  acknowledge: (version: string) => Promise<void>;
+  sync: () => Promise<void>;
+  syncError: string;
+  busy: boolean;
+};
 type Data = {
+  recap: RewardRecap | null;
   lastSync: Sync | null;
   today: { day: string; lanes: { lane: string; allocation: number[] }[] } | null;
   session: Session;
@@ -88,7 +101,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   return response.status === 204 ? (undefined as T) : response.json();
 }
-export function write<T>(live: Live, path: string, body?: unknown, key?: string) {
+export function write<T>(live: Data, path: string, body?: unknown, key?: string) {
   return api<T>(path, {
     method: key ? "PUT" : "POST",
     headers: {
@@ -131,7 +144,12 @@ async function load(signal: AbortSignal): Promise<Data | null> {
   if (!session) return null;
   const [selection, overview] = await Promise.all([
     api<Selection>("me/sources", { signal }),
-    api<{ settled: Snapshot | null; lastSync: Sync | null; today: Data["today"] }>("me/overview", {
+    api<{
+      recap: RewardRecap | null;
+      settled: Snapshot | null;
+      lastSync: Sync | null;
+      today: Data["today"];
+    }>("me/overview", {
       signal,
     }),
   ]);
@@ -147,6 +165,7 @@ async function load(signal: AbortSignal): Promise<Data | null> {
     selection,
     characters,
     snapshot: overview.settled,
+    recap: overview.recap,
     lastSync: overview.lastSync,
     today: overview.today,
   };
@@ -265,42 +284,80 @@ export function useGitHub() {
     void start(data);
   }, [data, start]);
   if (!live || typeof live === "string") return live;
-  return { ...live, sync: () => start(live), syncError, busy };
+  const client: Live = {
+    ...live,
+    sync: () => start(live),
+    syncError,
+    busy,
+    async acknowledge(version) {
+      await write(live, "me/rewards/seen", { version });
+      set((prev) =>
+        prev && typeof prev !== "string" && prev.recap?.version === version
+          ? { ...prev, recap: { ...prev.recap, seen: true } }
+          : prev,
+      );
+    },
+    async equip(character, tier, key) {
+      const path = `me/characters/${character.classId}`;
+      const apply = (saved: Character) => {
+        set((prev) => {
+          if (
+            !prev ||
+            typeof prev === "string" ||
+            prev.session.csrfToken !== live.session.csrfToken
+          )
+            return prev;
+          const characters = prev.characters.map((c) =>
+            c.classId === saved.classId &&
+            BigInt(c.wardrobeRevision) < BigInt(saved.wardrobeRevision) &&
+            c.unlocked.includes(saved.equipped)
+              ? { ...c, equipped: saved.equipped, wardrobeRevision: saved.wardrobeRevision }
+              : c,
+          );
+          return {
+            ...prev,
+            characters,
+            snapshot: prev.snapshot ? { ...prev.snapshot, characters } : null,
+          };
+        });
+      };
+      try {
+        const saved = await write<Character>(
+          live,
+          `${path}/equipment`,
+          { tier, expectedRevision: character.wardrobeRevision },
+          key,
+        );
+        apply(saved);
+        if (saved.equipped !== tier) throw new ApiError(409, "revision_conflict");
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 409)
+          apply((await api<{ character: Character }>(path)).character);
+        throw e;
+      }
+    },
+  };
+  return client;
 }
 
 export function liveSummary({ characters, snapshot }: Live) {
   const d = summarize([]);
   const total = snapshot?.player.xp ?? 0;
-  const ids = [
-    "first-blood",
-    "code-warrior",
-    "bug-slayer",
-    "open-source-hero",
-    "night-owl",
-    "consistency-master",
-    "quality-guardian",
-    "architect",
-    ...skills.map(([, id]) => id),
-  ];
+  const catalog = badgeProgress(
+    characters.map((c) => c.progress.xp),
+    snapshot?.rewards ?? {},
+    snapshot?.stats ?? null,
+  );
   const badges = d.badges
     .map((b) => {
-      const date = snapshot?.rewards[ids[b.id] ?? ""];
-      const stats = snapshot?.stats;
-      const value =
-        b.id === 1
-          ? stats?.shipDays
-          : b.id === 5
-            ? stats?.activeDays
-            : b.id === 6
-              ? stats?.testDays
-              : b.id === 7
-                ? Math.max(...characters.map((c) => c.progress.level))
-                : characters[b.id - 8]?.progress.level;
+      const row = catalog[b.id];
+      const date = row?.earnedOn;
       return {
         ...b,
+        grantId: row?.id,
         earnedOn: date ?? null,
         day: date ? -Date.parse(date) / 86400000 : null,
-        value: date ? b.target : Math.min(b.target, value ?? 0),
+        value: row?.progress ?? 0,
       };
     })
     .sort((a, b) => (a.day ?? Infinity) - (b.day ?? Infinity));

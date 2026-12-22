@@ -229,6 +229,22 @@ try {
     const screen = await overview();
     assert.equal(screen.settled.player.xp, 20);
     assert.equal(screen.settled.currentStreak, 1);
+    assert.equal(screen.recap.seen, false);
+    assert.deepEqual(screen.recap.player, { xp: 20, fromLevel: 1, level: 2 });
+    assert.deepEqual(
+      screen.recap.party.map((c) => [c.slot, c.xp]),
+      [
+        [0, 10],
+        [6, 10],
+      ],
+    );
+    assert.ok(screen.recap.badges.includes("first-blood"));
+    const seen = { version: screen.recap.version };
+    await request("me/rewards/seen", 403, { ...first, "X-CSRF-Token": "wrong" }, "POST", seen);
+    await request("me/rewards/seen", 409, first, "POST", { version: "9999" });
+    await request("me/rewards/seen", 204, first, "POST", seen);
+    await request("me/rewards/seen", 204, first, "POST", seen);
+    assert.deepEqual((await overview()).recap, { ...screen.recap, seen: true });
     assert.equal(screen.settled.allocation.skills.frontend, 10);
     assert.equal(screen.settled.allocation.skills.documentation, 10);
     assert.ok(screen.settled.rewards["first-blood"]);
@@ -261,6 +277,8 @@ try {
     await run();
     const corrected = await overview();
     assert.equal(corrected.settled.player.xp, 0);
+    assert.equal(corrected.recap.player.xp, -20);
+    assert.deepEqual(corrected.recap.badges, []);
     assert.equal(corrected.settled.currentStreak, 0);
     assert.ok(corrected.settled.rewards["first-blood"]);
     console.log(
@@ -308,6 +326,61 @@ try {
   });
   const lease = queue();
   try {
+    // A different player earns a real grant from 18 closed shipping days.
+    githubId = subject + 150;
+    const advanced = await signin();
+    await request(
+      "me/sources",
+      200,
+      { ...advanced, "Idempotency-Key": randomUUID() },
+      "PUT",
+      select,
+    );
+    removed = false;
+    testDate = Array.from({ length: 18 }, (_, i) => {
+      const date = new Date(Date.now() - (i + 1) * 86400000).toISOString();
+      return {
+        number: i + 100,
+        updated_at: date,
+        merged_at: date,
+        user: { id: githubId, type: "User" },
+        base: { ref: "main" },
+      };
+    });
+    await request("syncs", 202, { ...advanced, "Idempotency-Key": randomUUID() }, "POST");
+    await syncNext(lease, randomUUID(), github);
+    const reward = (await (await request("me/overview", 200, advanced)).json()).recap;
+    assert.equal(reward.player.xp, 360);
+    assert.deepEqual(reward.party[0].unlocked, ["adept"]);
+    const badges = await (await request("me/badges", 200, advanced)).json();
+    assert.equal(badges.length, 15);
+    assert.ok(badges.find((b) => b.id === "frontend-mage").earnedOn);
+    const slot = "me/characters/frontend-mage";
+    const detail = async (who) => (await request(slot, 200, who)).json();
+    assert.deepEqual(
+      (await detail(advanced)).forms.map((f) => f.unlocked),
+      [true, true, false, false],
+    );
+    await request("me/characters/unknown", 404, advanced);
+    const path = `${slot}/equipment`;
+    const gear = { tier: "adept", expectedRevision: "1" };
+    const key = { ...advanced, "Idempotency-Key": randomUUID() };
+    await request(path, 403, { ...key, origin: "https://example.org" }, "PUT", gear);
+    await request(path, 400, key, "PUT", { ...gear, xp: 9999 });
+    await request(path, 403, key, "PUT", { ...gear, tier: "mythic" });
+    await request(path, 403, { ...third, "Idempotency-Key": randomUUID() }, "PUT", gear);
+    const equip = async () => (await request(path, 200, key, "PUT", gear)).json();
+    const [a, b] = await Promise.all([equip(), equip()]);
+    assert.deepEqual(a, b);
+    assert.equal(a.wardrobeRevision, "2");
+    assert.equal(a.equipped, "adept");
+    await request(path, 409, key, "PUT", { tier: "initiate", expectedRevision: "2" });
+    await request(path, 409, { ...advanced, "Idempotency-Key": randomUUID() }, "PUT", gear);
+    assert.deepEqual((await detail(advanced)).character, a);
+    assert.equal((await detail(third)).character.equipped, "initiate");
+    console.log(
+      "Verified reward recap, permanent grants, wardrobe isolation, revisions and retries",
+    );
     // Exercise a lease under another account to check the stale-publication guard.
     githubId = subject + 200;
     const fresh = await signin();

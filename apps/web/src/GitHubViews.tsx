@@ -1,5 +1,6 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { asset, cast, image } from "./art";
+import { Rack } from "./Collection";
 import { guides } from "./catalog";
 import { Squad } from "./Dashboard";
 import { EntryNav } from "./Entry";
@@ -7,6 +8,7 @@ import { Twinkles, useGame, Zone } from "./game";
 import { ApiError, authorize, type Live, type Repository, signOut, sources, write } from "./github";
 import { Icon } from "./Icon";
 import { get, num } from "./model";
+import { RewardStrip } from "./Rewards";
 import { SyncPanel } from "./SyncPanel";
 import { Track } from "./Track";
 
@@ -492,10 +494,12 @@ export function ConnectedDashboard({ live }: { live: Live }) {
           </span>
         </button>
       </div>
+      <RewardStrip live={live} />
       <div className="connectedSummary">
         <AccessSummary live={live} />
       </div>
       <Squad />
+      {live.snapshot && <Rack />}
     </>
   );
 }

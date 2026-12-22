@@ -60,6 +60,26 @@ class AppController {
       return problem(res, 503, "temporarily_unavailable", "Progress is temporarily unavailable.");
     }
   }
+  @Get(["api/v1/me/badges", "api/v1/me/characters/:class"])
+  async rewards(@Req() req: Request, @Res() res: Response) {
+    if (Object.keys(req.query).length)
+      return problem(res, 400, "invalid_request", "Unexpected query parameters.");
+    const token = parse(req.headers.cookie ?? "")["__Host-gitxp"];
+    if (!token || token.length > 512)
+      return problem(res, 401, "authentication_required", "Sign in to see your rewards.");
+    try {
+      const id = req.params.class;
+      const rows = id ? await this.storage.db.details(token) : await this.storage.db.badges(token);
+      if (!rows)
+        return problem(res, 401, "authentication_required", "Sign in to see your rewards.");
+      if (!id) return res.json(rows);
+      const detail = rows.find((row) => "character" in row && row.character.classId === id);
+      if (!detail) return problem(res, 404, "unknown_character", "Unknown character.");
+      return res.json(detail);
+    } catch {
+      return problem(res, 503, "temporarily_unavailable", "Rewards are temporarily unavailable.");
+    }
+  }
   @Get("api/v1/me/characters")
   async characters(@Req() req: Request, @Res() res: Response) {
     if (Object.keys(req.query).length)

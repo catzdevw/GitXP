@@ -1,4 +1,5 @@
 import { connectIdentity } from "@gitxp/database";
+import { levelProgress, type Tier } from "@gitxp/domain";
 import {
   digest,
   expired,
@@ -174,6 +175,27 @@ export class Identity {
       )
         return expired();
     });
+  }
+  async acknowledge(token: string, version: string) {
+    await this.db.transaction(async (c) => {
+      if (!(await c.query("SELECT acknowledge_rewards($1) AS ok", [version])).rows[0].ok)
+        throw new Failure(409, "revision_conflict");
+    }, token);
+  }
+  async equip(token: string, id: string, tier: Tier, expected: string, key: string) {
+    return this.db.transaction(async (c) => {
+      const row = (
+        await c.query("SELECT equip_character($1,$2,$3,$4) AS data", [id, tier, expected, key])
+      ).rows[0].data;
+      if (!row) return expired();
+      if (row.error)
+        throw new Failure(
+          row.error === "form_locked" ? 403 : row.error === "unknown_character" ? 404 : 409,
+          row.error,
+        );
+      const { xp, ...character } = row;
+      return { ...character, progress: levelProgress(xp) };
+    }, token);
   }
   async sync(token: string, id: string, start = false) {
     if (start) await this.credentials(await this.owner(token));

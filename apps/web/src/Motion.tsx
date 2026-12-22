@@ -15,11 +15,15 @@ export default function Motion({
   t,
   action,
   paused,
+  collect = false,
+  celebrate = false,
 }: {
   i: number;
   t: number;
   action: Action;
   paused: boolean;
+  collect?: boolean;
+  celebrate?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -35,24 +39,34 @@ export default function Motion({
     const roster = { [id]: poses };
     let request = 0,
       last = -100;
+    // A settlement can cross a level and unlock a form at the same time.
+    const sequence: Action[] = [];
+    if (collect && action !== "xp") sequence.push("xp");
+    if (celebrate && action === "evolve") sequence.push("level");
+    sequence.push(action);
     const start = performance.now();
     function draw(now: number) {
       if (!node) return;
       if (!paused) request = requestAnimationFrame(draw);
       if ((document.hidden && !paused) || now - last < 40) return;
       last = now;
-      const time = paused ? durations[action] * 0.5 : (now - start) / 1000;
-      const mode = time >= durations[action] ? "idle" : action;
-      const seconds =
-        mode === "idle"
-          ? Math.max(0, time - (action === "idle" ? 0 : durations[action])) % 4
-          : time;
+      let seconds = paused ? durations[action] * 0.5 : (now - start) / 1000;
+      let mode: Action = "idle";
+      for (const step of sequence) {
+        if (seconds < durations[step]) {
+          mode = step;
+          break;
+        }
+        seconds -= durations[step];
+      }
+      if (mode === "idle") seconds %= durations.idle;
+      const tier = action === "evolve" && mode !== "idle" ? t - 1 : t;
       // Only local build-time SVG layers are passed to the renderer.
-      const svg = frame(roster, id, mode === "evolve" ? t - 1 : t, mode, seconds, "portrait");
+      const svg = frame(roster, id, tier, mode, seconds, "portrait");
       node.replaceChildren(new DOMParser().parseFromString(svg, "image/svg+xml").documentElement);
     }
     draw(start);
     return () => cancelAnimationFrame(request);
-  }, [i, t, action, paused]);
+  }, [i, t, action, paused, collect, celebrate]);
   return <div id="liveArt" ref={host} />;
 }
