@@ -145,3 +145,16 @@
 #dash .dSection p{overflow-wrap:anywhere}
 #setup .pick b {text-overflow:ellipsis; overflow:hidden; white-space:nowrap}
 #setup .line {flex-wrap:wrap}
+#dash .syncBox,#dash .dailySync,#dash .syncLedger{display:grid;gap:14px;margin-top:18px}
+#dash .syncLead,#dash .syncActions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#dash .syncLead>div:first-child{flex:1 1 280px}
+#dash .syncActions{justify-content:flex-start}
+#dash .syncBox small{display:block;color:var(--muted);line-height:1.5;margin-top:5px}
+#dash .syncLedger article,#dash .dailySync{border-top:1px solid var(--line);padding-top:16px}
+#dash .syncLedger article{display:grid;gap:8px}
+#dash .syncLedger summary{cursor:pointer;color:var(--heat);font-weight:650}
+#dash .syncGrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(123px,100%),1fr))}
+#dash .syncGrid>div{padding:12px;border:1px solid var(--line);border-radius:12px;display:grid;gap:4px;align-content:start}
+#dash .syncGrid .met{border-color:var(--gx-flame);background:#ff901514}
+#dash .syncGrid span,#dash .syncLedger strong{font-weight:750;color:var(--heat)}
+#dash .syncBox .cta:disabled{opacity:.75}

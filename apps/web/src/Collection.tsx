@@ -4,7 +4,7 @@ import { asset, badge, cast, image } from "./art";
 import { items } from "./catalog";
 import { useGame } from "./game";
 import { Icon } from "./Icon";
-import { type Badge, cost, dateFor, forms, get, levels, maxTier, num } from "./model";
+import { type Badge, cost, forms, get, levels, maxTier, num } from "./model";
 import { Track } from "./Track";
 
 const Motion = lazy(() => import("./Motion"));
@@ -24,7 +24,7 @@ function Award({ b, replay }: { b: Badge; replay: boolean }) {
       <p>{b.description}</p>
       <p>
         {b.day !== null
-          ? `Unlocked · ${dateFor(b.day)}`
+          ? `Unlocked · ${b.earnedOn}`
           : b.target > 1
             ? `${b.value} / ${b.target} ${b.unit}`
             : "Locked"}
@@ -143,7 +143,7 @@ export function Achievements() {
               {latest.day === null ? "First milestone" : "Latest unlock"}
             </span>
             <h2>{latest.title}</h2>
-            <p>{latest.day === null ? latest.description : `Unlocked ${dateFor(latest.day)}`}</p>
+            <p>{latest.day === null ? latest.description : `Unlocked ${latest.earnedOn}`}</p>
             <div className="heroBtns">
               <button type="button" className="cta" onClick={() => open(latest)}>
                 View details <Icon name="right" />
@@ -232,7 +232,7 @@ export function Achievements() {
             <span className="medalText">
               <b>{b.title}</b>
               {b.day !== null ? (
-                <small className="owned">Unlocked · {dateFor(b.day)}</small>
+                <small className="owned">Unlocked · {b.earnedOn}</small>
               ) : (
                 <>
                   <small>Locked {b.target > 1 && `· ${b.value} / ${b.target} ${b.unit}`}</small>

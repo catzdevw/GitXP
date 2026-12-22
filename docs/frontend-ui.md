@@ -1,6 +1,6 @@
 # Meet the Party web UI
 
-Phase 12 uses [real GitHub App authorization](github-auth.md) by default. The sample journeys below require **Explore with sample data** or the explicit `?demo=1` query before the hash. The demo never sends player API requests.
+Connected players use [GitHub App authorization](github-auth.md) and [live contribution sync](contribution-sync.md). The dashboard shows settled balances, provisional rewards and sync status. Activity groups source links by scoring day and reward. The sample journeys below require **Explore with sample data** or the explicit `?demo=1` query before the hash. The demo never sends player API requests.
 
 Start the app with the [workspace instructions](../README.md). To review just the frontend, run the following after installing dependencies with the pinned pnpm version and Node 24.
 

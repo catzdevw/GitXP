@@ -1,3 +1,4 @@
+import { expired, Failure, invalid, same } from "@gitxp/github";
 import {
   type ArgumentsHost,
   Catch,
@@ -14,10 +15,13 @@ import {
 } from "@nestjs/common";
 import { parse, serialize } from "cookie";
 import type { Request, Response } from "express";
-import { expired, Failure, invalid, same } from "./github.js";
 import { type Identity, lifetime } from "./identity.js";
 import { problem } from "./problem.js";
 
+function uuid(value: string | undefined) {
+  if (!value || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value)) return invalid();
+  return value;
+}
 const sessionName = "__Host-gitxp",
   bindingName = "__Host-gitxp-oauth";
 function cookie(res: Response, name: string, value: string, maxAge: number) {
@@ -106,6 +110,42 @@ export class AuthController implements OnApplicationShutdown {
       throw new Failure(403, "csrf_failed");
     await this.auth.owner(t);
     return t;
+  }
+  @Post("syncs")
+  async sync(@Req() req: Request, @Res() res: Response) {
+    only(req.query, []);
+    const t = await this.write(req);
+    if (req.get("transfer-encoding") || Number(req.get("content-length") ?? 0) !== 0)
+      return invalid();
+    const data = await this.auth.sync(t, uuid(req.get("Idempotency-Key")), true);
+    return res.status(202).set("Location", `/api/v1/syncs/${data.id}`).json(data);
+  }
+  @Get("syncs/:id")
+  async progress(@Req() req: Request) {
+    only(req.query, []);
+    const t = token(req);
+    await this.auth.owner(t);
+    return this.auth.sync(t, uuid(String(req.params.id)));
+  }
+  @Get("me/activity")
+  async activity(@Req() req: Request) {
+    only(req.query, ["cursor"]);
+    const before = req.query.cursor ?? "9999-12-31";
+    if (
+      typeof before !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(before) ||
+      !Number.isFinite(Date.parse(before)) ||
+      new Date(before).toISOString().slice(0, 10) !== before ||
+      before.startsWith("0000")
+    )
+      return invalid();
+    return this.auth.activity(token(req), before);
+  }
+  @Get("me/activity/:id/source")
+  async proof(@Req() req: Request) {
+    only(req.query, []);
+    this.limit(req);
+    return this.auth.proof(token(req), uuid(String(req.params.id)));
   }
   @Get("auth/github/start")
   async start(@Req() req: Request, @Res() res: Response) {

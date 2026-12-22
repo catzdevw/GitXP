@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { connect } from "@gitxp/database";
+import { config, GitHub } from "@gitxp/github";
 import {
   Controller,
   Get,
@@ -18,7 +19,6 @@ import { parse } from "cookie";
 import type { Request, Response } from "express";
 import helmet from "helmet";
 import { AuthController } from "./auth.js";
-import { config, GitHub } from "./github.js";
 import { Identity } from "./identity.js";
 import { problem } from "./problem.js";
 

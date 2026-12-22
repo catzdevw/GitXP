@@ -29,6 +29,9 @@ importers:
       '@gitxp/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@gitxp/github':
+        specifier: workspace:*
+        version: link:../../packages/github
       '@nestjs/common':
         specifier: ^11.1.6
         version: 11.2.14(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -97,6 +100,12 @@ importers:
       '@gitxp/database':
         specifier: workspace:*
         version: link:../../packages/database
+      '@gitxp/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+      '@gitxp/github':
+        specifier: workspace:*
+        version: link:../../packages/github
 
   packages/database:
     dependencies:
@@ -115,6 +124,8 @@ importers:
         version: 8.23.1
 
   packages/domain: {}
+
+  packages/github: {}
 
 packages:
 

@@ -1,5 +1,5 @@
-import { type Character, levelProgress } from "@gitxp/domain";
-import { useEffect, useState } from "react";
+import { type Character, levelProgress, skills } from "@gitxp/domain";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { parseRoster, summarize } from "./model";
 
 export const demo = new URLSearchParams(location.search).get("demo") === "1";
@@ -29,14 +29,35 @@ type Catalog = {
   installationUrl: string;
   nextCursor: string | null;
 };
+export type Sync = {
+  coverage?: { gaps: { source: string; fromDate: string; toDate: string }[] };
+  id: string;
+  phase: string;
+  blocker: string | null;
+  nextAction: string;
+  pollAfterSeconds: number | null;
+  lastSuccessAt: string | null;
+};
 type Snapshot = {
+  throughDate: string;
+  rewards: Record<string, string>;
+  stats: {
+    shipDays: number;
+    testDays: number;
+    activeDays: number;
+    held: number;
+    excluded: number;
+  } | null;
   characters: Character[];
   player: { xp: number };
   currentStreak: number;
   bestStreak: number;
   allocation: { general: number };
 };
-export type Live = {
+export type Live = Data & { sync: () => Promise<void>; syncError: string; busy: boolean };
+type Data = {
+  lastSync: Sync | null;
+  today: { day: string; lanes: { lane: string; allocation: number[] }[] } | null;
   session: Session;
   selection: Selection;
   characters: Character[];
@@ -102,7 +123,7 @@ export async function signOut(live: Live, disconnect = false) {
   );
   endSession("home");
 }
-async function load(signal: AbortSignal): Promise<Live | null> {
+async function load(signal: AbortSignal): Promise<Data | null> {
   const session = await api<Session>("session", { signal }).catch((e) => {
     if (e instanceof ApiError && e.status === 401) return null;
     throw e;
@@ -110,7 +131,9 @@ async function load(signal: AbortSignal): Promise<Live | null> {
   if (!session) return null;
   const [selection, overview] = await Promise.all([
     api<Selection>("me/sources", { signal }),
-    api<{ settled: Snapshot | null }>("me/overview", { signal }),
+    api<{ settled: Snapshot | null; lastSync: Sync | null; today: Data["today"] }>("me/overview", {
+      signal,
+    }),
   ]);
   const characters = parseRoster(
     overview.settled?.characters ?? (await api("me/characters", { signal })),
@@ -119,10 +142,17 @@ async function load(signal: AbortSignal): Promise<Live | null> {
     throw Error("Invalid session");
   const check = await api<Session>("session", { signal });
   if (check.csrfToken !== session.csrfToken) throw Error("Changed session");
-  return { session, selection, characters, snapshot: overview.settled };
+  return {
+    session,
+    selection,
+    characters,
+    snapshot: overview.settled,
+    lastSync: overview.lastSync,
+    today: overview.today,
+  };
 }
 export function useGitHub() {
-  const [live, set] = useState<Live | null | "loading" | "failed">(demo ? null : "loading");
+  const [live, set] = useState<Data | null | "loading" | "failed">(demo ? null : "loading");
   useEffect(() => {
     if (demo) return;
     const ac = new AbortController();
@@ -158,13 +188,126 @@ export function useGitHub() {
       window.removeEventListener("pageshow", check);
     };
   }, [live]);
-  return live;
+  const status = live && typeof live !== "string" ? live.lastSync : null;
+  const [syncError, report] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!status?.pollAfterSeconds) return;
+    const ac = new AbortController();
+    let timer: number;
+    const schedule = (seconds: number) => {
+      timer = window.setTimeout(poll, seconds * 1000 + Math.random() * 300);
+    };
+    async function poll() {
+      if (document.hidden) {
+        schedule(3);
+        return;
+      }
+      try {
+        const next = await api<Sync>(`syncs/${status?.id}`, { signal: ac.signal });
+        if (!next.pollAfterSeconds) {
+          const fresh = await load(ac.signal);
+          if (!ac.signal.aborted) {
+            report("");
+            set(fresh);
+          }
+        } else if (!ac.signal.aborted) {
+          report("");
+          set((prev) => (prev && typeof prev !== "string" ? { ...prev, lastSync: next } : prev));
+        }
+      } catch {
+        if (!ac.signal.aborted) {
+          report("Reconnecting to the sync…");
+          schedule(10);
+        }
+      }
+    }
+    schedule(status.pollAfterSeconds);
+    return () => {
+      ac.abort();
+      clearTimeout(timer);
+    };
+  }, [status]);
+  // Only refresh on a return visit after the player has explicitly synced this selection.
+  const refreshed = useRef(false);
+  const data = live && typeof live !== "string" ? live : null;
+  const start = useCallback(async (live: Data) => {
+    setBusy(true);
+    report("");
+    try {
+      const next = await api<Sync>("syncs", {
+        method: "POST",
+        headers: { "X-CSRF-Token": live.session.csrfToken, "Idempotency-Key": crypto.randomUUID() },
+      });
+      set({ ...live, lastSync: next });
+    } catch (e) {
+      report(
+        e instanceof ApiError && e.status === 429
+          ? "Wait a minute before trying again."
+          : e instanceof ApiError && e.code === "reauthorization_required"
+            ? "Reconnect GitHub in settings to continue."
+            : "Couldn’t start a sync. Check repository access and try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+  useEffect(() => {
+    if (
+      !data ||
+      refreshed.current ||
+      data.lastSync?.phase !== "complete" ||
+      !data.selection.repoIds.length ||
+      data.today
+    )
+      return;
+    refreshed.current = true;
+    void start(data);
+  }, [data, start]);
+  if (!live || typeof live === "string") return live;
+  return { ...live, sync: () => start(live), syncError, busy };
 }
+
 export function liveSummary({ characters, snapshot }: Live) {
   const d = summarize([]);
   const total = snapshot?.player.xp ?? 0;
+  const ids = [
+    "first-blood",
+    "code-warrior",
+    "bug-slayer",
+    "open-source-hero",
+    "night-owl",
+    "consistency-master",
+    "quality-guardian",
+    "architect",
+    ...skills.map(([, id]) => id),
+  ];
+  const badges = d.badges
+    .map((b) => {
+      const date = snapshot?.rewards[ids[b.id] ?? ""];
+      const stats = snapshot?.stats;
+      const value =
+        b.id === 1
+          ? stats?.shipDays
+          : b.id === 5
+            ? stats?.activeDays
+            : b.id === 6
+              ? stats?.testDays
+              : b.id === 7
+                ? Math.max(...characters.map((c) => c.progress.level))
+                : characters[b.id - 8]?.progress.level;
+      return {
+        ...b,
+        earnedOn: date ?? null,
+        day: date ? -Date.parse(date) / 86400000 : null,
+        value: date ? b.target : Math.min(b.target, value ?? 0),
+      };
+    })
+    .sort((a, b) => (a.day ?? Infinity) - (b.day ?? Infinity));
   return {
     ...d,
+    badges,
+    earned: badges.filter((b) => b.day !== null),
     total,
     progress: levelProgress(total),
     points: [...characters.map((c) => c.progress.xp), snapshot?.allocation.general ?? 0],

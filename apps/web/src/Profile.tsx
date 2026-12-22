@@ -100,14 +100,19 @@ export function Profile() {
                 show(
                   "Current streak",
                   <p>
-                    {data.streak} active days through yesterday. Personal best · {data.best} days.
+                    {data.streak} active {data.streak === 1 ? "day" : "days"} through{" "}
+                    {live?.snapshot?.throughDate ?? "yesterday"}. Personal best · {data.best}{" "}
+                    {data.best === 1 ? "day" : "days"}.
                   </p>,
                 )
               }
             >
               <img src={asset(data.streak ? "streaks/active" : "streaks/ember")} alt="" />
               <span>
-                <b>{data.streak} days</b>Current streak
+                <b>
+                  {data.streak} {data.streak === 1 ? "day" : "days"}
+                </b>
+                Current streak
               </span>
             </button>
             <button type="button" onClick={() => go("achievements")}>

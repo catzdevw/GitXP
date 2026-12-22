@@ -1,10 +1,10 @@
 # GitXP
 
-GitXP turns verified GitHub contributions into RPG progress. Phase 12 connects the Meet the Party frontend to GitHub App user authorization, NestJS and PostgreSQL.
+GitXP turns verified GitHub contributions into RPG progress. Phase 13 connects the Meet the Party dashboard to [contribution sync and XP settlement](docs/contribution-sync.md).
 
 **Connect GitHub** with the [GitHub App setup guide](docs/github-auth.md). Home → Sign up and Sign in use the same real authorization flow. The backend recognizes returning players by numeric GitHub ID.
 
-**Explore without credentials** by selecting **Explore with sample data** on either account screen. [Demo mode](docs/frontend-ui.md) is isolated from connected accounts. Live repository selection saves access and the scoring calendar. Contribution import, XP settlement and public publishing are separate work.
+**Explore without credentials** by selecting **Explore with sample data** on either account screen. [Demo mode](docs/frontend-ui.md) is isolated from connected accounts. In a connected account, save your repository selection and use **Sync GitHub** to start the import. Public publishing remains unavailable.
 
 ## Start with Docker Compose
 
@@ -48,8 +48,9 @@ Open [Vite](http://localhost:5173) after the API is ready. Vite forwards /api to
 | --- | --- |
 | [apps/web](apps/web) | React, Vite, Tailwind CSS and local fonts. Imports reviewed SVGs by class and tier. |
 | [apps/api](apps/api) | NestJS HTTP service and static host. Liveness, readiness and private character reads. |
-| [apps/worker](apps/worker) | Independent process with its own database role and readiness heartbeat. Leaves jobs untouched until the verifier exists. |
-| [packages/domain](packages/domain) | Shared character types, roster order and integer level calculations. |
+| [apps/worker](apps/worker) | Independent process with its own database role and readiness heartbeat. Claims contribution jobs and publishes verified daily rewards. |
+| [packages/domain](packages/domain) | Shared character types, leveling, daily caps, replay and reward rules. |
+| [packages/github](packages/github) | Shared server-side GitHub client and credential helpers. |
 | [packages/database](packages/database) | Drizzle mappings for the catalog and roster read path, PostgreSQL pools and session-scoped transactions. |
 | [db](db) | SQL migration authority, service groups and database contracts from Phase 9. |
 | [tests](tests) | Level and asset checks, real database and HTTP session isolation tests. |
@@ -66,7 +67,7 @@ The existing [migration runner](db/migrate.sh) owns schema changes. Keep Drizzle
 
 The __Host-gitxp cookie is resolved by gitxp.session_player() in a read-only repeatable-read transaction. The parameterized session value is transaction-local. Row policies limit access to the current player. Do not accept player IDs from requests or log raw database exceptions. A signed-out guide handles a 401 by showing the public art and form thresholds. Only saved data supplies a player's XP. An equipment preview never writes to the database.
 
-The worker updates a heartbeat after a successful catalog read. A heartbeat older than 30 seconds fails its container health check. This indicates connectivity only. No contribution or reward processing is active.
+The worker updates a heartbeat after a successful catalog read. A heartbeat older than 30 seconds fails its container health check. Use the dashboard sync status to check progress and provider access separately.
 
 ## Verification
 

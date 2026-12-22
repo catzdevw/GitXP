@@ -1,4 +1,5 @@
 import { AccessSummary, AuthNotice, ConnectedDashboard, GitHubSetup } from "./GitHubViews";
+import { Ledger } from "./SyncPanel";
 import "./style.css";
 import { Component, type ReactNode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -283,6 +284,9 @@ function App() {
             <h1>Activity</h1>
           </div>
           <AccessSummary live={live} />
+          <Ledger
+            key={live.snapshot?.throughDate + String(live.lastSync?.id) + live.lastSync?.phase}
+          />
         </PlayerPage>
       );
   }
