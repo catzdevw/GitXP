@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 930" role="img" aria-labelledby="title desc">
+<title id="title">GitXP Character Evolution Preview</title>
+<desc id="desc">The seven GitXP developer classes with three cosmetic evolution tiers: Adept at level 10, Ascendant at level 25, and Mythic at level 50. Base character designs are reused from the GitXP character roster.</desc>
+<defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFDDBF"/>
+      <stop offset="1" stop-color="#E9AD86"/>
+    </linearGradient>
+    <linearGradient id="robe-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#6545C5"/>
+    </linearGradient>
+    <linearGradient id="armor-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#2563A8"/>
+    </linearGradient>
+    <linearGradient id="stone-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A3E6A0"/>
+      <stop offset="1" stop-color="#3C9767"/>
+    </linearGradient>
+    <linearGradient id="cloak-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDBA74"/>
+      <stop offset="1" stop-color="#D45B35"/>
+    </linearGradient>
+    <linearGradient id="robe-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#D99A27"/>
+    </linearGradient>
+    <linearGradient id="armor-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDA4AF"/>
+      <stop offset="1" stop-color="#B43D5B"/>
+    </linearGradient>
+    <linearGradient id="robe-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67E8D2"/>
+      <stop offset="1" stop-color="#168A8C"/>
+    </linearGradient>
+    <linearGradient id="xp-green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9F56A"/>
+      <stop offset="1" stop-color="#7CBF32"/>
+    </linearGradient>
+    <style>
+      .ink{stroke:#20283A;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+      .fine{stroke:#20283A;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+      .eye{fill:#20283A}
+      .shine{fill:#FFFFFF}
+      .label{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:750;fill:#20283A;font-size:19px;letter-spacing:.2px}
+      .sub{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:550;fill:#667085;font-size:12px;letter-spacing:1.4px}
+    </style>
+
+    <!-- Reusable character symbols: <use href="#frontend-mage"/> etc. -->
+    <symbol id="frontend-mage" viewBox="0 0 180 220">
+      <ellipse cx="90" cy="202" rx="48" ry="9" fill="#20283A" opacity=".12"/>
+      <circle cx="90" cy="89" r="66" fill="#A78BFA" opacity=".13"/>
+      <path d="M50 112 30 178 63 167 90 190 118 167 150 178 130 112Z" fill="url(#robe-violet)" class="ink"/>
+      <path d="M72 151 77 199M108 151 103 199" class="fine" fill="none"/>
+      <path d="M67 185 79 185 80 206 57 206Z M101 185 113 185 123 206 100 206Z" fill="#313B59" class="ink"/>
+      <path d="M52 117 35 145 51 153 70 132M128 117 145 145 129 153 110 132" fill="#8B6DE0" class="ink"/>
+      <path d="M43 143 31 153" class="fine" fill="none"/>
+      <circle cx="90" cy="76" r="36" fill="url(#skin)" class="ink"/>
+      <path d="M55 73Q52 33 87 34Q124 28 127 68L113 60 105 47 94 61 82 48 70 67Z" fill="#30264F" class="ink"/>
+      <path d="M58 76Q47 52 59 42Q65 65 81 59Q97 45 108 54Q122 56 126 74L116 70 105 75 95 66 79 78 66 71Z" fill="#48346E" class="fine"/>
+      <ellipse cx="77" cy="81" rx="4" ry="5" class="eye"/><ellipse cx="103" cy="81" rx="4" ry="5" class="eye"/>
+      <circle cx="78" cy="79" r="1.5" class="shine"/><circle cx="104" cy="79" r="1.5" class="shine"/>
+      <path d="M83 96Q90 102 98 95" class="fine" fill="none"/>
+      <path d="M68 110 90 126 112 110 119 139 90 157 61 139Z" fill="#C4B5FD" class="fine"/>
+      <path d="M90 127V174" class="fine" fill="none"/>
+      <path d="M138 107 147 77" stroke="#6545C5" stroke-width="6" stroke-linecap="round"/>
+      <path d="M145 65 151 76 163 79 151 85 147 98 141 86 129 81 141 76Z" fill="#67E8F9" class="fine"/>
+      <circle cx="147" cy="81" r="4" fill="#FFFFFF"/>
+      <path d="M49 111 41 102" stroke="#20283A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M45 108 36 96" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M121 116 139 105" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M82 119 90 111 98 119" fill="none" class="fine"/>
+    </symbol>
+
+    <symbol id="backend-knight" viewBox="0 0 180 220">
+      <ellipse cx="90" cy="202" rx="49" ry="9" fill="#20283A" opacity=".12"/>
+      <circle cx="90" cy="88" r="67" fill="#38BDF8" opacity=".13"/>
+      <path d="M49 111 31 176 61 165 90 188 119 165 149 176 131 111Z" fill="url(#armor-blue)" class="ink"/>
+      <path d="M68 174 80 174 78 205 55 205ZM100 174 112 174 126 205 102 205Z" fill="#394B68" class="ink"/>
+      <path d="M53 116 35 142 54 154 73 132M127 116 145 142 126 154 107 132" fill="#5AA7D5" class="ink"/>
+      <path d="M90 120 102 137 90 155 78 137Z" fill="#DDF7FF" class="fine"/>
+      <path d="M90 135 90 163" class="fine" fill="none"/>
+      <path d="M57 68Q55 31 90 29Q125 31 123 68L112 88 68 88Z" fill="#71849B" class="ink"/>
+      <path d="M65 75 90 92 115 75 110 103Q90 121 70 103Z" fill="#C8D7E5" class="ink"/>
+      <path d="M70 72Q90 56 110 72L108 88 72 88Z" fill="#273449" class="fine"/>
+      <ellipse cx="80" cy="81" rx="4" ry="5" fill="#7DD3FC"/><ellipse cx="100" cy="81" rx="4" ry="5" fill="#7DD3FC"/>
+      <path d="M77 103Q90 109 103 103" class="fine" fill="none"/>
+      <path d="M132 101 151 49" stroke="#75869B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M151 47 160 27 164 49 151 72 143 66Z" fill="#E8F5FC" class="ink"/>
+      <path d="M141 84 155 79 169 92 163 123 145 127 133 104Z" fill="#3278B4" class="ink"/>
+      <path d="M144 99 154 108 162 97" fill="none" stroke="#C8F3FF" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 119 39 106" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M128 121 140 115" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M82 119 90 111 98 119" fill="none" class="fine"/>
+    </symbol>
+
+    <symbol id="database-golem" viewBox="0 0 180 220">
+      <ellipse cx="90" cy="202" rx="51" ry="9" fill="#20283A" opacity=".12"/>
+      <circle cx="90" cy="88" r="67" fill="#65C98D" opacity=".16"/>
+      <path d="M48 113 28 174 62 166 90 188 118 166 152 174 132 113Z" fill="#426D58" class="ink"/>
+      <path d="M62 166 78 166 78 205 54 205ZM102 166 118 166 127 205 103 205Z" fill="#536C63" class="ink"/>
+      <path d="M52 124 34 148 54 157 73 137M128 124 146 148 126 157 107 137" fill="#6C9B78" class="ink"/>
+      <path d="M90 126 108 143 90 160 72 143Z" fill="url(#xp-green)" class="fine"/>
+      <path d="M90 132V154M80 143H100" stroke="#456D46" stroke-width="4" stroke-linecap="round"/>
+      <path d="M54 74Q48 32 88 28Q126 28 127 73L119 104Q91 121 62 103Z" fill="url(#stone-green)" class="ink"/>
+      <path d="M63 61 75 42 83 61 96 35 105 60 119 48 123 77 110 72 100 80 86 70 72 81 58 78Z" fill="#65B883" class="fine"/>
+      <ellipse cx="77" cy="82" rx="5" ry="6" fill="#244B3E"/><ellipse cx="103" cy="82" rx="5" ry="6" fill="#244B3E"/>
+      <circle cx="78" cy="80" r="1.7" class="shine"/><circle cx="104" cy="80" r="1.7" class="shine"/>
+      <path d="M82 99Q90 104 98 99" class="fine" fill="none"/>
+      <path d="M61 91 69 104M116 90 109 105" class="fine" fill="none"/>
+      <path d="M138 127 148 106 160 127 148 150Z" fill="#9BE7B5" class="ink"/>
+      <path d="M148 112V143M139 127H157" stroke="#3C9767" stroke-width="3" stroke-linecap="round"/>
+      <path d="M44 133 34 123" stroke="#7AB889" stroke-width="15" stroke-linecap="round"/>
+      <path d="M131 133 141 126" stroke="#7AB889" stroke-width="15" stroke-linecap="round"/>
+      <path d="M70 116 90 126 110 116" fill="none" class="fine"/>
+    </symbol>
+
+    <symbol id="devops-ranger" viewBox="0 0 180 220">
+      <ellipse cx="90" cy="202" rx="49" ry="9" fill="#20283A" opacity=".12"/>
+      <circle cx="90" cy="88" r="67" fill="#FB923C" opacity=".13"/>
+      <path d="M48 109 24 180 62 166 90 190 119 166 156 180 132 109 111 127 90 116 69 127Z" fill="url(#cloak-orange)" class="ink"/>
+      <path d="M70 161 82 163 79 205 56 205ZM101 163 114 161 127 205 104 205Z" fill="#4A4B55" class="ink"/>
+      <path d="M67 129 90 150 113 129" fill="none" stroke="#FFE3C3" stroke-width="4" stroke-linecap="round"/>
+      <path d="M90 151V179" stroke="#FFE3C3" stroke-width="4" stroke-linecap="round"/>
+      <path d="M53 73Q53 34 90 32Q127 34 127 73L116 99 64 99Z" fill="url(#skin)" class="ink"/>
+      <path d="M48 70 59 43 91 29 123 43 132 73 115 66 104 54 88 64 70 53 59 75Z" fill="#513C32" class="ink"/>
+      <path d="M54 54 39 64 57 71M126 54 141 64 123 71" fill="none" class="fine"/>
+      <ellipse cx="78" cy="80" rx="4" ry="5" class="eye"/><ellipse cx="102" cy="80" rx="4" ry="5" class="eye"/>
+      <path d="M83 96Q90 102 97 96" class="fine" fill="none"/>
+      <path d="M59 113 42 142 59 154 78 131M121 113 138 142 121 154 102 131" fill="#E47A42" class="ink"/>
+      <path d="M44 143 33 151" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M136 143 146 135" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M144 98 154 88 164 98 154 108Z" fill="#FDE68A" class="ink"/>
+      <path d="M154 108V135M145 117H163" stroke="#20283A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M145 87 154 73 163 87" fill="none" stroke="#D45B35" stroke-width="5" stroke-linecap="round"/>
+      <path d="M78 118 90 111 102 118" fill="none" class="fine"/>
+    </symbol>
+
+    <symbol id="testing-alchemist" viewBox="0 0 180 220">
+      <ellipse cx="90" cy="202" rx="49" ry="9" fill="#20283A" opacity=".12"/>
+      <circle cx="90" cy="88" r="67" fill="#FACC15" opacity=".15"/>
+      <path d="M50 113 31 176 63 167 90 189 117 167 149 176 130 113Z" fill="url(#robe-gold)" class="ink"/>
+      <path d="M68 170 81 170 79 205 56 205ZM99 170 112 170 125 205 102 205Z" fill="#66563E" class="ink"/>
+      <path d="M56 121 38 146 56 157 74 134M124 121 142 146 124 157 106 134" fill="#E4B94F" class="ink"/>
+      <path d="M90 126 105 144 90 162 75 144Z" fill="#FFF2BE" class="fine"/>
+      <path d="M90 130V157" class="fine" fill="none"/>
+      <path d="M55 72Q55 32 90 31Q125 32 125 72L115 102 65 102Z" fill="url(#skin)" class="ink"/>
+      <path d="M54 67Q47 33 77 27Q91 12 108 29Q132 32 128 69L115 60 108 45 95 61 82 43 68 65Z" fill="#7C4B35" class="ink"/>
+      <path d="M67 76 84 73M96 73 113 76" stroke="#60412F" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="78" cy="83" rx="4" ry="5" class="eye"/><ellipse cx="102" cy="83" rx="4" ry="5" class="eye"/>
+      <path d="M84 99Q90 103 97 99" class="fine" fill="none"/>
+      <path d="M37 113 48 104 61 118 50 133Z" fill="#F8E7B0" class="ink"/>
+      <path d="M49 104 58 91 66 104" fill="none" stroke="#20283A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M127 122 139 111" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M143 113 153 103 166 117 159 146 142 146 135 129Z" fill="#78D6CD" class="ink"/>
+      <path d="M146 122Q153 112 160 123L157 137 147 137Z" fill="#D9FFF7" class="fine"/>
+      <path d="M151 103V94M144 94H158" stroke="#20283A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M83 119 90 111 97 119" fill="none" class="fine"/>
+      <circle cx="43" cy="79" r="5" fill="#FDE68A"/><path d="M43 68V63M43 95V90M32 79H27M59 79H54" stroke="#D99A27" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="security-sentinel" viewBox="0 0 180 220">
+      <ellipse cx="90" cy="202" rx="50" ry="9" fill="#20283A" opacity=".12"/>
+      <circle cx="90" cy="88" r="67" fill="#FB7185" opacity=".13"/>
+      <path d="M47 112 28 176 62 166 90 189 118 166 152 176 133 112Z" fill="url(#armor-red)" class="ink"/>
+      <path d="M66 171 81 171 79 205 55 205ZM99 171 114 171 126 205 102 205Z" fill="#4F3549" class="ink"/>
+      <path d="M54 117 35 145 54 158 73 132M126 117 145 145 126 158 107 132" fill="#D86A80" class="ink"/>
+      <path d="M90 121 111 135 90 158 69 135Z" fill="#FCE7EF" class="fine"/>
+      <path d="M90 127V151" stroke="#B43D5B" stroke-width="4" stroke-linecap="round"/>
+      <path d="M54 75Q54 33 90 31Q126 33 126 75L115 101 65 101Z" fill="url(#skin)" class="ink"/>
+      <path d="M54 69 59 41 79 28 91 39 106 28 125 42 130 70 114 64 105 52 90 62 75 50 65 72Z" fill="#302C3F" class="ink"/>
+      <path d="M68 76 84 73M96 73 112 76" stroke="#302C3F" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="78" cy="84" rx="4" ry="5" class="eye"/><ellipse cx="102" cy="84" rx="4" ry="5" class="eye"/>
+      <path d="M84 100Q90 104 97 100" class="fine" fill="none"/>
+      <path d="M140 111 151 88 169 99 165 136 145 148 132 132Z" fill="#8C3B5B" class="ink"/>
+      <path d="M151 101 158 109 151 126 144 109Z" fill="#FDE0E8" class="fine"/>
+      <path d="M151 103V123" stroke="#B43D5B" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 130 31 121" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M131 130 141 124" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M90 26 97 12 104 27" fill="#FDA4AF" class="fine"/>
+      <path d="M82 118 90 110 98 118" fill="none" class="fine"/>
+    </symbol>
+
+    <symbol id="documentation-bard" viewBox="0 0 180 220">
+      <ellipse cx="90" cy="202" rx="49" ry="9" fill="#20283A" opacity=".12"/>
+      <circle cx="90" cy="88" r="67" fill="#2DD4BF" opacity=".14"/>
+      <path d="M50 113 31 176 62 167 90 189 118 167 149 176 130 113Z" fill="url(#robe-teal)" class="ink"/>
+      <path d="M68 169 81 169 79 205 56 205ZM99 169 112 169 125 205 102 205Z" fill="#355B60" class="ink"/>
+      <path d="M56 119 38 145 56 157 74 134M124 119 142 145 124 157 106 134" fill="#42B9AE" class="ink"/>
+      <path d="M90 124 108 143 90 162 72 143Z" fill="#C9FFF1" class="fine"/>
+      <path d="M90 131V155" class="fine" fill="none"/>
+      <path d="M55 74Q54 34 90 31Q126 34 125 74L115 102 65 102Z" fill="url(#skin)" class="ink"/>
+      <path d="M54 72Q52 29 91 27Q127 28 130 74L117 63 105 47 92 59 79 45 66 69Z" fill="#274C4A" class="ink"/>
+      <path d="M56 48 43 40 52 62M123 48 137 39 128 64" fill="none" stroke="#274C4A" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="78" cy="83" rx="4" ry="5" class="eye"/><ellipse cx="102" cy="83" rx="4" ry="5" class="eye"/>
+      <circle cx="79" cy="81" r="1.4" class="shine"/><circle cx="103" cy="81" r="1.4" class="shine"/>
+      <path d="M82 99Q90 107 99 98" class="fine" fill="none"/>
+      <path d="M43 121 34 109" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M128 121 141 113" stroke="#E9AD86" stroke-width="13" stroke-linecap="round"/>
+      <path d="M137 108 152 91 166 103 159 139 141 145 131 126Z" fill="#F4E8C5" class="ink"/>
+      <path d="M143 111 157 106M142 120 155 116M141 129 151 125" stroke="#168A8C" stroke-width="3" stroke-linecap="round"/>
+      <path d="M148 91 163 71" stroke="#8B5E3C" stroke-width="4" stroke-linecap="round"/>
+      <path d="M163 71 169 60 166 76Z" fill="#D4A56F" class="fine"/>
+      <path d="M82 119 90 111 98 119" fill="none" class="fine"/>
+      <path d="M39 88 45 77 51 88 45 99Z" fill="#C9F56A" class="fine"/>
+    </symbol>
+  </defs>
+<defs>
+  <linearGradient id="evo-gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFF4B0"/><stop offset="1" stop-color="#E4A72E"/>
+  </linearGradient>
+  <linearGradient id="evo-cyan" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D8FFFF"/><stop offset="1" stop-color="#46BFD3"/>
+  </linearGradient>
+  <symbol id="adept-upgrade" viewBox="0 0 180 220">
+    <g fill="currentColor" stroke="#20283A" stroke-width="3" stroke-linejoin="round">
+      <path d="M39 119 51 110 63 119 59 135 44 137Z"/>
+      <path d="M141 119 129 110 117 119 121 135 136 137Z"/>
+      <path d="M90 133 101 143 90 154 79 143Z" fill="url(#evo-gold)"/>
+      <path d="M90 19 94 29 105 30 97 38 99 49 90 43 81 49 83 38 75 30 86 29Z" fill="url(#evo-gold)"/>
+    </g>
+    <path d="M39 124 49 119M141 124 131 119" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ascendant-upgrade" viewBox="0 0 180 220">
+    <path d="M49 69Q90 3 131 69" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M56 65Q90 21 124 65" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+    <g fill="currentColor" stroke="#20283A" stroke-width="3" stroke-linejoin="round">
+      <path d="M30 123 49 111 66 128 58 158 39 153Z"/>
+      <path d="M150 123 131 111 114 128 122 158 141 153Z"/>
+      <path d="M90 126 105 143 90 161 75 143Z" fill="url(#evo-cyan)"/>
+      <path d="M61 144 48 164 65 174 78 153Z"/>
+      <path d="M119 144 132 164 115 174 102 153Z"/>
+    </g>
+    <path d="M90 130V155" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M26 88 31 96 40 98 32 103 30 112 25 104 16 102 24 97Z M151 79 156 87 165 89 157 94 155 103 150 95 141 93 149 88Z" fill="url(#evo-gold)"/>
+    <circle cx="90" cy="9" r="4" fill="#FFFFFF"/>
+  </symbol>
+  <symbol id="mythic-upgrade" viewBox="0 0 180 220">
+    <circle cx="90" cy="49" r="38" fill="none" stroke="currentColor" stroke-width="4" opacity=".95"/>
+    <circle cx="90" cy="49" r="31" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="3 5"/>
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M90 2V10M90 88V96M42 49H50M130 49H138M56 15 62 21M118 77 124 83M124 15 118 21M62 77 56 83"/>
+    </g>
+    <g fill="currentColor" stroke="#20283A" stroke-width="3" stroke-linejoin="round">
+      <path d="M24 119 48 105 69 128 58 167 34 158Z"/>
+      <path d="M156 119 132 105 111 128 122 167 146 158Z"/>
+      <path d="M90 122 108 143 90 166 72 143Z" fill="url(#evo-gold)"/>
+      <path d="M47 151 33 177 57 187 73 160Z"/>
+      <path d="M133 151 147 177 123 187 107 160Z"/>
+    </g>
+    <path d="M90 130V159" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M21 72 26 83 38 85 28 92 25 104 19 94 7 92 17 85Z M159 72 164 83 176 85 166 92 163 104 157 94 145 92 155 85Z" fill="url(#evo-cyan)"/>
+    <path d="M68 188Q90 201 112 188" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</defs>
+
+<rect width="1400" height="930" fill="#F8FAFC"/>
+<text x="40" y="43" font-family="Inter,system-ui,sans-serif" font-size="26" font-weight="800" fill="#20283A">GITXP CHARACTER EVOLUTION</text>
+<text x="40" y="68" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600" letter-spacing="1.5" fill="#667085">SKILL XP UNLOCKS COSMETIC FORMS · COSMETICS NEVER CHANGE XP OR POWER</text>
+
+<g id="tier-labels" font-family="Inter,system-ui,sans-serif">
+  <rect x="40" y="82" width="1320" height="31" rx="9" fill="#ECEFF4"/>
+  <text x="54" y="103" font-size="13" font-weight="800" fill="#667085">TIER II</text>
+  <text x="111" y="103" font-size="13" font-weight="700" fill="#20283A">ADEPT · CHARACTER LEVEL 10</text>
+  <rect x="40" y="354" width="1320" height="31" rx="9" fill="#E9F6FA"/>
+  <text x="54" y="375" font-size="13" font-weight="800" fill="#247D91">TIER III</text>
+  <text x="111" y="375" font-size="13" font-weight="700" fill="#20283A">ASCENDANT · CHARACTER LEVEL 25</text>
+  <rect x="40" y="626" width="1320" height="31" rx="9" fill="#FFF4D9"/>
+  <text x="54" y="647" font-size="13" font-weight="800" fill="#A66F11">TIER IV</text>
+  <text x="111" y="647" font-size="13" font-weight="700" fill="#20283A">MYTHIC · CHARACTER LEVEL 50</text>
+</g>
+
+<g id="evolution-cards" font-family="Inter,system-ui,sans-serif">
+
+  <g transform="translate(40 118)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+    <use href="#frontend-mage" x="0" y="0" width="176" height="215"/>
+    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#805BD1"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Frontend Mage</text>
+  </g>
+  <g transform="translate(40 390)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
+    <use href="#frontend-mage" x="0" y="0" width="176" height="215"/>
+    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#805BD1"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Frontend Mage</text>
+  </g>
+  <g transform="translate(40 662)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
+    <use href="#frontend-mage" x="0" y="0" width="176" height="215"/>
+    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#805BD1"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Frontend Mage</text>
+  </g>
+
+  <g transform="translate(228 118)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+    <use href="#backend-knight" x="0" y="0" width="176" height="215"/>
+    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#2E82B9"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Backend Knight</text>
+  </g>
+  <g transform="translate(228 390)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
+    <use href="#backend-knight" x="0" y="0" width="176" height="215"/>
+    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#2E82B9"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Backend Knight</text>
+  </g>
+  <g transform="translate(228 662)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
+    <use href="#backend-knight" x="0" y="0" width="176" height="215"/>
+    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#2E82B9"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Backend Knight</text>
+  </g>
+
+  <g transform="translate(416 118)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+    <use href="#database-golem" x="0" y="0" width="176" height="215"/>
+    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#4B9D6B"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Database Golem</text>
+  </g>
+  <g transform="translate(416 390)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
+    <use href="#database-golem" x="0" y="0" width="176" height="215"/>
+    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#4B9D6B"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Database Golem</text>
+  </g>
+  <g transform="translate(416 662)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
+    <use href="#database-golem" x="0" y="0" width="176" height="215"/>
+    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#4B9D6B"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Database Golem</text>
+  </g>
+
+  <g transform="translate(604 118)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+    <use href="#devops-ranger" x="0" y="0" width="176" height="215"/>
+    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#D66D3A"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">DevOps Ranger</text>
+  </g>
+  <g transform="translate(604 390)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
+    <use href="#devops-ranger" x="0" y="0" width="176" height="215"/>
+    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#D66D3A"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">DevOps Ranger</text>
+  </g>
+  <g transform="translate(604 662)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
+    <use href="#devops-ranger" x="0" y="0" width="176" height="215"/>
+    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#D66D3A"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">DevOps Ranger</text>
+  </g>
+
+  <g transform="translate(792 118)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+    <use href="#testing-alchemist" x="0" y="0" width="176" height="215"/>
+    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#C18C26"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Testing Alchemist</text>
+  </g>
+  <g transform="translate(792 390)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
+    <use href="#testing-alchemist" x="0" y="0" width="176" height="215"/>
+    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#C18C26"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Testing Alchemist</text>
+  </g>
+  <g transform="translate(792 662)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
+    <use href="#testing-alchemist" x="0" y="0" width="176" height="215"/>
+    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#C18C26"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Testing Alchemist</text>
+  </g>
+
+  <g transform="translate(980 118)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+    <use href="#security-sentinel" x="0" y="0" width="176" height="215"/>
+    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#B94D68"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Security Sentinel</text>
+  </g>
+  <g transform="translate(980 390)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
+    <use href="#security-sentinel" x="0" y="0" width="176" height="215"/>
+    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#B94D68"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Security Sentinel</text>
+  </g>
+  <g transform="translate(980 662)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
+    <use href="#security-sentinel" x="0" y="0" width="176" height="215"/>
+    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#B94D68"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Security Sentinel</text>
+  </g>
+
+  <g transform="translate(1168 118)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#E3E8EF"/>
+    <use href="#documentation-bard" x="0" y="0" width="176" height="215"/>
+    <use href="#adept-upgrade" x="0" y="0" width="176" height="215" style="color:#198E8D"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Documentation Bard</text>
+  </g>
+  <g transform="translate(1168 390)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#D8EAF0"/>
+    <use href="#documentation-bard" x="0" y="0" width="176" height="215"/>
+    <use href="#ascendant-upgrade" x="0" y="0" width="176" height="215" style="color:#198E8D"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Documentation Bard</text>
+  </g>
+  <g transform="translate(1168 662)">
+    <rect width="176" height="226" rx="14" fill="#FFFFFF" stroke="#F0E2C1"/>
+    <use href="#documentation-bard" x="0" y="0" width="176" height="215"/>
+    <use href="#mythic-upgrade" x="0" y="0" width="176" height="215" style="color:#198E8D"/>
+    <text x="88" y="211" text-anchor="middle" font-size="12" font-weight="800" fill="#20283A">Documentation Bard</text>
+  </g>
+</g>
+</svg>
