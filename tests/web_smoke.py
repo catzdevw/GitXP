@@ -225,6 +225,82 @@ def connected(browser, base, width):
 
 
 
+def rewards(browser, base, width):
+    reduced = width < 600
+    page = browser.new_page(viewport={"width": width, "height": 900},
+                            reduced_motion="reduce" if reduced else "no-preference")
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    ids = ["frontend-mage", "backend-knight", "database-golem", "devops-ranger",
+           "testing-alchemist", "security-sentinel", "documentation-bard"]
+    rows = [{"classId": name, "skill": name.split("-")[0], "progress": {"xp": [330, 10, 0, 0, 0, 0, 20][i]},
+             "unlocked": ["initiate"] if i else ["initiate", "adept"], "equipped": "initiate",
+             "wardrobeRevision": "1"} for i, name in enumerate(ids)]
+    recap = {"seen": False, "version": "8", "player": {"fromLevel": 9, "level": 10, "xp": 40},
+             "general": 0, "badges": ["frontend-mage"], "party": [
+                 {"slot": 0, "xp": 10, "fromLevel": 9, "level": 10, "unlocked": ["adept"]},
+                 {"slot": 1, "xp": 10, "fromLevel": 1, "level": 1, "unlocked": []},
+                 {"slot": 6, "xp": 20, "fromLevel": 1, "level": 2, "unlocked": []}]}
+    snapshot = {"player": {"xp": 360}, "allocation": {"general": 0}, "currentStreak": 17,
+                "bestStreak": 17, "throughDate": "2026-12-21", "characters": rows,
+                "rewards": {"first-blood": "2026-12-05", "frontend-mage": "2026-12-21"}}
+    def respond(route):
+        req = route.request
+        path = req.url.split("/api/v1/")[-1]
+        if req.method != "GET":
+            assert req.headers["x-csrf-token"] == "fixture"
+        if path == "me/rewards/seen":
+            assert req.method == "POST" and req.post_data_json == {"version": "8"} and not recap["seen"]
+            recap["seen"] = True
+            route.fulfill(status=204)
+            return
+        if path == "me/characters/frontend-mage/equipment":
+            assert req.method == "PUT" and req.headers["idempotency-key"]
+            assert req.post_data_json == {"tier": "adept", "expectedRevision": "1"}
+            rows[0].update(equipped="adept", wardrobeRevision="2")
+            route.fulfill(json=rows[0])
+            return
+        route.fulfill(json={
+            "session": {"handle": "player", "csrfToken": "fixture", "onboardingRequired": False,
+                        "expiresAt": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)).isoformat()},
+            "me/sources": {"repoIds": ["1"], "scoringZone": "Asia/Manila", "historyFloor": "2026-09-24"},
+            "me/overview": {"settled": snapshot, "lastSync": {"phase": "complete", "id": "8"},
+                            "recap": recap, "today": {"day": "2026-12-22", "lanes": []}}
+        }[path])
+    page.route("**/api/**", respond)
+    page.goto(base + "#dashboard")
+    page.get_by_role("button", name="View rewards").click()
+    sheet = page.get_by_role("dialog")
+    expect(sheet.get_by_text("Adept unlocked")).to_be_visible()
+    expect(sheet.get_by_text("Frontend Mage Crest")).to_be_visible()
+    if reduced:
+        expect(sheet.locator(".rewardStill")).to_be_visible()
+        expect(sheet.locator("#liveArt")).to_have_count(0)
+    else:
+        expect(sheet.locator("#liveArt svg")).to_be_visible()
+        sheet.get_by_role("button", name="Pause").click()
+        sheet.get_by_role("button", name="Replay").click()
+    assert sheet.evaluate("el => el.scrollWidth <= el.clientWidth")
+    sheet.get_by_role("button", name="Documentation Bard").click()
+    expect(sheet.locator(".rewardPortrait strong")).to_have_text("Documentation Bard")
+    sheet.get_by_role("button", name="Adept unlocked").click()
+    sheet.get_by_role("button", name="Open wardrobe").click()
+    page.locator("#formsGrid button").nth(2).click()
+    expect(page.locator("#applyC")).to_be_disabled()
+    page.locator("#formsGrid button").nth(1).click()
+    page.get_by_role("button", name="Equip Adept").click()
+    expect(page.locator("#applyC")).to_have_text("Equipped")
+    page.reload()
+    expect(page.locator("#formsGrid button").nth(1)).to_have_attribute("aria-pressed", "true")
+    page.goto(base + "#dashboard")
+    page.get_by_role("button", name="Review settlement").click()
+    sheet.get_by_role("button", name="Done").click()
+    assert recap["seen"] and not errors, errors
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print(f"Settled rewards and persistent wardrobe passed at {width}px")
+    page.close()
+
+
 if __name__ == "__main__":
     dist = Path(__file__).resolve().parents[1] / "apps/web/dist"
     assert (dist / "index.html").exists(), "Build apps/web first"
@@ -233,6 +309,7 @@ if __name__ == "__main__":
         threading.Thread(target=server.serve_forever, daemon=True).start()
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM"))
         for width in (1440, 390):
+            rewards(browser, f"http://127.0.0.1:{server.server_port}/", width)
             connected(browser, f"http://127.0.0.1:{server.server_port}/", width)
             exercise(browser, f"http://127.0.0.1:{server.server_port}/", width)
         browser.close()

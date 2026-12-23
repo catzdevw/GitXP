@@ -44,4 +44,6 @@ export const grants = gx.table("form_grant", {
   playerId: playerId(),
   skillId: slot(),
   tier: text("tier").notNull(),
+  earnedOn: date("earned_on", { mode: "string" }).notNull(),
+  version: bigint("version", { mode: "bigint" }),
 });

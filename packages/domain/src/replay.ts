@@ -1,4 +1,4 @@
-import { skills } from "./index.js";
+import { minimumXP, skills } from "./index.js";
 export const daily = { ship: 20, collaboration: 10, review: 10, report: 5 } as const;
 export type Lane = keyof typeof daily;
 export interface Evidence {
@@ -159,12 +159,12 @@ export function replay(evidence: Result[], zone: string, through: string) {
       unlock("night-owl", day);
     skills.forEach(([, id], i) => {
       const xp = balances[i] ?? 0;
-      if (xp >= 324) unlock(id, day);
-      if (xp >= 5684) unlock("architect", day);
+      if (xp >= minimumXP(10)) unlock(id, day);
+      if (xp >= minimumXP(50)) unlock("architect", day);
       for (const [tier, min] of [
-        ["adept", 324],
-        ["ascendant", 1584],
-        ["mythic", 5684],
+        ["adept", minimumXP(10)],
+        ["ascendant", minimumXP(25)],
+        ["mythic", minimumXP(50)],
       ] as const) {
         const k = [i + 1, tier].join(":");
         if (xp >= min && !forms.has(k)) forms.set(k, day);

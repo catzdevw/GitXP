@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cast } from "./art";
+import { badge, cast } from "./art";
 import { useGame } from "./game";
 import { api, authorize, type Live } from "./github";
 import { Icon } from "./Icon";
@@ -154,7 +154,7 @@ function Proof({ source, n }: { source: Source; n: number }) {
   );
 }
 export function Ledger() {
-  const { live } = useGame();
+  const { live, data, go } = useGame();
   const [entries, set] = useState<Entry[]>([]),
     [cursor, more] = useState<string | null>(""),
     [error, fail] = useState(false),
@@ -179,33 +179,69 @@ export function Ledger() {
     return () => ac.abort();
   }, [cursor]);
   const [after, next] = useState<string | null>(null);
+  const dates = new Map<string, Entry[]>();
+  for (const entry of entries) {
+    const group = dates.get(entry.day) ?? [];
+    group.push(entry);
+    dates.set(entry.day, group);
+  }
   return (
     <section className="dCard dSection syncLedger">
       <h2>XP history</h2>
-      <p>One total per daily reward. Character points are your share of that total.</p>
-      {entries.map((e) => (
-        <article key={e.day + e.lane}>
-          <div className="syncLead">
-            <b>
-              {e.day} · {lanes[e.lane]}
-            </b>
-            <strong>{e.amount ? `+${e.amount} XP` : "Withdrawn"}</strong>
-          </div>
-          <p>{split(e.allocation)}</p>
-          {e.sources.length > 0 && (
-            <details>
-              <summary>
-                {e.sources.length} verified {e.sources.length === 1 ? "source" : "sources"}
-              </summary>
+      {live?.snapshot && (
+        <p>
+          Through {live.snapshot.throughDate} · {data.streak} consecutive{" "}
+          {data.streak === 1 ? "day" : "days"} · Personal best {data.best}
+        </p>
+      )}
+      <p>Each daily total is split across the characters who earned it.</p>
+      {[...dates].map(([day, group]) => {
+        const earned = data.earned.filter((b) => b.earnedOn === day);
+        const total = group.reduce((n, e) => n + e.amount, 0);
+        return (
+          <article key={day}>
+            <div className="syncLead">
+              <h3>{day}</h3>
+              <strong>{total} XP</strong>
+            </div>
+            {group.map((e) => (
+              <div className="ledgerLane" key={e.lane}>
+                <b>
+                  {lanes[e.lane]} · {e.amount ? `+${e.amount} XP` : "Withdrawn"}
+                </b>
+                {e.amount > 0 && <p>{split(e.allocation)}</p>}
+                {e.sources.length > 0 && (
+                  <details>
+                    <summary>
+                      {e.sources.length} verified {e.sources.length === 1 ? "source" : "sources"}
+                    </summary>
+                    <div className="syncActions">
+                      {e.sources.map((s, i) => (
+                        <Proof key={s.id} source={s} n={i + 1} />
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
+            ))}
+            {earned.length > 0 && (
               <div className="syncActions">
-                {e.sources.map((s, i) => (
-                  <Proof key={s.id} source={s} n={i + 1} />
+                {earned.map((b) => (
+                  <button
+                    type="button"
+                    className="dLink"
+                    key={b.id}
+                    onClick={() => go("achievements")}
+                  >
+                    <img alt="" width="36" height="36" src={badge(b.id)} />
+                    {b.title}
+                  </button>
                 ))}
               </div>
-            </details>
-          )}
-        </article>
-      ))}
+            )}
+          </article>
+        );
+      })}
       {busy ? (
         <p role="status">Loading activity…</p>
       ) : error ? (

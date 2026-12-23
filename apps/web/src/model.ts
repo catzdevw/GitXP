@@ -1,13 +1,20 @@
-import { type Character, levelProgress, skills, tiers } from "@gitxp/domain";
+import {
+  type Character,
+  evolutionLevels,
+  levelProgress,
+  minimumXP,
+  skills,
+  tiers,
+} from "@gitxp/domain";
 import { criteria, projects } from "./catalog.ts";
 
 export const forms = ["Initiate", "Adept", "Ascendant", "Mythic"];
-export const levels = [1, 10, 25, 50];
+export const levels = evolutionLevels;
 export const lanes = ["Ship", "Collaborate", "Review", "Report"];
 export const rewards = [20, 10, 10, 5];
 export const days = (n: number) => Array.from({ length: n }, (_, i) => i);
 export const num = (n: number) => n.toLocaleString("en-US");
-export const cost = (l: number) => 2 * (l - 1) * (l + 8);
+export const cost = minimumXP;
 export const maxTier = (xp: number) =>
   levels.filter((l) => l <= levelProgress(xp).level).length - 1;
 export function get<T>(xs: readonly T[], i: number): T {

@@ -1,4 +1,14 @@
-import { type Character, levelProgress, skills, tiers } from "@gitxp/domain";
+import {
+  badgeProgress,
+  type Character,
+  type Counters,
+  evolutionLevels,
+  levelProgress,
+  minimumXP,
+  rewardRecap,
+  skills,
+  tiers,
+} from "@gitxp/domain";
 import { and, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
@@ -38,6 +48,7 @@ export function connect(service: "api" | "worker") {
       async (tx) => {
         // The session value is bound, transaction-local, and never a caller-provided player ID.
         await tx.execute(sql`select set_config('gitxp.session', ${token}, true)`);
+        const baseline = sql`case when gitxp.player.reward_seen=gitxp.player.active_version then gitxp.player.reward_base else gitxp.player.reward_seen end`;
         const [owner] = await tx
           .select({
             id: players.playerId,
@@ -49,8 +60,18 @@ export function connect(service: "api" | "worker") {
             ruleset: snapshots.ruleset,
             currentStreak: sql<number>`case when gitxp.snapshot.last_active=gitxp.snapshot.through_day then ${snapshots.currentStreak} else 0 end`,
             lastSync: sql<unknown>`gitxp.sync_view(null)`,
-            rewards: sql<unknown>`coalesce((select jsonb_object_agg(badge_id,earned_on) from gitxp.badge_grant where player_id=${players.playerId}),'{}'::jsonb)`,
-            stats: sql<unknown>`(select summary - 'preview' from gitxp.job where player_id=${players.playerId} and kind='sync' and state='done' order by finished_at desc limit 1)`,
+            seen: sql<boolean>`gitxp.player.reward_seen=gitxp.player.active_version`,
+            baseline: sql<string>`(${baseline})::text`,
+            before: sql<
+              number[] | null
+            >`(select to_jsonb(balances) from gitxp.snapshot prev where prev.player_id=${players.playerId} and prev.version=${baseline})`,
+            newBadges: sql<
+              string[] | null
+            >`(select jsonb_agg(badge_id order by earned_on,badge_id) from gitxp.badge_grant where player_id=${players.playerId} and version>${baseline})`,
+            rewards: sql<
+              Record<string, string>
+            >`coalesce((select jsonb_object_agg(badge_id,earned_on) from gitxp.badge_grant where player_id=${players.playerId}),'{}'::jsonb)`,
+            stats: sql<Counters | null>`(select summary - 'preview' from gitxp.job where player_id=${players.playerId} and kind='sync' and state='done' order by finished_at desc limit 1)`,
             today: sql<unknown>`(select jsonb_build_object('day',summary->>'today','lanes',summary->'preview') from gitxp.job where player_id=${players.playerId} and kind='sync' and state='done' and access_epoch=gitxp.player.access_epoch and summary->>'today'=(now() at time zone ${players.scoringZone})::date::text order by finished_at desc limit 1)`,
             bestStreak: snapshots.bestStreak,
           })
@@ -72,6 +93,8 @@ export function connect(service: "api" | "worker") {
             equipped: equipment.tier,
             revision: equipment.revision,
             tier: grants.tier,
+            version: grants.version,
+            earnedOn: grants.earnedOn,
           })
           .from(equipment)
           .innerJoin(
@@ -105,6 +128,29 @@ export function connect(service: "api" | "worker") {
           bestStreak,
           publishedAt,
         } = owner;
+        const badges = badgeProgress(balances ?? [], owner.rewards, owner.stats);
+        const details = characters.map((character, i) => ({
+          character,
+          forms: tiers.map((tier, j) => {
+            const grant = rows.find((r) => r.skillId === i + 1 && r.tier === tier);
+            const level = evolutionLevels[j] ?? 1;
+            return {
+              tier,
+              level,
+              threshold: minimumXP(level),
+              unlocked: !!grant,
+              earnedOn: grant?.earnedOn ?? null,
+            };
+          }),
+        }));
+        const newForms = characters.flatMap((c, slot) =>
+          c.unlocked
+            .filter((tier) => {
+              const grant = rows.find((r) => r.skillId === slot + 1 && r.tier === tier);
+              return grant?.version != null && grant.version > BigInt(owner.baseline);
+            })
+            .map((tier) => ({ slot, tier })),
+        );
         const settled =
           version === null || !balances
             ? null
@@ -126,7 +172,20 @@ export function connect(service: "api" | "worker") {
               };
         return {
           characters,
+          details,
+          badges,
           overview: {
+            recap:
+              version && balances
+                ? rewardRecap(
+                    String(version),
+                    owner.seen,
+                    owner.before ?? [],
+                    balances,
+                    newForms,
+                    owner.newBadges ?? [],
+                  )
+                : null,
             scoringZone,
             settled,
             today: owner.today,
@@ -140,6 +199,8 @@ export function connect(service: "api" | "worker") {
   }
   return {
     ready,
+    details: async (token: string) => (await read(token))?.details ?? null,
+    badges: async (token: string) => (await read(token))?.badges ?? null,
     roster: async (token: string) => (await read(token))?.characters ?? null,
     overview: async (token: string) => (await read(token))?.overview ?? null,
     close: () => pool.end(),

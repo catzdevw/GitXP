@@ -1,5 +1,7 @@
 # Phase 13 · GitHub contributions and XP
 
+For the reward recap, permanent unlocks and wardrobe controls, see [character progression and rewards](character-rewards.md).
+
 ## Run the first import
 
 1. Open [GitHub Apps](https://github.com/settings/apps), edit the development app, and open **Permissions & events**. Under repository permissions, keep Metadata and set **Contents**, **Pull requests** and **Issues** to **Read-only**. Save. Webhooks can stay disabled.

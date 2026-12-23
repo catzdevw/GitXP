@@ -1,8 +1,9 @@
 import { levelProgress, tiers } from "@gitxp/domain";
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { asset, badge, cast, image } from "./art";
 import { items } from "./catalog";
 import { useGame } from "./game";
+import { ApiError } from "./github";
 import { Icon } from "./Icon";
 import { type Badge, cost, forms, get, levels, maxTier, num } from "./model";
 import { Track } from "./Track";
@@ -119,7 +120,7 @@ export function Achievements() {
   const latest = get(data.badges, 0);
   const near = cast
     .map((c) => ({ ...c, x: get(data.points, c.i) }))
-    .filter((c) => c.x < cost(10))
+    .filter((c) => c.x < cost(10) && !data.earned.some((b) => b.id === c.i + 8))
     .sort((a, b) => b.x - a.x)[0];
   const filtered = data.badges.filter(
     (b) =>
@@ -274,6 +275,35 @@ function Wardrobe({ i }: { i: number }) {
   const lockedAt = (n: number) =>
     live ? !live.characters[i]?.unlocked.includes(get(tiers, n)) : n > maxTier(p.xp);
   const locked = lockedAt(t);
+  const [saving, save] = useState(false);
+  const [error, fail] = useState("");
+  const attempt = useRef<{ request: string; key: string } | null>(null);
+  async function apply() {
+    if (saving || locked || current === t) return;
+    if (!live) return update({ looks: { ...player.looks, [i]: t } });
+    const character = get(live.characters, i);
+    const request = `${character.wardrobeRevision}:${t}`;
+    if (attempt.current?.request !== request)
+      attempt.current = { request, key: crypto.randomUUID() };
+    save(true);
+    fail("");
+    try {
+      await live.equip(character, get(tiers, t), attempt.current.key);
+      attempt.current = null;
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 409) {
+        attempt.current = null;
+        fail("Your wardrobe changed in another tab. Review the equipped form and try again.");
+      } else
+        fail(
+          e instanceof ApiError && e.code === "form_locked"
+            ? "This form is still locked."
+            : "Couldn’t save this form. Try again.",
+        );
+    } finally {
+      save(false);
+    }
+  }
   const fallback = <img alt="" src={image(i, t)} />;
   return (
     <div id="wardrobeBody">
@@ -370,6 +400,7 @@ function Wardrobe({ i }: { i: number }) {
                         key={name}
                         onClick={() => {
                           play(0);
+                          fail("");
                           pick(j);
                           go(`inventory-${i}`);
                         }}
@@ -395,6 +426,7 @@ function Wardrobe({ i }: { i: number }) {
                 aria-pressed={j === t}
                 onClick={() => {
                   play(0);
+                  fail("");
                   pick(j);
                 }}
               >
@@ -414,27 +446,24 @@ function Wardrobe({ i }: { i: number }) {
                 "."
               : current === t
                 ? `${forms[t]} is equipped. You’ll see this form on your dashboard.`
-                : live
-                  ? "This form is available for preview."
-                  : "Change this appearance without affecting your skill XP."}
+                : "Change this appearance without affecting your skill XP."}
           </div>
           <button
             type="button"
             id="applyC"
             className={`cta ${current === t ? "currentLook" : ""}`}
-            disabled={!!live || locked || t === current}
-            onClick={() => {
-              if (!locked) update({ looks: { ...player.looks, [i]: t } });
-            }}
+            disabled={saving || locked || t === current}
+            onClick={apply}
           >
-            {current === t
-              ? "Equipped"
-              : locked
-                ? `Locked · Level ${levels[t]}`
-                : live
-                  ? "Preview only"
+            {saving
+              ? "Saving…"
+              : current === t
+                ? "Equipped"
+                : locked
+                  ? `Locked · Level ${levels[t]}`
                   : `Equip ${forms[t]}`}
           </button>
+          {error && <p role="alert">{error}</p>}
         </div>
       </section>
     </div>

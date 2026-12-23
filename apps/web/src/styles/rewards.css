@@ -1,0 +1,102 @@
+.rewardStrip, .rewardPreview, .rewardActions, .rewardControls, .rewardMedals, .rewardMedals button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+#dash .rewardStrip {
+  display:flex;
+  margin:24px 0;
+  padding:14px 22px;
+  background:linear-gradient(115deg,#fff1bd,#fff9ed 55%,#ffe2ca);
+  color:var(--gx-ink);
+  border-color:var(--gx-ink);
+  box-shadow:0 3px var(--gx-ink);
+}
+#dash .rewardStrip.past {background:var(--gx-paper)}
+#dash.night .rewardStrip.past {color:var(--gx-night-ink);background:var(--gx-night-card)}
+.rewardStrip>img {width:64px}
+.rewardStrip>div:first-of-type {flex:1}
+#dash .rewardStrip h2 {font:700 22px/1.15 Space;letter-spacing:-.035em}
+#dash .rewardStrip p {font-size:14px;line-height:1.45;margin-top:4px}
+.rewardPreview img {width:52px;margin-left:-16px}
+.rewardPreview {margin:0 12px}
+#sheet:has(.rewardReveal) {padding:25px 28px;max-height:91dvh;overflow:auto}
+#sheet:has(.rewardReveal) h2 {font:700 32px/1.12 Space;margin:6px 0 18px;letter-spacing:-.045em}
+.rewardLayout {
+  display:grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap:20px;
+  align-items:start;
+}
+.rewardPortrait {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  background:radial-gradient(ellipse at 50% 36%,white 1%,transparent 66%),var(--tone);
+  border:2px solid;
+  border-radius:16px;
+  padding:0 6px 10px;
+}
+.rewardPortrait:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:repeating-conic-gradient(from 10deg at 50% 36%,#ffffff55 0deg 11deg,transparent 11deg 27deg);
+  mask-image:linear-gradient(black,transparent 76%);
+}
+.rewardPose {position:relative;width:100%;height:214px}
+.rewardPose #liveArt {inset:-6% -5% auto;width:110%;height:110%}
+.rewardStill {height:100%;width:100%;object-fit:contain}
+.rewardPortrait strong {font:700 21px/1.15 Space;letter-spacing:-.04em;text-align:center}
+.rewardPortrait span {font-size:14px;color:var(--c);font-weight:700}
+.rewardControls button {font-size:13px;text-decoration:underline;min-height:36px}
+.rewardBreakdown,.rewardRow {display:grid;gap:8px}
+#sheet .rewardBreakdown p {margin:0 0 6px;font-size:15px;line-height:1.4}
+#sheet .rewardBreakdown p b {color:var(--gx-ember);font:700 23px Space}
+.rewardRow>button:first-child {
+  display:grid;
+  grid-template-columns:48px 1fr auto;
+  align-items:center;
+  text-align:left;
+  padding:8px;
+  gap:8px;
+  font-weight:650;
+  font-size:14px;
+  border-radius:12px;
+  border:1.5px solid var(--gx-line);
+}
+.rewardRow>button:first-child:is(:hover,[aria-pressed=true]){
+  background:var(--wash);border-color:var(--c);
+}
+.rewardRow img,.rewardMedals img {width:48px}
+.rewardRow b,.rewardForm {color:var(--c)}
+.rewardReveal small {display:block;color:var(--gx-muted);font-size:13px;margin-top:2px;font-weight:500}
+.rewardForm {background:var(--tone);font-size:14px;min-height:42px;font-weight:700;border-radius:10px}
+.rewardForm svg {margin:0 4px}
+.rewardMedals {border-block:1px solid var(--gx-line);padding:12px 0;margin-top:16px;flex-wrap:wrap}
+.rewardMedals button {text-align:left;gap:7px;font:700 15px Space;border-radius:10px;padding:4px}
+.rewardMedals button:hover {background:var(--gx-canvas)}
+.rewardActions {flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+#sheet .rewardActions button {margin:0;min-height:44px;width:auto;white-space:nowrap}
+@media(max-width:720px) {
+  #dash .rewardStrip {flex-wrap:wrap;padding:14px}
+  .rewardPreview {display:none}
+  .rewardStrip>img {width:54px}
+  #dash .rewardStrip h2 {font-size:19px}
+  #dash .rewardStrip button {width:100%;justify-content:center}
+  #sheet:has(.rewardReveal){padding:20px 16px}
+  #sheet:has(.rewardReveal) h2 {font-size:26px}
+  .rewardLayout {grid-template-columns:1fr;gap:15px}
+  .rewardPose {height:155px}
+  .rewardPortrait {gap:2px;padding-bottom:6px}
+  .rewardPortrait strong {font-size:18px}
+  .rewardRow>button:first-child {grid-template-columns:38px 1fr auto;font-size:13px}
+  .rewardRow img,.rewardMedals img {width:38px}
+  .rewardActions {gap:6px}
+  #sheet .rewardActions .cta {min-width:36%}
+}
+.ledgerLane {display:grid;gap:6px;font-size:15px;padding:10px 14px;border-left:3px solid var(--gx-flame);background:#ff90150c}
