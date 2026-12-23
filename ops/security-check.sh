@@ -15,6 +15,7 @@ if (( status != 0 )); then
   # Print only the location and rule. Never upload reports or show matched content.
   jq -c '.[] | {Fingerprint}' "$dir/results.json"
 fi
+"$dir/gitleaks" dir --redact=100 --no-banner .
 docker run --rm -v "$PWD:/src:ro" -w /src node:24-bookworm-slim sh -ec '
   npm install -g --ignore-scripts pnpm@10.34.10
   pnpm audit --audit-level high

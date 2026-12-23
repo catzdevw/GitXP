@@ -77,7 +77,7 @@ Host: gitxp.example
 Origin: https://gitxp.example
 Cookie: __Host-gitxp=EXAMPLE_ONLY
 X-CSRF-Token: EXAMPLE_ONLY
-Idempotency-Key: 45528270-3633-43f3-a9d6-7399b8a1ebdd
+Idempotency-Key: <fresh UUID for this operation>
 ```
 
 The response is 202 with a Sync document and a Location header. Poll that owner-only URL at the suggested interval. Start near two seconds, back off to 30 seconds with jitter and honor longer provider delays. Pause polling in hidden tabs. A null pollAfterSeconds ends polling. The initial history proposal is 90 local dates including today. Only complete, closed dates settle.
