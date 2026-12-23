@@ -18,7 +18,7 @@ These templates create **paid** resources in Singapore. Review the plans and bac
 
 ## 2. Bootstrap the fresh database once
 
-Database Blueprints start with `ipAllowList: []`. In Render's database access controls allow only the migration runner's fixed outgoing address and temporarily your operator address, using single-host CIDRs. Recheck these rules after any Blueprint sync. Save the external fully qualified hostname for migrations and the **short internal hostname** for the services.
+Database Blueprints start with `ipAllowList: []`. In Render's database access controls allow only the migration runner and runtime services’ approved egress addresses, plus temporary operator access. Recheck these rules after any Blueprint sync. Use the external fully qualified hostname for both migrations and services. Review egress and network costs before adopting this paid setup.
 
 Generate four distinct random passwords with at least 32 characters in a password manager. In a private terminal inject `API_DB_PASSWORD`, `AUTH_DB_PASSWORD`, `WORKER_DB_PASSWORD` and `MIGRATION_DB_PASSWORD` from the manager into the process environment. Use PostgreSQL 17's `psql` with system root certificates or a trusted CA bundle. In PowerShell, replace the two bracketed values and enter the Render owner password when prompted.
 
@@ -58,11 +58,11 @@ For the first run only the migration secrets and bootstrap flag are needed. In A
 
 | Service | Inputs |
 | --- | --- |
-| Web | `DB_HOST` (short `dpg-…` hostname), `API_DB_PASSWORD`, `AUTH_DB_PASSWORD`, `GITXP_ORIGIN`, `GITHUB_APP_SLUG`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` |
+| Web | `DB_HOST` (external `dpg-….render.com` hostname), `API_DB_PASSWORD`, `AUTH_DB_PASSWORD`, `GITXP_ORIGIN`, `GITHUB_APP_SLUG`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` |
 | Web, shared by reference with worker | `GITXP_TOKEN_KEY`, a new stable 32-byte key encoded as 64 hexadecimal characters |
-| Worker only | `WORKER_DB_PASSWORD`. The Blueprint references the web service's internal DB host and token key. |
+| Worker only | `WORKER_DB_PASSWORD`. The Blueprint references the web service's external DB host and token key. |
 
-Both services must share a private network with their own database. The private TLS setting encrypts traffic but accepts Render's self-signed certificate on the internal hostname. Only use it on that trusted network. External migration connections require full certificate and hostname verification. Keep the token key backed up securely and stable for existing encrypted tokens. Never supply a database owner URI or migration password to a runtime service.
+Both services and migrations require a trusted TLS certificate for the full hostname. Before switching an existing paid service, update its DB host and outbound allowlist together. Never disable verification. Keep the token key backed up securely and stable for existing encrypted tokens. Never supply a database owner URI or migration password to a runtime service.
 
 Fill in the remaining deployment secrets and variables in GitHub. **Delete `GITXP_BOOTSTRAP`** and rerun the staging workflow. Confirm the release summary and health checks before moving on.
 

@@ -88,6 +88,19 @@ try {
   await read(a.token, 401);
   await read(randomUUID(), 401);
   await read(b.token, 200);
+  // In this isolated instance the OAuth budget is unused. No provider call is made.
+  const attempt = () => fetch(`${url}/api/v1/auth/github/start?intent=invalid`);
+  for (let index = 0; index < 60; index++) {
+    const response = await attempt();
+    assert.equal(response.status, 400);
+    await response.body?.cancel();
+  }
+  const limited = await attempt();
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get("cache-control"), "no-store");
+  assert.match(limited.headers.get("retry-after"), /^(?:[1-9]|[1-5][0-9]|60)$/);
+  assert.equal((await limited.json()).code, "rate_limited");
+  await read(b.token, 200);
   console.log("Passed static serving, health, owner isolation, progression and revocation");
 } finally {
   sql(`BEGIN; SET LOCAL ROLE gxp_owner;
