@@ -174,6 +174,8 @@ def connected(browser, base, width):
     ids = ["frontend-mage", "backend-knight", "database-golem", "devops-ranger",
            "testing-alchemist", "security-sentinel", "documentation-bard"]
     done = False
+    selection = {"repoIds": [], "scoringZone": None, "historyFloor": None, "revision": "0"}
+    repos = []
     job = {"id": "import", "phase": "delayed", "pollAfterSeconds": 1,
            "blocker": "github_rate_limited" if width < 600 else "github_unavailable",
            "coverage": {"gaps": [{"source": "pr", "fromDate": "2026-09-24", "toDate": "2026-12-22"}]}}
@@ -189,7 +191,16 @@ def connected(browser, base, width):
                     "rewards": {"first-blood": "2026-12-21"}}
         lane = {"day": "2026-12-21", "lane": "ship", "amount": 20,
                 "allocation": [20, 0, 0, 0, 0, 0, 0, 0], "sources": [{"kind": "pr", "id": "a"}]}
+        if path == "me/sources" and request.method == "PUT":
+            assert request.headers["x-csrf-token"] == "fixture" and request.headers["idempotency-key"]
+            body = request.post_data_json
+            assert body["expectedRevision"] == selection["revision"]
+            assert body["scoringZone"] == "Asia/Manila"
+            assert body["repoIds"] == (["1"] if repos else [])
+            selection.update(repoIds=body["repoIds"], scoringZone=body["scoringZone"],
+                             historyFloor="2026-09-24", revision=str(int(selection["revision"]) + 1))
         if path == "syncs":
+            assert selection["repoIds"]
             assert request.method == "POST" and request.headers["x-csrf-token"] == "fixture"
             assert request.headers["idempotency-key"]
         if path == "syncs/import":
@@ -197,8 +208,11 @@ def connected(browser, base, width):
             done = True
         payload = {
             "session": {"handle": "player", "csrfToken": "fixture",
-                        "expiresAt": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)).isoformat(), "onboardingRequired": False},
-            "me/sources": {"repoIds": ["1"], "scoringZone": "Asia/Manila", "historyFloor": "2026-09-24"},
+                        "expiresAt": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)).isoformat(), "onboardingRequired": selection["scoringZone"] is None},
+            "me/sources": selection,
+            "sources?limit=100": {"items": repos, "nextCursor": None,
+                                  "access": "ready" if repos else "installation_required",
+                                  "installationUrl": "https://github.com/apps/gitxp-test/installations/new"},
             "me/overview": {"settled": snapshot if done else None, "lastSync": job if done else None,
                             "today": {"day": "2026-12-22", "lanes": [lane]} if done else None},
             "me/characters": rows, "syncs": job, "syncs/import": job,
@@ -207,6 +221,36 @@ def connected(browser, base, width):
         route.fulfill(json=payload[path])
 
     page.route("**/api/**", respond)
+    def button(name):
+        return page.get_by_role("button", name=name, exact=True)
+
+    page.goto(base + "#setup")
+    page.locator("#tz").select_option("Asia/Manila")
+    button("Continue").click()
+    expect(page.get_by_text("No repositories available")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    button("Skip for now").click()
+    expect(page.get_by_text("No repositories selected", exact=True)).to_be_visible()
+    expect(page.get_by_text("Disable every repository")).to_have_count(0)
+    button("Back").click()
+    assert selection["revision"] == "0"
+    button("Skip for now").click()
+    button("Finish setup").click()
+    expect(page.get_by_text("No settled XP yet", exact=True)).to_be_visible()
+    page.reload()
+    expect(button("Select repositories")).to_be_visible()
+    expect(button("Sync GitHub")).to_have_count(0)
+    assert selection["revision"] == "1" and selection["repoIds"] == []
+    button("Select repositories").click()
+    expect(page.get_by_text("No repositories available")).to_be_visible()
+    expect(button("Skip for now")).to_have_count(0)
+    repos.append({"repoId": "1", "name": "player/first", "visibility": "public"})
+    button("Check again").click()
+    page.get_by_text("player/first").click()
+    button("Review setup").click()
+    button("Save selection").click()
+    expect(button("Manage repositories")).to_be_visible()
+    assert selection["revision"] == "2" and selection["repoIds"] == ["1"]
     page.goto(base + "#dashboard")
     page.get_by_role("button", name="Sync GitHub").click()
     expect(page.get_by_text("Incomplete pull request history", exact=False)).to_be_visible()

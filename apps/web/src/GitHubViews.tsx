@@ -81,6 +81,9 @@ export function GitHubSetup({ live }: { live: Live }) {
   const visible = list.filter((r) => r.name.toLowerCase().includes(query.trim().toLowerCase()));
   const chosen = list.filter((r) => selected.includes(r.repoId));
   const loaded = ["ready", "limited", "installation_required"].includes(status);
+  const skip = !editing && selected.length === 0;
+  const removingAll = editing && selected.length === 0 && live.selection.repoIds.length > 0;
+  const canReview = loaded && (skip || removingAll || selected.length > 0);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     if (step >= 0) heading.current?.focus();
@@ -150,7 +153,7 @@ export function GitHubSetup({ live }: { live: Live }) {
                 </>
               ) : (
                 <>
-                  Review <span>access.</span>
+                  Review <span>{skip ? "setup." : "access."}</span>
                 </>
               )}
             </h1>
@@ -214,7 +217,9 @@ export function GitHubSetup({ live }: { live: Live }) {
                     <div className="emptyList">
                       <strong>{list.length ? "No matches" : "No repositories available"}</strong>
                       {!list.length &&
-                        "Install the GitHub App or ask your organization owner to approve access."}
+                        (editing
+                          ? "Install the GitHub App or ask your organization owner to approve access."
+                          : "You can skip this step and add a repository from your dashboard later.")}
                     </div>
                   ) : (
                     visible.map((r) => (
@@ -263,15 +268,22 @@ export function GitHubSetup({ live }: { live: Live }) {
             {step === 2 && (
               <>
                 <p className="intro">
-                  Save your selection, then choose Sync GitHub to import your first 90 calendar
-                  days, including today.
+                  {skip
+                    ? "Meet your party at Level 1. Add a repository and sync when you’re ready to earn XP."
+                    : removingAll
+                      ? "Saving will stop tracking contributions from all your repositories."
+                      : "Save your selection, then choose Sync GitHub to import your contribution history."}
                 </p>
                 <div className="fact">
                   <Icon name="repo" />
                   <div>
-                    <strong>{chosen.length} selected</strong>
+                    <strong>
+                      {skip ? "No repositories selected" : `${chosen.length} selected`}
+                    </strong>
                     <small>
-                      {chosen.map((r) => r.name).join(", ") || "Disable every repository"}
+                      {skip
+                        ? "Add one later from your dashboard."
+                        : chosen.map((r) => r.name).join(", ") || "Disable every repository"}
                     </small>
                   </div>
                 </div>
@@ -279,7 +291,11 @@ export function GitHubSetup({ live }: { live: Live }) {
                   <Icon name="globe" />
                   <div>
                     <strong>{zone}</strong>
-                    <small>Scoring time zone</small>
+                    <small>
+                      {editing
+                        ? "Scoring time zone"
+                        : "Scoring time zone · Locks when you finish setup"}
+                    </small>
                   </div>
                 </div>
                 {failure && (
@@ -288,7 +304,7 @@ export function GitHubSetup({ live }: { live: Live }) {
                       ? "Selection changed in another session."
                       : failure === "repository_access_changed"
                         ? "GitHub permissions changed."
-                        : "Couldn’t save the selection."}{" "}
+                        : "Couldn’t save your setup."}{" "}
                     <button type="button" className="subtle" onClick={() => location.reload()}>
                       Reload access
                     </button>
@@ -311,10 +327,16 @@ export function GitHubSetup({ live }: { live: Live }) {
               <button
                 type="button"
                 className="cta"
-                disabled={busy || (step === 1 && (!loaded || (!editing && !selected.length)))}
+                disabled={busy || (step === 1 && !canReview)}
                 onClick={() => (step === 2 ? save() : move(step + 1))}
               >
-                {busy ? "Saving…" : ["Continue", "Review setup", "Save selection"][step]}
+                {busy
+                  ? "Saving…"
+                  : [
+                      "Continue",
+                      skip ? "Skip for now" : "Review setup",
+                      skip ? "Finish setup" : "Save selection",
+                    ][step]}
                 <Icon name="right" />
               </button>
             </div>
@@ -490,7 +512,8 @@ export function ConnectedDashboard({ live }: { live: Live }) {
             <span className="big">{live.selection.repoIds.length} selected</span>
           </span>
           <span className="dLink">
-            Review access <Icon name="right" />
+            {live.selection.repoIds.length ? "Review access" : "Add repositories"}{" "}
+            <Icon name="right" />
           </span>
         </button>
       </div>

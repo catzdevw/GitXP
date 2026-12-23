@@ -8,7 +8,8 @@ The web app uses GitHub App user authorization. The GitHub connector used to wor
 2. [Register a GitHub App](https://github.com/settings/apps/new) under your account or organization. Use a separate registration for development. Pick one row below and register the callback exactly. Keep user token expiration enabled. Disable webhooks for this phase and leave the installation setup URL empty. For Phase 13, keep Metadata and grant read-only Contents, Pull requests and Issues. See [sync setup](contribution-sync.md) for existing installations. Leave other permissions disabled.
 3. Generate a client secret and store it privately in the server environment. Use the **client ID**, and the slug from the app's public URL. No private key or personal access token is needed for user authorization.
 4. Add the four settings shown below to `.env`, replacing the placeholders. Restart the API after changing settings. Follow the [workspace startup instructions](../README.md). On an existing database run the migration service before launching the new API.
-5. Use the same browser origin throughout. Choose **Sign up with GitHub**, authorize, select a scoring time zone and install the app on one test repository. Return to GitXP and choose **Check again**. An organization owner may need to approve installation. Review the repositories and choose **Save selection**. Verify that reloading retains your GitHub handle and selected scope.
+5. Use the same browser origin throughout. Choose **Sign up with GitHub**, authorize, then select a scoring time zone. To start without a repository, choose **Skip for now → Finish setup**. This locks the scoring time zone and opens your Level 1 dashboard. Reload to verify setup stays complete. You can choose **Add repositories** on the dashboard later.
+6. To track contributions, install the app on one test repository. Return to GitXP and choose **Check again**. An organization owner may need to approve installation. Review the repositories and choose **Save selection**. Verify that reloading retains your GitHub handle and selected scope.
 
 | Mode | GITXP_ORIGIN | GitHub user authorization callback |
 | --- | --- | --- |
@@ -39,7 +40,7 @@ All paths below use the same origin under `/api/v1`. Responses use `Cache-Contro
 | GET /me | Returns GitHub ID as decimal text, handle, time zones and connection state. |
 | GET /sources | Lists user-accessible GitHub App installations and their accessible repositories. Supports `limit` from 1 to 100 and an opaque `cursor`. |
 | GET /me/sources | Returns selected repository IDs, locked scoring zone, history floor and revision. |
-| PUT /me/sources | Rechecks GitHub grants and replaces the selection. Supply a UUID `Idempotency-Key`, JSON `repoIds`, `expectedRevision` and optional `scoringZone`. Empty IDs disable all sources. |
+| PUT /me/sources | Rechecks GitHub grants and replaces the selection. Supply a UUID `Idempotency-Key`, JSON `repoIds`, `expectedRevision` and optional `scoringZone`. An empty list completes initial setup without an installation or disables all previously selected sources. Sync requires at least one selected repository. |
 | GET /me/overview | Reads the active published snapshot under the session's row policies. No snapshot yields a null settled value. |
 | GET /me/characters | Reads all seven characters, skill XP, equipment and permanent unlocks. |
 | POST /session/logout | Revokes the current session and clears the cookie. |

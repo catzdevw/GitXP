@@ -24,6 +24,7 @@ let githubId = subject,
   login = "first",
   challenge = "",
   refreshes = 0,
+  installed = true,
   granted = true;
 let removed = false,
   testDate;
@@ -57,8 +58,8 @@ const github = async (url, init) => {
   if (u.pathname === "/user") return Response.json({ id: githubId, login });
   if (u.pathname === "/user/installations")
     return Response.json({
-      total_count: 1,
-      installations: [{ id: subject, account: { id: subject } }],
+      total_count: installed ? 1 : 0,
+      installations: installed ? [{ id: subject, account: { id: subject } }] : [],
     });
   const root = `/repos/owner/repo-${subject}`;
   if (u.pathname === root) return Response.json({ id: subject, default_branch: "main" });
@@ -396,6 +397,34 @@ try {
   }
   await request("session/logout", 204, third, "POST");
   await request("session", 401, third);
+
+  githubId = subject + 300;
+  installed = false;
+  const newbie = await signin();
+  assert.equal((await (await request("session", 200, newbie)).json()).onboardingRequired, true);
+  const empty = await (await request("sources", 200, newbie)).json();
+  assert.equal(empty.access, "installation_required");
+  assert.deepEqual(empty.items, []);
+  const skipKey = { ...newbie, "Idempotency-Key": randomUUID() };
+  const skip = { ...select, repoIds: [] };
+  const skipped = await (await request("me/sources", 200, skipKey, "PUT", skip)).json();
+  assert.deepEqual(skipped.repoIds, []);
+  assert.equal(skipped.scoringZone, select.scoringZone);
+  assert.deepEqual(await (await request("me/sources", 200, skipKey, "PUT", skip)).json(), skipped);
+  await request("session/logout", 204, newbie, "POST");
+  const returning = await signin();
+  assert.equal((await (await request("session", 200, returning)).json()).onboardingRequired, false);
+  assert.deepEqual(await (await request("me/sources", 200, returning)).json(), skipped);
+  await request("syncs", 409, { ...returning, "Idempotency-Key": randomUUID() }, "POST");
+  const add = { ...select, expectedRevision: skipped.revision };
+  const addKey = { ...returning, "Idempotency-Key": randomUUID() };
+  await request("me/sources", 403, addKey, "PUT", add);
+  installed = true;
+  const added = await (await request("me/sources", 200, addKey, "PUT", add)).json();
+  assert.deepEqual(added.repoIds, select.repoIds);
+  assert.equal(added.scoringZone, skipped.scoringZone);
+  await request("session/logout", 204, returning, "POST");
+  console.log("Verified optional onboarding, sign-in persistence and later repository access.");
   console.log(
     "GitHub authorization, session rotation, repository grants, refresh and revocation passed.",
   );
