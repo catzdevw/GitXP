@@ -137,11 +137,14 @@ async function begin(previous = "") {
     headers: { cookie: [cookie(first, "__Host-gitxp-oauth"), previous].filter(Boolean).join("; ") },
   };
 }
-async function signin(previous = "") {
+async function signin(previous = "", checkInvalidCallbacks = false) {
   const { path, headers } = await begin(previous);
-  await request(`${path}&code=example`, 401);
-  await request(`${path}&code=example`, 400, { cookie: `__Host-gitxp-oauth=${"a".repeat(43)}` });
-  await request(`${path}&code=example&error=x`, 400, headers);
+  // Exercise invalid callbacks once per intent to stay within the real sign-in rate limit.
+  if (checkInvalidCallbacks) {
+    await request(`${path}&code=example`, 401);
+    await request(`${path}&code=example`, 400, { cookie: `__Host-gitxp-oauth=${"a".repeat(43)}` });
+    await request(`${path}&code=example&error=x`, 400, headers);
+  }
   const result = await request(`${path}&code=example`, 303, headers);
   await request(`${path}&code=example`, 400, headers);
   const value = cookie(result, "__Host-gitxp");
@@ -163,7 +166,7 @@ try {
   const denied = await begin();
   const denial = await request(`${denied.path}&error=access_denied`, 303, denied.headers);
   assert.equal(denial.headers.get("location"), "/#auth-denied");
-  const first = await signin();
+  const first = await signin("", true);
   assert.equal((await (await request("me/overview", 200, first)).json()).settled, null);
   await request("me/disconnect", 400, first, "POST", { confirm: "NO" });
   await request("me/sources", 400, first, "PUT", { repoIds: [], expectedRevision: "0" });
@@ -301,7 +304,7 @@ try {
   await request(`${mismatch.path}&code=example`, 403, mismatch.headers);
   githubId = subject;
   login = "renamed";
-  const second = await signin(first.cookie);
+  const second = await signin(first.cookie, true);
   assert.notEqual(first.cookie, second.cookie);
   await request("session", 401, first);
   assert.deepEqual(await (await request("me/sources", 200, second)).json(), saved);
