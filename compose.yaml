@@ -70,6 +70,7 @@ services:
         condition: service_completed_successfully
     environment:
       DB_HOST: db
+      GITXP_TOKEN_KEY: ${GITXP_TOKEN_KEY:?Run node scripts/setup.mjs}
       WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Run node scripts/setup.mjs}
     healthcheck:
       test: ["CMD", "node", "apps/worker/dist/health.js"]

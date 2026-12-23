@@ -171,7 +171,16 @@ export function summarize(rows: EventRow[]) {
           }
         }
       }
-      return { id: i, title, description, day, target, value, unit };
+      return {
+        id: i,
+        title,
+        description,
+        day,
+        target,
+        value,
+        unit,
+        earnedOn: day === null ? null : dateFor(day),
+      };
     })
     .sort((a, b) => (a.day ?? 1000) - (b.day ?? 1000));
   const earned = badges.filter((b) => b.day !== null);

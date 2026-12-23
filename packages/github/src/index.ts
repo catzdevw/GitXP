@@ -11,6 +11,7 @@ export class Failure extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
+    readonly retrySeconds = 0,
   ) {
     super(code);
   }
@@ -113,23 +114,9 @@ export type Grant = {
   visibility: string;
   branch: string | null;
 };
-export class GitHub {
-  constructor(
-    readonly settings: Settings,
-    private readonly send: typeof fetch = fetch,
-  ) {}
-  authorize(state: string, verifier: string) {
-    const { client, callback } = this.settings;
-    const query = new URLSearchParams({
-      client_id: client,
-      redirect_uri: callback,
-      state,
-      code_challenge: digest(verifier).toString("base64url"),
-      code_challenge_method: "S256",
-    });
-    return `https://github.com/login/oauth/authorize?${query}`;
-  }
-  private async request(url: string, init: RequestInit) {
+export class GithubReader {
+  constructor(protected readonly send: typeof fetch = fetch) {}
+  protected async response(url: string, init: RequestInit) {
     let response: Response;
     try {
       response = await this.send(url, {
@@ -137,66 +124,51 @@ export class GitHub {
         redirect: "error",
         signal: AbortSignal.timeout(7000),
       });
-    } catch {
+    } catch (error) {
+      if (error instanceof Failure) throw error;
       return unavailable();
     }
     if (response.status === 401) return reconnect();
     if (
       response.status === 429 ||
-      (response.status === 403 && response.headers.get("x-ratelimit-remaining") === "0")
-    )
-      throw new Failure(429, "github_rate_limited");
+      (response.status === 403 &&
+        (response.headers.get("x-ratelimit-remaining") === "0" ||
+          response.headers.has("retry-after")))
+    ) {
+      const reset =
+        Number(response.headers.get("x-ratelimit-reset")) - Math.floor(Date.now() / 1000);
+      const wait = Number(response.headers.get("retry-after"));
+      throw new Failure(
+        429,
+        "github_rate_limited",
+        Math.max(60, Number.isFinite(reset) ? reset : 0, Number.isFinite(wait) ? wait : 0),
+      );
+    }
     if (response.status === 403 || response.status === 404)
       throw new Failure(403, "repository_access_changed");
     if (!response.ok) return unavailable();
+    return response;
+  }
+  protected async request(url: string, init: RequestInit) {
+    const response = await this.response(url, init);
     try {
       return object(await response.json());
     } catch {
       return unavailable();
     }
   }
-  async exchange(input: { code: string; verifier: string } | { refresh: string }) {
-    const { client, secret, callback } = this.settings;
-    const data = await this.request("https://github.com/login/oauth/access_token", {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: new URLSearchParams({
-        client_id: client,
-        client_secret: secret,
-        ...("code" in input
-          ? { code: input.code, redirect_uri: callback, code_verifier: input.verifier }
-          : { grant_type: "refresh_token", refresh_token: input.refresh }),
-      }),
-    });
-    if (data.error) throw new Failure(403, "authorization_failed");
-    const ttl = data.expires_in,
-      until = data.refresh_token_expires_in;
-    if (
-      typeof ttl !== "number" ||
-      typeof until !== "number" ||
-      !Number.isSafeInteger(ttl) ||
-      !Number.isSafeInteger(until) ||
-      ttl <= 0 ||
-      until < ttl ||
-      until > 366 * 86400 ||
-      String(data.token_type).toLowerCase() !== "bearer"
-    )
-      return unavailable();
+  protected headers(access: string) {
     return {
-      tokens: { access: field(data.access_token), refresh: field(data.refresh_token) },
-      expires: new Date(Date.now() + ttl * 1000),
-      refreshUntil: new Date(Date.now() + until * 1000),
-    };
-  }
-  private get(access: string, path: string) {
-    return this.request(`https://api.github.com${path}`, {
       headers: {
         Accept: "application/vnd.github+json",
         Authorization: `Bearer ${access}`,
         "X-GitHub-Api-Version": "2026-03-10",
         "User-Agent": "GitXP",
       },
-    });
+    };
+  }
+  private get(access: string, path: string) {
+    return this.request(`https://api.github.com${path}`, this.headers(access));
   }
   async user(access: string) {
     const data = await this.get(access, "/user");
@@ -261,6 +233,59 @@ export class GitHub {
         : !active || limited
           ? "limited"
           : "ready",
+    };
+  }
+}
+
+export class GitHub extends GithubReader {
+  constructor(
+    readonly settings: Settings,
+    send: typeof fetch = fetch,
+  ) {
+    super(send);
+  }
+  authorize(state: string, verifier: string) {
+    const { client, callback } = this.settings;
+    const query = new URLSearchParams({
+      client_id: client,
+      redirect_uri: callback,
+      state,
+      code_challenge: digest(verifier).toString("base64url"),
+      code_challenge_method: "S256",
+    });
+    return `https://github.com/login/oauth/authorize?${query}`;
+  }
+  async exchange(input: { code: string; verifier: string } | { refresh: string }) {
+    const { client, secret, callback } = this.settings;
+    const data = await this.request("https://github.com/login/oauth/access_token", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams({
+        client_id: client,
+        client_secret: secret,
+        ...("code" in input
+          ? { code: input.code, redirect_uri: callback, code_verifier: input.verifier }
+          : { grant_type: "refresh_token", refresh_token: input.refresh }),
+      }),
+    });
+    if (data.error) throw new Failure(403, "authorization_failed");
+    const ttl = data.expires_in,
+      until = data.refresh_token_expires_in;
+    if (
+      typeof ttl !== "number" ||
+      typeof until !== "number" ||
+      !Number.isSafeInteger(ttl) ||
+      !Number.isSafeInteger(until) ||
+      ttl <= 0 ||
+      until < ttl ||
+      until > 366 * 86400 ||
+      String(data.token_type).toLowerCase() !== "bearer"
+    )
+      return unavailable();
+    return {
+      tokens: { access: field(data.access_token), refresh: field(data.refresh_token) },
+      expires: new Date(Date.now() + ttl * 1000),
+      refreshUntil: new Date(Date.now() + until * 1000),
     };
   }
 }

@@ -1,5 +1,6 @@
 """Optional Chromium smoke test. Run after building apps/web with Python Playwright installed."""
 import os
+import datetime
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -166,6 +167,64 @@ def exercise(browser, base, width):
     page.close()
 
 
+def connected(browser, base, width):
+    page = browser.new_page(viewport={"width": width, "height": 900})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    ids = ["frontend-mage", "backend-knight", "database-golem", "devops-ranger",
+           "testing-alchemist", "security-sentinel", "documentation-bard"]
+    done = False
+    job = {"id": "import", "phase": "delayed", "pollAfterSeconds": 1,
+           "blocker": "github_rate_limited" if width < 600 else "github_unavailable",
+           "coverage": {"gaps": [{"source": "pr", "fromDate": "2026-09-24", "toDate": "2026-12-22"}]}}
+
+    def respond(route):
+        nonlocal done
+        request = route.request
+        path = request.url.split("/api/v1/")[-1]
+        rows = [{"classId": name, "skill": name.split("-")[0], "progress": {"xp": 20 if done and not i else 0},
+                 "unlocked": ["initiate"], "equipped": "initiate"} for i, name in enumerate(ids)]
+        snapshot = {"player": {"xp": 20}, "allocation": {"general": 0}, "currentStreak": 1,
+                    "bestStreak": 1, "throughDate": "2026-12-21", "characters": rows,
+                    "rewards": {"first-blood": "2026-12-21"}}
+        lane = {"day": "2026-12-21", "lane": "ship", "amount": 20,
+                "allocation": [20, 0, 0, 0, 0, 0, 0, 0], "sources": [{"kind": "pr", "id": "a"}]}
+        if path == "syncs":
+            assert request.method == "POST" and request.headers["x-csrf-token"] == "fixture"
+            assert request.headers["idempotency-key"]
+        if path == "syncs/import":
+            job.update(phase="complete", pollAfterSeconds=None, blocker=None, coverage={"gaps": []})
+            done = True
+        payload = {
+            "session": {"handle": "player", "csrfToken": "fixture",
+                        "expiresAt": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)).isoformat(), "onboardingRequired": False},
+            "me/sources": {"repoIds": ["1"], "scoringZone": "Asia/Manila", "historyFloor": "2026-09-24"},
+            "me/overview": {"settled": snapshot if done else None, "lastSync": job if done else None,
+                            "today": {"day": "2026-12-22", "lanes": [lane]} if done else None},
+            "me/characters": rows, "syncs": job, "syncs/import": job,
+            "me/activity": {"items": [lane], "nextCursor": None}
+        }
+        route.fulfill(json=payload[path])
+
+    page.route("**/api/**", respond)
+    page.goto(base + "#dashboard")
+    page.get_by_role("button", name="Sync GitHub").click()
+    expect(page.get_by_text("Incomplete pull request history", exact=False)).to_be_visible()
+    expect(page.get_by_text("request limit" if width < 600 else "couldn’t finish reading", exact=False)).to_be_visible()
+    expect(page.get_by_text("Today · provisional")).to_be_visible()
+    expect(page.get_by_text("Incomplete pull request history", exact=False)).to_have_count(0)
+    expect(page.get_by_text("20 XP total", exact=True)).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.get_by_role("button", name="View activity").click()
+    expect(page.get_by_text("XP history")).to_be_visible()
+    page.get_by_text("1 verified source").click()
+    expect(page.get_by_text("Pull request 1")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not errors, errors
+    page.close()
+
+
+
 if __name__ == "__main__":
     dist = Path(__file__).resolve().parents[1] / "apps/web/dist"
     assert (dist / "index.html").exists(), "Build apps/web first"
@@ -174,6 +233,7 @@ if __name__ == "__main__":
         threading.Thread(target=server.serve_forever, daemon=True).start()
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM"))
         for width in (1440, 390):
+            connected(browser, f"http://127.0.0.1:{server.server_port}/", width)
             exercise(browser, f"http://127.0.0.1:{server.server_port}/", width)
         browser.close()
         server.shutdown()

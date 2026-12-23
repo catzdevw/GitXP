@@ -12,7 +12,7 @@ import {
   same,
   seal,
   type Tokens,
-} from "./github.js";
+} from "@gitxp/github";
 
 type Attempt = { verifier: string; subject?: string; previous?: string; reauth: boolean };
 type Owner = {
@@ -174,6 +174,41 @@ export class Identity {
       )
         return expired();
     });
+  }
+  async sync(token: string, id: string, start = false) {
+    if (start) await this.credentials(await this.owner(token));
+    return this.db.transaction(async (c) => {
+      if (start) {
+        const queued = await c.query("SELECT start_sync($1) AS id", [id]).catch((e) => {
+          if (e.code === "P0001") throw new Failure(429, "rate_limited");
+          throw e;
+        });
+        id = queued.rows[0].id;
+        if (!id) throw new Failure(409, "selection_required");
+      }
+      const result = (await c.query("SELECT sync_view($1) AS data", [id])).rows[0].data;
+      if (!result) throw new Failure(404, "sync_not_found");
+      return result;
+    }, token);
+  }
+  async activity(token: string, before: string) {
+    await this.owner(token);
+    return this.db.transaction(
+      async (c) => (await c.query("SELECT activity_page($1) AS data", [before])).rows[0].data,
+      token,
+    );
+  }
+  async proof(token: string, id: string) {
+    const grants = await this.grants(token);
+    const record = await this.db.transaction(
+      async (c) => (await c.query("SELECT * FROM source_ref($1)", [id])).rows[0],
+      token,
+    );
+    const repo = grants.rows.find((g) => g.repo_id === record?.repo);
+    if (!record || !repo || !/^[-\w.]+\/[-\w.]+$/.test(repo.name))
+      throw new Failure(404, "source_unavailable");
+    const type = record.kind === "direct" ? "commit" : record.kind === "report" ? "issues" : "pull";
+    return { url: `https://github.com/${repo.name}/${type}/${record.object_ref}` };
   }
   async selection(token: string) {
     return this.db.transaction(async (c) => {

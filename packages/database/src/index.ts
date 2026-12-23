@@ -47,7 +47,11 @@ export function connect(service: "api" | "worker") {
             throughDate: snapshots.throughDate,
             publishedAt: sql<string>`to_char(${snapshots.publishedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`,
             ruleset: snapshots.ruleset,
-            currentStreak: snapshots.currentStreak,
+            currentStreak: sql<number>`case when gitxp.snapshot.last_active=gitxp.snapshot.through_day then ${snapshots.currentStreak} else 0 end`,
+            lastSync: sql<unknown>`gitxp.sync_view(null)`,
+            rewards: sql<unknown>`coalesce((select jsonb_object_agg(badge_id,earned_on) from gitxp.badge_grant where player_id=${players.playerId}),'{}'::jsonb)`,
+            stats: sql<unknown>`(select summary - 'preview' from gitxp.job where player_id=${players.playerId} and kind='sync' and state='done' order by finished_at desc limit 1)`,
+            today: sql<unknown>`(select jsonb_build_object('day',summary->>'today','lanes',summary->'preview') from gitxp.job where player_id=${players.playerId} and kind='sync' and state='done' and access_epoch=gitxp.player.access_epoch and summary->>'today'=(now() at time zone ${players.scoringZone})::date::text order by finished_at desc limit 1)`,
             bestStreak: snapshots.bestStreak,
           })
           .from(players)
@@ -106,6 +110,8 @@ export function connect(service: "api" | "worker") {
             ? null
             : {
                 version: String(version),
+                rewards: owner.rewards,
+                stats: owner.stats,
                 throughDate,
                 ruleset,
                 publishedAt,
@@ -120,7 +126,13 @@ export function connect(service: "api" | "worker") {
               };
         return {
           characters,
-          overview: { scoringZone, settled, today: null, lastSync: null, latestChange: null },
+          overview: {
+            scoringZone,
+            settled,
+            today: owner.today,
+            lastSync: owner.lastSync,
+            latestChange: null,
+          },
         };
       },
       { isolationLevel: "repeatable read", accessMode: "read only" },
@@ -134,3 +146,4 @@ export function connect(service: "api" | "worker") {
   };
 }
 export { connectIdentity } from "./identity.js";
+export { queue, type Task } from "./jobs.js";

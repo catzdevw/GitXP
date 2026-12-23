@@ -39,7 +39,10 @@ jobs:
       - name: Test the API with isolated sessions
         run: GITXP_TEST_MODE=compose node tests/integration.mjs
       - name: Exercise GitHub App authorization against disposable PostgreSQL
-        run: docker compose exec -T -e GITXP_TEST_MODE=compose api node --input-type=module < tests/auth.integration.mjs
+        run: |
+          docker compose stop worker
+          export WORKER_DB_PASSWORD="$(sed -n 's/^WORKER_DB_PASSWORD=//p' .env)"
+          docker compose exec -T -e WORKER_DB_PASSWORD -e GITXP_TEST_MODE=compose api node --input-type=module < tests/auth.integration.mjs
       - name: Show service state on failure
         if: failure()
         run: docker compose ps --all && docker compose logs --tail=60 api worker

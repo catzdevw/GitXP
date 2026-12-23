@@ -25,6 +25,8 @@ let githubId = subject,
   challenge = "",
   refreshes = 0,
   granted = true;
+let removed = false,
+  testDate;
 const github = async (url, init) => {
   assert.equal(init.redirect, "error");
   if (url === "https://github.com/login/oauth/access_token") {
@@ -58,6 +60,33 @@ const github = async (url, init) => {
       total_count: 1,
       installations: [{ id: subject, account: { id: subject } }],
     });
+  const root = `/repos/owner/repo-${subject}`;
+  if (u.pathname === root) return Response.json({ id: subject, default_branch: "main" });
+  if (u.pathname === `${root}/pulls`) {
+    const pulls = [4, 3, 2, 1].map((n) => {
+      const date = new Date(Date.now() - (n === 4 ? 0 : 86400000)).toISOString();
+      return {
+        number: n,
+        updated_at: date,
+        merged_at: date,
+        user: { id: subject, type: "User" },
+        base: { ref: "main" },
+      };
+    });
+    if (!testDate) testDate = pulls;
+    return Response.json(removed ? [] : testDate);
+  }
+  if (u.pathname.startsWith(`${root}/pulls/`) && u.pathname.endsWith("/files")) {
+    const n = Number(u.pathname.split("/").at(-2));
+    return Response.json([
+      {
+        filename: n === 4 ? "api/users.ts" : n === 1 ? "README.md" : "web/page.tsx",
+        patch: `+actual change ${n}`,
+      },
+    ]);
+  }
+  if (u.pathname.startsWith(`${root}/`) && /\/(reviews|issues|activity)$/.test(u.pathname))
+    return Response.json([]);
   assert.equal(u.pathname, `/user/installations/${subject}/repositories`);
   const repositories = granted
     ? [subject, subject + 1].map((id) => ({
@@ -173,6 +202,74 @@ try {
   });
   await Promise.all([request("sources", 200, first), request("sources", 200, first)]);
   assert.equal(refreshes, 1);
+  const { queue } = await import(pathToFileURL(resolve("packages/database/dist/index.js")).href);
+  const { syncNext } = await import(pathToFileURL(resolve("apps/worker/dist/sync.js")).href);
+  const jobs = queue();
+  const run = () => syncNext(jobs, randomUUID(), github);
+  const start = async (key = randomUUID()) => {
+    const res = await request("syncs", 202, { ...first, "Idempotency-Key": key }, "POST");
+    const body = await res.json();
+    assert.equal(res.headers.get("Location"), `/api/v1/syncs/${body.id}`);
+    return body.id;
+  };
+  const overview = async () => (await request("me/overview", 200, first)).json();
+  const status = async (id) => (await request(`syncs/${id}`, 200, first)).json();
+  try {
+    await request("syncs", 403, { ...first, "X-CSRF-Token": "bad" }, "POST");
+    await request("syncs", 400, first, "POST");
+    await request(`syncs/${randomUUID()}`, 404, first);
+    const key = randomUUID(),
+      id = await start(key);
+    assert.equal(await start(key), id);
+    assert.equal(await start(), id);
+    assert.equal((await status(id)).phase, "queued");
+    assert.deepEqual((await Promise.all([run(), run()])).sort(), [false, true]);
+    const done = await status(id);
+    assert.equal(done.phase, "complete", JSON.stringify(done));
+    const screen = await overview();
+    assert.equal(screen.settled.player.xp, 20);
+    assert.equal(screen.settled.currentStreak, 1);
+    assert.equal(screen.settled.allocation.skills.frontend, 10);
+    assert.equal(screen.settled.allocation.skills.documentation, 10);
+    assert.ok(screen.settled.rewards["first-blood"]);
+    assert.equal(screen.today.lanes[0].allocation[1], 20);
+    const activity = await (await request("me/activity", 200, first)).json();
+    assert.equal(activity.items.length, 1);
+    assert.equal(activity.items[0].sources.length, 3);
+    githubId = subject + 100;
+    const outsider = await signin();
+    await request(`syncs/${id}`, 404, outsider);
+    assert.deepEqual((await (await request("me/activity", 200, outsider)).json()).items, []);
+    githubId = subject;
+    const proof = `me/activity/${activity.items[0].sources[0].id}/source`;
+    assert.match(
+      (await (await request(proof, 200, first)).json()).url,
+      /^https:\/\/github.com\/owner\/repo-\d+\/pull\/[123]$/,
+    );
+    await start();
+    await run();
+    assert.equal((await overview()).settled.version, screen.settled.version);
+    const failure = await start();
+    granted = false;
+    await run();
+    assert.equal((await status(failure)).blocker, "repository_access_changed");
+    await request(proof, 404, first);
+    assert.equal((await overview()).settled.player.xp, 20);
+    granted = true;
+    removed = true;
+    await start();
+    await run();
+    const corrected = await overview();
+    assert.equal(corrected.settled.player.xp, 0);
+    assert.equal(corrected.settled.currentStreak, 0);
+    assert.ok(corrected.settled.rewards["first-blood"]);
+    console.log(
+      "Verified sync, coalescing, replay, provisional XP, withdrawals, access and permanent rewards",
+    );
+  } finally {
+    await jobs.close();
+  }
+
   await db.transaction(async (c) => {
     await c.query(
       "UPDATE app_session SET authenticated_at=now()-interval '6 minutes' WHERE player_id=(SELECT player_id FROM player WHERE github_id=$1)",
@@ -189,6 +286,7 @@ try {
   assert.notEqual(first.cookie, second.cookie);
   await request("session", 401, first);
   assert.deepEqual(await (await request("me/sources", 200, second)).json(), saved);
+  await request("syncs", 429, { ...second, "Idempotency-Key": randomUUID() }, "POST");
   await request("me/disconnect", 204, second, "POST", { confirm: "DISCONNECT" });
   await request("session", 401, second);
   await request("me/characters", 401, second);
@@ -203,6 +301,26 @@ try {
   });
   const third = await signin();
   assert.equal((await (await request("me", 200, third)).json()).githubId, String(subject));
+  const restored = await (await request("me/sources", 200, third)).json();
+  await request("me/sources", 200, { ...third, "Idempotency-Key": randomUUID() }, "PUT", {
+    ...select,
+    expectedRevision: restored.revision,
+  });
+  const lease = queue();
+  try {
+    // Exercise a lease under another account to check the stale-publication guard.
+    githubId = subject + 200;
+    const fresh = await signin();
+    await request("me/sources", 200, { ...fresh, "Idempotency-Key": randomUUID() }, "PUT", select);
+    await request("syncs", 202, { ...fresh, "Idempotency-Key": randomUUID() }, "POST");
+    const job = await lease.claim(randomUUID());
+    assert.ok(job);
+    await request("me/disconnect", 204, fresh, "POST", { confirm: "DISCONNECT" });
+    await assert.rejects(lease.guard(job), /Stale lease/);
+    await assert.rejects(lease.finish(job, []), /Obsolete scan/);
+  } finally {
+    await lease.close();
+  }
   await request("session/logout", 204, third, "POST");
   await request("session", 401, third);
   console.log(

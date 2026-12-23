@@ -9,6 +9,8 @@
     "dev": "node --env-file-if-exists=../../.env --watch --import tsx src/main.ts"
   },
   "dependencies": {
+    "@gitxp/github": "workspace:*",
+    "@gitxp/domain": "workspace:*",
     "@gitxp/database": "workspace:*"
   }
 }

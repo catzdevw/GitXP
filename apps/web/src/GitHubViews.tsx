@@ -7,6 +7,7 @@ import { Twinkles, useGame, Zone } from "./game";
 import { ApiError, authorize, type Live, type Repository, signOut, sources, write } from "./github";
 import { Icon } from "./Icon";
 import { get, num } from "./model";
+import { SyncPanel } from "./SyncPanel";
 import { Track } from "./Track";
 
 const issues: Record<string, string> = {
@@ -260,7 +261,8 @@ export function GitHubSetup({ live }: { live: Live }) {
             {step === 2 && (
               <>
                 <p className="intro">
-                  Saving your selection won’t award XP. Contributions will be imported separately.
+                  Save your selection, then choose Sync GitHub to import your first 90 calendar
+                  days, including today.
                 </p>
                 <div className="fact">
                   <Icon name="repo" />
@@ -428,11 +430,7 @@ export function AccessSummary({ live }: { live: Live }) {
         @{live.session.handle} · {live.selection.repoIds.length}{" "}
         {live.selection.repoIds.length === 1 ? "repository" : "repositories"} selected
       </p>
-      <p>
-        {live.snapshot
-          ? "Showing your last published progress."
-          : "No settled activity yet. Saving repository access doesn’t start an XP import."}
-      </p>
+      <SyncPanel live={live} />
     </section>
   );
 }
@@ -455,7 +453,13 @@ export function ConnectedDashboard({ live }: { live: Live }) {
           <img className="wing" src={asset("crystals/winged")} alt="" />
           <span>
             <span className="big">Level {p.level}</span>
-            <span className="total">{num(p.xp)} XP total</span>
+            <span className="total">
+              {live.snapshot
+                ? `${num(p.xp)} XP total`
+                : live.lastSync
+                  ? "Awaiting first sync"
+                  : "No settled XP yet"}
+            </span>
           </span>
           <span>
             <Track big value={p.percent} />
@@ -472,7 +476,9 @@ export function ConnectedDashboard({ live }: { live: Live }) {
           />
           <span>
             <span className="kicker">Streak</span>
-            <span className="big">{data.streak} days</span>
+            <span className="big">
+              {data.streak} {data.streak === 1 ? "day" : "days"}
+            </span>
           </span>
           <span className="kicker">Personal best · {data.best}</span>
         </button>
@@ -486,10 +492,10 @@ export function ConnectedDashboard({ live }: { live: Live }) {
           </span>
         </button>
       </div>
-      <Squad />
       <div className="connectedSummary">
         <AccessSummary live={live} />
       </div>
+      <Squad />
     </>
   );
 }
