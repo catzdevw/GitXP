@@ -24,6 +24,7 @@ let githubId = subject,
   login = "first",
   challenge = "",
   refreshes = 0,
+  installed = true,
   granted = true;
 let removed = false,
   testDate;
@@ -57,8 +58,8 @@ const github = async (url, init) => {
   if (u.pathname === "/user") return Response.json({ id: githubId, login });
   if (u.pathname === "/user/installations")
     return Response.json({
-      total_count: 1,
-      installations: [{ id: subject, account: { id: subject } }],
+      total_count: installed ? 1 : 0,
+      installations: installed ? [{ id: subject, account: { id: subject } }] : [],
     });
   const root = `/repos/owner/repo-${subject}`;
   if (u.pathname === root) return Response.json({ id: subject, default_branch: "main" });
@@ -136,11 +137,14 @@ async function begin(previous = "") {
     headers: { cookie: [cookie(first, "__Host-gitxp-oauth"), previous].filter(Boolean).join("; ") },
   };
 }
-async function signin(previous = "") {
+async function signin(previous = "", checkInvalidCallbacks = false) {
   const { path, headers } = await begin(previous);
-  await request(`${path}&code=example`, 401);
-  await request(`${path}&code=example`, 400, { cookie: `__Host-gitxp-oauth=${"a".repeat(43)}` });
-  await request(`${path}&code=example&error=x`, 400, headers);
+  // Exercise invalid callbacks once per intent to stay within the real sign-in rate limit.
+  if (checkInvalidCallbacks) {
+    await request(`${path}&code=example`, 401);
+    await request(`${path}&code=example`, 400, { cookie: `__Host-gitxp-oauth=${"a".repeat(43)}` });
+    await request(`${path}&code=example&error=x`, 400, headers);
+  }
   const result = await request(`${path}&code=example`, 303, headers);
   await request(`${path}&code=example`, 400, headers);
   const value = cookie(result, "__Host-gitxp");
@@ -162,7 +166,7 @@ try {
   const denied = await begin();
   const denial = await request(`${denied.path}&error=access_denied`, 303, denied.headers);
   assert.equal(denial.headers.get("location"), "/#auth-denied");
-  const first = await signin();
+  const first = await signin("", true);
   assert.equal((await (await request("me/overview", 200, first)).json()).settled, null);
   await request("me/disconnect", 400, first, "POST", { confirm: "NO" });
   await request("me/sources", 400, first, "PUT", { repoIds: [], expectedRevision: "0" });
@@ -300,7 +304,7 @@ try {
   await request(`${mismatch.path}&code=example`, 403, mismatch.headers);
   githubId = subject;
   login = "renamed";
-  const second = await signin(first.cookie);
+  const second = await signin(first.cookie, true);
   assert.notEqual(first.cookie, second.cookie);
   await request("session", 401, first);
   assert.deepEqual(await (await request("me/sources", 200, second)).json(), saved);
@@ -396,6 +400,34 @@ try {
   }
   await request("session/logout", 204, third, "POST");
   await request("session", 401, third);
+
+  githubId = subject + 300;
+  installed = false;
+  const newbie = await signin();
+  assert.equal((await (await request("session", 200, newbie)).json()).onboardingRequired, true);
+  const empty = await (await request("sources", 200, newbie)).json();
+  assert.equal(empty.access, "installation_required");
+  assert.deepEqual(empty.items, []);
+  const skipKey = { ...newbie, "Idempotency-Key": randomUUID() };
+  const skip = { ...select, repoIds: [] };
+  const skipped = await (await request("me/sources", 200, skipKey, "PUT", skip)).json();
+  assert.deepEqual(skipped.repoIds, []);
+  assert.equal(skipped.scoringZone, select.scoringZone);
+  assert.deepEqual(await (await request("me/sources", 200, skipKey, "PUT", skip)).json(), skipped);
+  await request("session/logout", 204, newbie, "POST");
+  const returning = await signin();
+  assert.equal((await (await request("session", 200, returning)).json()).onboardingRequired, false);
+  assert.deepEqual(await (await request("me/sources", 200, returning)).json(), skipped);
+  await request("syncs", 409, { ...returning, "Idempotency-Key": randomUUID() }, "POST");
+  const add = { ...select, expectedRevision: skipped.revision };
+  const addKey = { ...returning, "Idempotency-Key": randomUUID() };
+  await request("me/sources", 403, addKey, "PUT", add);
+  installed = true;
+  const added = await (await request("me/sources", 200, addKey, "PUT", add)).json();
+  assert.deepEqual(added.repoIds, select.repoIds);
+  assert.equal(added.scoringZone, skipped.scoringZone);
+  await request("session/logout", 204, returning, "POST");
+  console.log("Verified optional onboarding, sign-in persistence and later repository access.");
   console.log(
     "GitHub authorization, session rotation, repository grants, refresh and revocation passed.",
   );
