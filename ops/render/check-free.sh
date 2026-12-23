@@ -68,7 +68,15 @@ for _ in {1..25}; do
       const res = await fetch("http://127.0.0.1:10000" + path);
       if (!res.ok || (path !== "/" && (await res.json()).revision !== process.env.RENDER_GIT_COMMIT))
         process.exit(1);
-    }' 2>/dev/null; then
+      if (res.headers.has("access-control-allow-credentials") ||
+          res.headers.get("access-control-allow-origin") !== (path === "/health/ready" ? "*" : null))
+        process.exit(1);
+    }
+    const session = await fetch("http://127.0.0.1:10000/api/v1/session", {
+      headers: { Origin: "https://example.org" }
+    });
+    if (session.status !== 401 || session.headers.has("access-control-allow-origin")) process.exit(1);
+    ' 2>/dev/null; then
     echo 'Free service and both database-backed health checks passed over verified TLS.'
     exit 0
   fi

@@ -8,6 +8,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { parseRoster, summarize } from "./model";
 
+export const landing = import.meta.env.MODE === "landing";
 export const demo = new URLSearchParams(location.search).get("demo") === "1";
 type Session = {
   handle: string;
@@ -171,9 +172,11 @@ async function load(signal: AbortSignal): Promise<Data | null> {
   };
 }
 export function useGitHub() {
-  const [live, set] = useState<Data | null | "loading" | "failed">(demo ? null : "loading");
+  const [live, set] = useState<Data | null | "loading" | "failed">(
+    demo || landing ? null : "loading",
+  );
   useEffect(() => {
-    if (demo) return;
+    if (demo || landing) return;
     const ac = new AbortController();
     load(ac.signal)
       .then((result) => {

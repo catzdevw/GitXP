@@ -45,6 +45,8 @@ class AppController {
   async ready(@Res() res: Response) {
     try {
       await Promise.all([this.storage.db.ready(), this.identity?.ready()]);
+      // Only the public readiness response can be read by the static homepage.
+      if (process.env.GITXP_ENV === "free") res.set("Access-Control-Allow-Origin", "*");
       return res.json({ status: "ready", revision });
     } catch {
       void incident("api_unavailable");

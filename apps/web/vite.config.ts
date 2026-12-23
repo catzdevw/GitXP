@@ -11,6 +11,6 @@ export default defineConfig({
   server: {
     host: "127.0.0.1",
     strictPort: true,
-    proxy: { "/api": `http://127.0.0.1:${process.env.PORT ?? PORT ?? 3000}` },
+    proxy: { "^/(api|health)/": `http://127.0.0.1:${process.env.PORT ?? PORT ?? 3000}` },
   },
 });
