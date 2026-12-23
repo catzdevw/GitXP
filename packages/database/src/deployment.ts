@@ -29,11 +29,21 @@ export function databaseOptions(role: Role, env = process.env) {
 export function validateHosted(service: "api" | "worker", env = process.env) {
   if (!env.GITXP_ENV && !env.RENDER) return;
   const stage = env.GITXP_ENV;
+  const free = stage === "free";
+  if (free) {
+    const host = env.DB_HOST ?? "";
+    if (
+      !/^ep-[a-z0-9-]+(?:\.[a-z0-9-]+)+\.neon\.tech$/.test(host) ||
+      host.split(".")[0]?.endsWith("-pooler") ||
+      (env.DB_PORT ?? "5432") !== "5432"
+    )
+      throw Error("Expected a direct Neon database hostname");
+  }
   const roles: Role[] = service === "api" ? ["api", "auth"] : ["worker"];
   if (
-    (stage !== "staging" && stage !== "production") ||
+    (!free && stage !== "staging" && stage !== "production") ||
     env.DB_NAME !== `gitxp_${stage}` ||
-    env.DB_TLS !== "render-internal" ||
+    env.DB_TLS !== (free ? "verify-full" : "render-internal") ||
     !/^[0-9a-f]{40}$/.test(env.GITXP_REVISION ?? "")
   )
     throw Error("Invalid deployment environment, database or release");

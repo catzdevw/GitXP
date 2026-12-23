@@ -10,7 +10,7 @@ SET LOCAL search_path=pg_catalog;
 DO $$
 BEGIN
  IF current_setting('server_version_num')::int/10000 <> 17 OR
-    current_database() NOT IN ('gitxp_staging','gitxp_production') THEN
+    current_database() NOT IN ('gitxp_staging','gitxp_production','gitxp_free') THEN
    RAISE EXCEPTION 'Expected a dedicated GitXP PostgreSQL 17 database';
  END IF;
 END $$;

@@ -6,7 +6,7 @@ GitXP turns verified GitHub contributions into RPG progress. Phase 13 connects t
 
 **Explore without credentials** by selecting **Explore with sample data** on either account screen. [Demo mode](docs/frontend-ui.md) is isolated from connected accounts. In a connected account, save your repository selection and use **Sync GitHub** to start the import. Public publishing remains unavailable.
 
-**Deploy to Render** with the [staging and production runbook](docs/render-deployment.md). Local development can keep using Compose.
+**Publish a free pilot** with [one Render Free web service and Neon Free PostgreSQL](docs/free-hosting.md). Use the custom Blueprint path `ops/render/free.yaml`. The root Blueprint is for [paid staging and production](docs/render-deployment.md).
 
 ## Start with Docker Compose
 

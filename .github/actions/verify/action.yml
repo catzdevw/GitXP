@@ -14,6 +14,9 @@ runs:
     - name: Rehearse managed database setup and migration twice
       shell: bash
       run: bash ops/render/check-db.sh
+    - name: Exercise one free web service against isolated PostgreSQL over TLS
+      shell: bash
+      run: bash ops/render/check-free.sh
     - name: Start PostgreSQL, apply migrations and wait for both services
       shell: bash
       run: docker compose up --no-build --wait --wait-timeout 150
