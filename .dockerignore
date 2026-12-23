@@ -32,3 +32,11 @@
 **/node_modules
 **/dist
 **/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.dump
+**/*.pgpass
+**/*.backup
+**/*.dump.age

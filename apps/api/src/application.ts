@@ -20,6 +20,7 @@ import type { Request, Response } from "express";
 import helmet from "helmet";
 import { AuthController } from "./auth.js";
 import { Identity } from "./identity.js";
+import { clientKey, RequestLimits } from "./limits.js";
 import { problem } from "./problem.js";
 
 @Injectable()
@@ -123,15 +124,26 @@ export async function createApp(send: typeof fetch = fetch) {
   class AppModule {}
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
 
+  const limits = new RequestLimits();
+  const render = process.env.GITXP_ENV === "free";
   app.use(helmet());
   app.use((req: Request, res: Response, next: () => void) => {
     res.set("X-Request-Id", randomUUID());
-    if (req.path.startsWith("/api/"))
+    const path = req.path.toLowerCase();
+    if (path.startsWith("/api/"))
       res.once("finish", () => {
         if (res.statusCode >= 500) void incident("request_failed");
       });
-    if (req.path.startsWith("/api/") || req.path.startsWith("/health/"))
+    if (path.startsWith("/api/") || path.startsWith("/health/")) {
       res.set("Cache-Control", "no-store");
+      const client = clientKey(req.socket.remoteAddress, req.get("x-forwarded-for"), render);
+      const retry = limits.retryAfter(path, req.method, client);
+      if (retry) {
+        void incident("rate_limited");
+        res.set("Retry-After", String(retry));
+        return problem(res, 429, "rate_limited", "Please wait before trying again.");
+      }
+    }
     next();
   });
   app.useStaticAssets(fileURLToPath(new URL("../../web/dist/", import.meta.url)));

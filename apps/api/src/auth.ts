@@ -82,7 +82,6 @@ class AuthErrors implements ExceptionFilter {
 @Controller("api/v1")
 @UseFilters(AuthErrors)
 export class AuthController implements OnApplicationShutdown {
-  private windows = new Map<string, { until: number; count: number }>();
   constructor(
     @Inject("identity") private readonly service: Identity | null,
     @Inject("origin") private readonly origin: string,
@@ -93,18 +92,6 @@ export class AuthController implements OnApplicationShutdown {
   private get auth() {
     if (!this.service) throw new Failure(503, "github_not_configured");
     return this.service;
-  }
-  private limit(req: Request) {
-    const now = Date.now(),
-      ip = req.ip ?? "local";
-    if (this.windows.size > 10000)
-      for (const [key, entry] of this.windows) if (entry.until < now) this.windows.delete(key);
-    let entry = this.windows.get(ip);
-    if (!entry || entry.until < now) {
-      entry = { count: 0, until: now + 60000 };
-      this.windows.set(ip, entry);
-    }
-    if (++entry.count > 60) throw new Failure(429, "rate_limited");
   }
   private async write(req: Request) {
     const t = token(req);
@@ -120,7 +107,6 @@ export class AuthController implements OnApplicationShutdown {
   @Put("me/characters/:class/equipment")
   async equip(@Req() req: Request) {
     only(req.query, []);
-    this.limit(req);
     const t = await this.write(req);
     const key = uuid(req.get("Idempotency-Key"));
     const data = await body(req);
@@ -171,12 +157,10 @@ export class AuthController implements OnApplicationShutdown {
   @Get("me/activity/:id/source")
   async proof(@Req() req: Request) {
     only(req.query, []);
-    this.limit(req);
     return this.auth.proof(token(req), uuid(String(req.params.id)));
   }
   @Get("auth/github/start")
   async start(@Req() req: Request, @Res() res: Response) {
-    this.limit(req);
     only(req.query, ["intent"]);
     const intent = req.query.intent ?? "sign_in";
     if (intent !== "sign_in" && intent !== "reauthenticate") return invalid();
@@ -187,7 +171,6 @@ export class AuthController implements OnApplicationShutdown {
   }
   @Get("auth/github/callback")
   async finish(@Req() req: Request, @Res() res: Response) {
-    this.limit(req);
     const { state, code, error } = req.query;
     if (
       typeof state !== "string" ||

@@ -42,6 +42,8 @@ Expect `GitXP free database migrations complete.` The client verifies the server
 
 ## 3. Verify and maintain
 
+See [Security operations](security-operations.md) for repository protection, alert handling, credential rotation and recovery.
+
 - Visit the assigned URL, then `/health/ready` and `/health/worker`. Both should report `ready` and the deployed commit. Allow time for startup.
 - Sign in with a test account, install the hosted GitHub App on one test repository, and choose the scoring zone. Sync twice and check that XP is counted once. Verify a closed day after midnight, then sign out and back in. Recheck progress after the service sleeps.
 - For future revisions, check out the exact tested commit and apply migrations before selecting **Manual Deploy** in Render. Use the following command with the direct host and migration password only.

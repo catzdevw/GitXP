@@ -20,10 +20,13 @@ const env = {
   GITHUB_CLIENT_ID: "test",
   GITHUB_CLIENT_SECRET: "test-secret",
   PORT: "10000",
+  SENTRY_DSN: "https://abc@o123.ingest.us.sentry.io/42",
   UNRELATED_SECRET: "unused",
 };
 test("free deployment uses the assigned URL, release and separate service credentials", () => {
   const { api, worker } = environments(env);
+  assert.equal(api.SENTRY_DSN, env.SENTRY_DSN);
+  assert.equal(worker.SENTRY_DSN, env.SENTRY_DSN);
   assert.equal(api.PORT, "10000");
   assert.equal(api.GITXP_ORIGIN, env.RENDER_EXTERNAL_URL);
   assert.equal(api.GITXP_REVISION, env.RENDER_GIT_COMMIT);

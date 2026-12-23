@@ -4,8 +4,8 @@ import { deploy } from "../ops/render/deploy.mjs";
 import { databaseOptions, incident, validateHosted } from "../packages/database/dist/deployment.js";
 
 const stage = {
-  DB_HOST: "dpg-internal-a",
-  DB_TLS: "render-internal",
+  DB_HOST: "dpg-demo-a.singapore-postgres.render.com",
+  DB_TLS: "verify-full",
   DB_NAME: "gitxp_staging",
   GITXP_REVISION: "1".repeat(40),
   GITXP_ENV: "staging",
@@ -20,7 +20,7 @@ const api = {
   GITHUB_APP_SLUG: "gitxp-test",
   GITXP_ORIGIN: "https://test.example",
 };
-test("hosted services require isolated credentials, release, private DB and HTTPS", () => {
+test("hosted services require isolated credentials, release, verified DB TLS and HTTPS", () => {
   validateHosted("api", api);
   const worker = { ...stage, WORKER_DB_PASSWORD: "w".repeat(32) };
   validateHosted("worker", worker);
@@ -29,7 +29,11 @@ test("hosted services require isolated credentials, release, private DB and HTTP
   assert.throws(() => validateHosted("worker", { RENDER: "true" }));
   for (const wrong of [
     { DB_NAME: "gitxp_production" },
-    { DB_HOST: "dpg-example.external.render.com" },
+    { DB_HOST: "dpg-internal-a" },
+    { DB_HOST: "dpg-demo-a.region.render.com.example" },
+    { DB_TLS: "render-internal" },
+    { NODE_TLS_REJECT_UNAUTHORIZED: "0" },
+    { DB_PORT: "5433" },
     { DB_TLS: "" },
     { GITXP_REVISION: "local" },
     { GITXP_ORIGIN: "http://example.com" },

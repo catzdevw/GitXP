@@ -9,19 +9,19 @@ export function databaseOptions(role: Role, env = process.env) {
   const host = env.DB_HOST ?? "127.0.0.1";
   const port = Number(env.DB_PORT ?? 5432);
   const database = env.DB_NAME ?? "gitxp";
-  const internal = env.DB_TLS === "render-internal";
-  if (internal && (!/^dpg-[a-z0-9-]+$/.test(host) || port !== 5432))
-    throw Error("Expected a private Render database host");
-  if (env.DB_TLS && !internal && env.DB_TLS !== "verify-full")
-    throw Error("Unknown database TLS mode");
+  if (env.DB_TLS && env.DB_TLS !== "verify-full") throw Error("Unknown database TLS mode");
+  if (
+    (env.GITXP_ENV || env.RENDER) &&
+    (env.DB_TLS !== "verify-full" || env.NODE_TLS_REJECT_UNAUTHORIZED === "0")
+  )
+    throw Error("Verified database TLS required");
   return {
     host,
     port,
     database,
     user: `gitxp_${role}`,
     password,
-    // Render's private hostname uses a self-signed certificate. Never use this mode externally.
-    ssl: internal ? { rejectUnauthorized: false } : env.DB_TLS === "verify-full",
+    ssl: env.DB_TLS === "verify-full",
     application_name: `gitxp-${role}`,
   };
 }
@@ -39,11 +39,17 @@ export function validateHosted(service: "api" | "worker", env = process.env) {
     )
       throw Error("Expected a direct Neon database hostname");
   }
+  if (
+    !free &&
+    (!/^dpg-[a-z0-9-]+(?:\.[a-z0-9-]+)+\.render\.com$/.test(env.DB_HOST ?? "") ||
+      (env.DB_PORT ?? "5432") !== "5432")
+  )
+    throw Error("Expected a certificate-verifiable Render database hostname");
   const roles: Role[] = service === "api" ? ["api", "auth"] : ["worker"];
   if (
     (!free && stage !== "staging" && stage !== "production") ||
     env.DB_NAME !== `gitxp_${stage}` ||
-    env.DB_TLS !== (free ? "verify-full" : "render-internal") ||
+    env.DB_TLS !== "verify-full" ||
     !/^[0-9a-f]{40}$/.test(env.GITXP_REVISION ?? "")
   )
     throw Error("Invalid deployment environment, database or release");
@@ -77,12 +83,19 @@ export function validateHosted(service: "api" | "worker", env = process.env) {
 }
 
 // Fixed event names only. Never forward exception strings, request data or provider responses.
-type Incident = "api_unavailable" | "queue_unavailable" | "worker_unavailable" | "request_failed";
+type Incident =
+  | "rate_limited"
+  | "api_unavailable"
+  | "queue_unavailable"
+  | "worker_unavailable"
+  | "request_failed";
 const nextReport = new Map<Incident, number>();
 export async function incident(kind: Incident, send = fetch, env = process.env) {
   const dsn = env.SENTRY_DSN;
-  if (!dsn || (nextReport.get(kind) ?? 0) > Date.now()) return;
+  if ((nextReport.get(kind) ?? 0) > Date.now()) return;
   nextReport.set(kind, Date.now() + 60000);
+  if (env.GITXP_ENV) console.warn("GitXP incident", kind);
+  if (!dsn) return;
   try {
     const url = new URL(dsn);
     if (

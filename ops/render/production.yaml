@@ -18,7 +18,7 @@ services:
       - key: DB_NAME
         value: gitxp_production
       - key: DB_TLS
-        value: render-internal
+        value: verify-full
       - key: DB_HOST
         sync: false
       - key: API_DB_PASSWORD
@@ -52,7 +52,7 @@ services:
       - key: DB_NAME
         value: gitxp_production
       - key: DB_TLS
-        value: render-internal
+        value: verify-full
       - key: WORKER_DB_PASSWORD
         sync: false
       - key: DB_HOST

@@ -7,3 +7,12 @@ dist/
 *.log
 coverage/
 .DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.pgpass
+.pgpass
+*.backup
+*.dump.age
