@@ -41,6 +41,21 @@ printf '%s\n' "$DB_HOST" neon_owner "$POSTGRES_PASSWORD" "$API_DB_PASSWORD" \
   "$AUTH_DB_PASSWORD" "$WORKER_DB_PASSWORD" "$MIGRATION_DB_PASSWORD" | client init
 printf '%s\n' "$DB_HOST" "$MIGRATION_DB_PASSWORD" | client migrate
 
+# Restore only the isolated fixture into a new database on the disposable cluster.
+docker exec "$pg" bash -ec '
+  set -o pipefail
+  createdb -U postgres gitxp_rehearsal
+  pg_dump -U postgres -Fc -n gitxp gitxp_free |
+    pg_restore -U postgres --exit-on-error -d gitxp_rehearsal
+  for db in gitxp_free gitxp_rehearsal; do
+    psql -XAt -U postgres -d "$db" -v ON_ERROR_STOP=1 \
+      -c "SELECT version,checksum FROM gitxp.schema_migration ORDER BY version" > "/tmp/$db.ledger"
+  done
+  test -s /tmp/gitxp_free.ledger
+  test "$(cat /tmp/gitxp_free.ledger)" = "$(cat /tmp/gitxp_rehearsal.ledger)"
+'
+echo "Disposable database restore and migration ledger verified."
+
 app=$(docker run -d --network "$net" -v "$dir/root.crt:/ca.crt:ro" -e NODE_EXTRA_CA_CERTS=/ca.crt \
   -e DB_HOST -e DB_TLS=verify-full -e DB_NAME=gitxp_free -e GITXP_ENV=free \
   -e RENDER_GIT_COMMIT="$GITHUB_SHA" -e RENDER_EXTERNAL_URL=https://gitxp-ci.example \

@@ -3,6 +3,9 @@ description: Build and exercise the exact Docker image used for release
 runs:
   using: composite
   steps:
+    - name: Check for credentials and high or critical dependency advisories
+      shell: bash
+      run: bash ops/security-check.sh
     - name: Generate per-run credentials and validate Compose
       shell: bash
       run: |

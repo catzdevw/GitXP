@@ -15,6 +15,7 @@ export function environments(env) {
     throw Error("Invalid free service configuration");
   const shared = {
     NODE_ENV: "production",
+    SENTRY_DSN: env.SENTRY_DSN,
     GITXP_ENV: "free",
     GITXP_REVISION: env.RENDER_GIT_COMMIT,
     DB_HOST: env.DB_HOST,
