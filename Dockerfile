@@ -22,7 +22,8 @@ RUN rm -rf node_modules apps/*/node_modules packages/*/node_modules \
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /workspace
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
+ARG GITXP_REVISION=local
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 GITXP_REVISION=${GITXP_REVISION}
 COPY --from=build /workspace/node_modules ./node_modules
 COPY --from=build /workspace/packages ./packages
 COPY --from=build /workspace/apps/api ./apps/api

@@ -1,0 +1,81 @@
+name: Promote one GitXP image
+on:
+  workflow_call:
+    inputs:
+      stage:
+        type: string
+        required: true
+      digest:
+        type: string
+        required: true
+    outputs:
+      verified:
+        value: ${{ jobs.promote.outputs.verified }}
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main' && (inputs.stage == 'staging' || inputs.stage == 'production')
+    environment: ${{ inputs.stage }}
+    runs-on: ${{ vars.GITXP_DEPLOY_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 25
+    outputs:
+      verified: ${{ steps.rollout.outputs.verified }}
+    env:
+      GITXP_ENV: ${{ inputs.stage }}
+      IMAGE_DIGEST: ${{ inputs.digest }}
+      DOCKER_CONFIG: ${{ github.workspace }}/.gitxp-docker
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Pull the exact tested image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          export DOCKER_CONFIG="$(mktemp -d)"
+          echo "DOCKER_CONFIG=$DOCKER_CONFIG" >> "$GITHUB_ENV"
+          trap 'docker logout ghcr.io >/dev/null' ERR
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image="ghcr.io/catzdevw/gitxp@$IMAGE_DIGEST"
+          docker pull "$image"
+          docker image inspect "$image" --format '{{range .Config.Env}}{{println .}}{{end}}' | grep -Fx "GITXP_REVISION=$GITHUB_SHA"
+      - name: Migrate with the dedicated login over verified TLS
+        env:
+          PGHOST: ${{ secrets.MIGRATION_DB_HOST }}
+          PGPASSWORD: ${{ secrets.MIGRATION_DB_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ "$PGHOST" =~ ^dpg-[a-z0-9-]+\.[a-z0-9.-]+\.render\.com$ && -n "$PGPASSWORD" ]]
+          docker run --rm -v "$PWD/db:/workspace/db:ro" -w /workspace \
+            -v /etc/ssl/certs/ca-certificates.crt:/run/gitxp-roots.crt:ro \
+            -e PGHOST -e PGPASSWORD -e PGPORT=5432 -e PGUSER=gitxp_migrate \
+            -e PGDATABASE="gitxp_$GITXP_ENV" -e PGSSLMODE=verify-full \
+            -e PGSSLROOTCERT=/run/gitxp-roots.crt -e PGCONNECT_TIMEOUT=10 \
+            postgres:17-bookworm bash db/migrate.sh
+      - name: Deploy by digest and wait for both revisions
+        if: vars.GITXP_BOOTSTRAP != 'true'
+        id: rollout
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_WEB_ID: ${{ vars.RENDER_WEB_ID }}
+          RENDER_WORKER_ID: ${{ vars.RENDER_WORKER_ID }}
+          GITXP_ORIGIN: ${{ vars.GITXP_ORIGIN }}
+        run: |
+          node ops/render/deploy.mjs
+          echo 'verified=true' >> "$GITHUB_OUTPUT"
+      - name: Set the environment tag for Blueprint creation and restarts
+        run: |
+          image=ghcr.io/catzdevw/gitxp
+          docker tag "$image@$IMAGE_DIGEST" "$image:$GITXP_ENV"
+          docker push "$image:$GITXP_ENV"
+          if [[ "${{ steps.rollout.outputs.verified }}" != true ]]; then
+            echo "Bootstrap only. Create the services and disable bootstrap before testing this deployment." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Remove registry credentials
+        if: always()
+        run: docker logout ghcr.io || true

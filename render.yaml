@@ -1,0 +1,67 @@
+# Services only. Bootstrap the dedicated staging database and publish the image first.
+services:
+  - type: web
+    name: gitxp-staging-web
+    region: singapore
+    plan: starter
+    runtime: image
+    image:
+      url: ghcr.io/catzdevw/gitxp:staging
+      creds:
+        fromRegistryCreds:
+          name: gitxp-ghcr
+    dockerCommand: node apps/api/dist/main.js
+    healthCheckPath: /health/ready
+    envVars:
+      - key: GITXP_ENV
+        value: staging
+      - key: DB_NAME
+        value: gitxp_staging
+      - key: DB_TLS
+        value: render-internal
+      - key: DB_HOST
+        sync: false
+      - key: API_DB_PASSWORD
+        sync: false
+      - key: AUTH_DB_PASSWORD
+        sync: false
+      - key: GITXP_TOKEN_KEY
+        sync: false
+      - key: GITXP_ORIGIN
+        sync: false
+      - key: GITHUB_APP_SLUG
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+  - type: worker
+    name: gitxp-staging-worker
+    region: singapore
+    plan: starter
+    runtime: image
+    image:
+      url: ghcr.io/catzdevw/gitxp:staging
+      creds:
+        fromRegistryCreds:
+          name: gitxp-ghcr
+    dockerCommand: node apps/worker/dist/main.js
+    envVars:
+      - key: GITXP_ENV
+        value: staging
+      - key: DB_NAME
+        value: gitxp_staging
+      - key: DB_TLS
+        value: render-internal
+      - key: WORKER_DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        fromService:
+          type: web
+          name: gitxp-staging-web
+          envVarKey: DB_HOST
+      - key: GITXP_TOKEN_KEY
+        fromService:
+          type: web
+          name: gitxp-staging-web
+          envVarKey: GITXP_TOKEN_KEY

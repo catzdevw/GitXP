@@ -1,3 +1,7 @@
+import { databaseOptions, revision } from "./deployment.js";
+
+export { incident, revision, validateHosted } from "./deployment.js";
+
 import {
   badgeProgress,
   type Character,
@@ -15,22 +19,22 @@ import pg from "pg";
 import { catalog, equipment, grants, players, snapshots } from "./schema.js";
 
 export function connect(service: "api" | "worker") {
-  const password = process.env[service === "api" ? "API_DB_PASSWORD" : "WORKER_DB_PASSWORD"];
-  if (!password) throw new Error("Missing service database password");
   const pool = new pg.Pool({
-    host: process.env.DB_HOST ?? "127.0.0.1",
-    port: Number(process.env.DB_PORT ?? 5432),
-    database: process.env.DB_NAME ?? "gitxp",
-    user: `gitxp_${service}`,
-    password,
+    ...databaseOptions(service),
     max: service === "api" ? 6 : 2,
     connectionTimeoutMillis: 2500,
     statement_timeout: 4000,
-    application_name: `gitxp-${service}`,
   });
   pool.on("error", () => console.error("Database connection interrupted"));
   const db = drizzle(pool);
   async function ready() {
+    const capability =
+      service === "api" ? "gitxp.worker_ready(text)" : "gitxp.worker_pulse(uuid,text)";
+    const check = await pool.query(
+      "SELECT has_function_privilege(current_user,$1,'EXECUTE') AND NOT pg_has_role(current_user,'gxp_owner','MEMBER') AS valid",
+      [capability],
+    );
+    if (!check.rows[0]?.valid) throw Error("Expected a migrated, unprivileged service role");
     const result = await db.select().from(catalog).orderBy(catalog.skillId);
     if (
       result.length !== skills.length ||
@@ -199,6 +203,13 @@ export function connect(service: "api" | "worker") {
   }
   return {
     ready,
+    async pulse(id: string) {
+      await pool.query("SELECT gitxp.worker_pulse($1,$2)", [id, revision]);
+    },
+    async workerReady() {
+      const result = await pool.query("SELECT gitxp.worker_ready($1) AS healthy", [revision]);
+      return result.rows[0]?.healthy === true;
+    },
     details: async (token: string) => (await read(token))?.details ?? null,
     badges: async (token: string) => (await read(token))?.badges ?? null,
     roster: async (token: string) => (await read(token))?.characters ?? null,

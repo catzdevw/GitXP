@@ -12,6 +12,17 @@ BEGIN
  RAISE EXCEPTION 'expected error % for %',expected,q;
 END $$;
 
+SET LOCAL ROLE gxp_api;
+SELECT pg_temp.ok(NOT worker_ready(repeat('f',40)), 'unknown worker revision');
+SELECT pg_temp.reject('SELECT worker_pulse(gen_random_uuid(),''local'')','42501');
+SET LOCAL ROLE gxp_worker;
+SELECT worker_pulse(gen_random_uuid(),repeat('f',40));
+SET LOCAL ROLE gxp_api;
+SELECT pg_temp.ok(worker_ready(repeat('f',40)), 'matching worker revision');
+SET LOCAL ROLE gxp_owner;
+UPDATE worker_presence SET seen_at=now()-interval '46 seconds' WHERE revision=repeat('f',40);
+SET LOCAL ROLE gxp_api;
+SELECT pg_temp.ok(NOT worker_ready(repeat('f',40)), 'stale worker');
 SET LOCAL ROLE gxp_owner;
 SELECT pg_temp.ok((SELECT count(*)=28 FROM form) AND (SELECT count(*)=15 FROM badge),'catalog');
 INSERT INTO ruleset VALUES('v1-pilot.1','pilot','test',now());

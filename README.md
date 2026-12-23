@@ -6,6 +6,8 @@ GitXP turns verified GitHub contributions into RPG progress. Phase 13 connects t
 
 **Explore without credentials** by selecting **Explore with sample data** on either account screen. [Demo mode](docs/frontend-ui.md) is isolated from connected accounts. In a connected account, save your repository selection and use **Sync GitHub** to start the import. Public publishing remains unavailable.
 
+**Deploy to Render** with the [staging and production runbook](docs/render-deployment.md). Local development can keep using Compose.
+
 ## Start with Docker Compose
 
 Use Node.js 24 to generate local credentials and Docker Compose v2 with support for service health checks and the wait flag. Run from the repository root.

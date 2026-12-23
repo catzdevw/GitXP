@@ -1,0 +1,49 @@
+name: Verify GitXP
+description: Build and exercise the exact Docker image used for release
+runs:
+  using: composite
+  steps:
+    - name: Generate per-run credentials and validate Compose
+      shell: bash
+      run: |
+        node scripts/setup.mjs
+        docker compose config --quiet
+    - name: Frozen install, lint, type checks, asset tests and production build
+      shell: bash
+      run: docker compose build --build-arg GITXP_REVISION="$GITHUB_SHA" api
+    - name: Rehearse managed database setup and migration twice
+      shell: bash
+      run: bash ops/render/check-db.sh
+    - name: Start PostgreSQL, apply migrations and wait for both services
+      shell: bash
+      run: docker compose up --no-build --wait --wait-timeout 150
+    - name: Check the live worker revision before tests
+      shell: bash
+      run: |
+        curl --fail --silent --show-error --retry 5 --retry-delay 2 http://127.0.0.1:3000/health/worker |
+          jq -e --arg sha "$GITHUB_SHA" '.status=="ready" and .revision==$sha'
+    - name: Reapply migrations and run database contracts
+      shell: bash
+      run: |
+        docker compose run --rm --no-deps --entrypoint bash migrate -ec '
+          bash db/migrate.sh
+          psql -X -v ON_ERROR_STOP=1 -f db/tests/contract.sql
+          bash db/tests/race.sh
+        '
+    - name: Test the API with isolated sessions
+      shell: bash
+      run: GITXP_TEST_MODE=compose node tests/integration.mjs
+    - name: Exercise GitHub App authorization against disposable PostgreSQL
+      shell: bash
+      run: |
+        docker compose stop worker
+        export WORKER_DB_PASSWORD="$(sed -n 's/^WORKER_DB_PASSWORD=//p' .env)"
+        docker compose exec -T -e WORKER_DB_PASSWORD -e GITXP_TEST_MODE=compose api node --input-type=module < tests/auth.integration.mjs
+    - name: Show service state on failure
+      if: failure()
+      shell: bash
+      run: docker compose ps --all && docker compose logs --tail=60 api worker
+    - name: Remove ephemeral CI volumes
+      if: always()
+      shell: bash
+      run: docker compose down --volumes --remove-orphans

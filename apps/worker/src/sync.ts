@@ -6,8 +6,10 @@ export async function syncNext(
   db: ReturnType<typeof queue>,
   worker: string,
   send: typeof fetch = fetch,
+  onPoll?: () => void,
 ) {
   const task = await db.claim(worker);
+  onPoll?.();
   if (!task) return false;
   let client: Collector | undefined;
   try {

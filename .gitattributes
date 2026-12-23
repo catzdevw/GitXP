@@ -4,3 +4,6 @@
 *.tsx text eol=lf
 *.yaml text eol=lf
 Dockerfile text eol=lf
+*.yml text eol=lf
+ops/render/*.sql text eol=lf
+db/migrations/010_health.sql text eol=lf

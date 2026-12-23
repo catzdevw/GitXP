@@ -1,0 +1,9 @@
+# Separate database Blueprint. Keep public access blocked until a specific runner IP is approved.
+databases:
+  - name: gitxp-production-db
+    region: singapore
+    databaseName: gitxp_production
+    postgresMajorVersion: "17"
+    plan: 0.1c-256mb
+    diskSizeGB: 5
+    ipAllowList: []
