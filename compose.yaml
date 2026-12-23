@@ -27,6 +27,7 @@ services:
       PGUSER: postgres
       PGDATABASE: gitxp
       PGPASSWORD: ${DB_ADMIN_PASSWORD:?Run node scripts/setup.mjs}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?Run node scripts/setup.mjs}
       API_DB_PASSWORD: ${API_DB_PASSWORD:?Run node scripts/setup.mjs}
       WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Run node scripts/setup.mjs}
     volumes:
@@ -42,6 +43,12 @@ services:
         condition: service_completed_successfully
     environment:
       DB_HOST: db
+      GITXP_ORIGIN: ${GITXP_ORIGIN:-http://localhost:3000}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITHUB_APP_SLUG: ${GITHUB_APP_SLUG:-}
+      GITXP_TOKEN_KEY: ${GITXP_TOKEN_KEY:?Run node scripts/setup.mjs}
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?Run node scripts/setup.mjs}
       API_DB_PASSWORD: ${API_DB_PASSWORD:?Run node scripts/setup.mjs}
     ports:
       - "127.0.0.1:${PORT:-3000}:3000"

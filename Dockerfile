@@ -10,6 +10,10 @@ COPY packages/domain/package.json packages/domain/
 COPY packages/database/package.json packages/database/
 RUN pnpm install --frozen-lockfile
 COPY . .
+# Existing Windows checkouts can retain CRLF after .gitattributes changes.
+RUN find apps packages tests scripts -name node_modules -prune -o \
+    -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.mjs' \) \
+    -exec sed -i 's/\r$//' {} +
 RUN pnpm check
 # Recreate the links using only runtime dependencies from the same lockfile.
 RUN rm -rf node_modules apps/*/node_modules packages/*/node_modules \

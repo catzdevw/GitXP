@@ -1,12 +1,10 @@
 # GitXP
 
-GitXP turns verified GitHub contributions into RPG progress. Phase 11.5 implements the web-first **Meet the Party** experience in React and TypeScript.
+GitXP turns verified GitHub contributions into RPG progress. Phase 12 connects the Meet the Party frontend to GitHub App user authorization, NestJS and PostgreSQL.
 
-**Try the UI** by opening Home. Choose **Sign up with GitHub** and continue the demo for a first sync, or **Sign in** for a returning player. The authorization dialog is a simulator. It requests no credentials and creates no server session.
+**Connect GitHub** with the [GitHub App setup guide](docs/github-auth.md). Home → Sign up and Sign in use the same real authorization flow. The backend recognizes returning players by numeric GitHub ID.
 
-**Current boundary.** Outside the demo, Characters uses the Phase 11 read-only roster endpoint when a valid session exists. Account changes, sync, rewards, equipment and sharing use browser-local sample data pending backend integration. The frontend exposes no server write endpoints.
-
-See the [frontend guide](docs/frontend-ui.md) for all eight flows, state boundaries and browser tests.
+**Explore without credentials** by selecting **Explore with sample data** on either account screen. [Demo mode](docs/frontend-ui.md) is isolated from connected accounts. Live repository selection saves access and the scoring calendar. Contribution import, XP settlement and public publishing are separate work.
 
 ## Start with Docker Compose
 
@@ -20,7 +18,7 @@ docker compose up --no-build --wait --wait-timeout 150
 
 Open [GitXP](http://localhost:3000) or [check readiness](http://localhost:3000/health/ready). The API serves the production React bundle. The private worker shares its image. The migrate service should exit successfully. PostgreSQL stores data in a named volume and listens on host loopback only.
 
-The setup script creates a private local .env once. Keep it out of version control. The optional PORT and DB_PORT settings override host ports 3000 and 5432. Preserve the original administrator password when reusing the volume. A changed .env alone does not rotate a PostgreSQL administrator password.
+The setup script adds missing local keys to .env and preserves existing values. Keep it out of version control. The optional PORT and DB_PORT settings override host ports 3000 and 5432. Preserve the original administrator password when reusing the volume. A changed .env alone does not rotate a PostgreSQL administrator password.
 
 ```sh
 docker compose ps --all
@@ -42,7 +40,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [Vite](http://127.0.0.1:5173) after the API is ready. Vite forwards /api to NestJS. The API and worker watch their entry points. Restart pnpm dev after editing a shared package to rebuild its output. On Windows, Docker Desktop and WSL2 provide the Linux environment used by the SQL scripts.
+Open [Vite](http://localhost:5173) after the API is ready. Vite forwards /api to NestJS. The API and worker watch their entry points. Restart pnpm dev after editing a shared package to rebuild its output. On Windows, Docker Desktop and WSL2 provide the Linux environment used by the SQL scripts.
 
 ## Workspace
 

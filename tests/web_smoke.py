@@ -56,6 +56,7 @@ def exercise(browser, base, width):
             expect(find("#looks button").nth(tier)).to_have_attribute("aria-pressed", "true")
             expect(find("#liveArt svg")).to_have_count(1)
             expect(find("#liveArt parsererror")).to_have_count(0)
+    base+="?demo=1"
     visit("sign-up")
     click("Continue with GitHub")
     find("#result").select_option("Access declined")

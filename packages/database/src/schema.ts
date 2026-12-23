@@ -1,16 +1,31 @@
 // Read-only Drizzle mappings. db/migrations owns DDL, policies, constraints and defaults.
-import { bigint, integer, pgSchema, smallint, text, uuid } from "drizzle-orm/pg-core";
+import {
+  bigint,
+  date,
+  integer,
+  pgSchema,
+  smallint,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 
 const gx = pgSchema("gitxp");
 const playerId = () => uuid("player_id").notNull();
 const slot = () => smallint("skill_id").notNull();
 export const players = gx.table("player", {
   playerId: playerId(),
+  scoringZone: text("scoring_zone"),
   activeVersion: bigint("active_version", { mode: "bigint" }),
 });
 export const snapshots = gx.table("snapshot", {
   playerId: playerId(),
   version: bigint("version", { mode: "bigint" }).notNull(),
+  throughDate: date("through_day", { mode: "string" }),
+  ruleset: text("rules"),
+  publishedAt: timestamp("published_at", { withTimezone: true }),
+  currentStreak: integer("last_run"),
+  bestStreak: integer("best_run"),
   // xp_vector is a domain over int4[] in the SQL schema.
   balances: integer("balances").array().notNull(),
 });

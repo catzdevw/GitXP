@@ -1,3 +1,4 @@
+import { AccessSummary, AuthNotice, ConnectedDashboard, GitHubSetup } from "./GitHubViews";
 import "./style.css";
 import { Component, type ReactNode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -27,7 +28,7 @@ const nav = [
   ["inventory", "Inventory", "key"],
 ] as const;
 function Header() {
-  const { route, prefs, go, look } = useGame();
+  const { route, prefs, go, look, live } = useGame();
   const i = prefs.lead;
   return (
     <div className="dTop">
@@ -62,14 +63,14 @@ function Header() {
           <button
             type="button"
             className="dUser"
-            aria-label="Mina Reyes, developer profile"
+            aria-label={`${live?.session.handle ?? "Mina Reyes"}, developer profile`}
             aria-current={route === "profile" ? "page" : undefined}
             onClick={() => go("profile")}
           >
             <span className="face" style={{ background: get(cast, i).tone }}>
               <img alt="" src={image(i, look(i))} />
             </span>
-            <span>Mina Reyes</span>
+            <span>{live?.session.handle ?? "Mina Reyes"}</span>
           </button>
           <button
             type="button"
@@ -162,7 +163,7 @@ function Loading() {
   );
 }
 function PlayerPage({ children }: { children: ReactNode }) {
-  const { go, player, show, prefs, less } = useGame();
+  const { go, player, show, prefs, less, live, logout } = useGame();
   const [loading, wait] = useState(true);
   useEffect(() => {
     if (!loading) {
@@ -202,12 +203,18 @@ function PlayerPage({ children }: { children: ReactNode }) {
         <div className="dFoot">
           <span>
             <Icon name="lock" />
-            Sample data · {player.zone}
+            {live ? "Private profile" : "Sample data"} · {player.zone}
           </span>
-          <button type="button" onClick={() => show("Demo options", <Options />)}>
-            <Icon name="tune" />
-            Demo options
-          </button>
+          {live ? (
+            <button type="button" onClick={logout}>
+              Sign out
+            </button>
+          ) : (
+            <button type="button" onClick={() => show("Demo options", <Options />)}>
+              <Icon name="tune" />
+              Demo options
+            </button>
+          )}
         </div>
       </div>
     </main>
@@ -250,7 +257,35 @@ class Boundary extends Component<{ children: ReactNode }> {
   }
 }
 function App() {
-  const { route, signed, ready } = useGame();
+  const { route, signed, ready, live, server } = useGame();
+  if (server === "loading")
+    return (
+      <main id="dash">
+        <div className="dWrap">
+          <Loading />
+        </div>
+      </main>
+    );
+  if (server === "failed" || route.startsWith("auth-")) return <AuthNotice />;
+  if (live) {
+    if (route === "home") return <Home />;
+    if (route === "setup" || !ready) return <GitHubSetup live={live} />;
+    if (["sign-in", "sign-up", "dashboard"].includes(route))
+      return (
+        <PlayerPage>
+          <ConnectedDashboard live={live} />
+        </PlayerPage>
+      );
+    if (route === "activity")
+      return (
+        <PlayerPage>
+          <div className="pTop">
+            <h1>Activity</h1>
+          </div>
+          <AccessSummary live={live} />
+        </PlayerPage>
+      );
+  }
   if (route === "home") return <Home />;
   if (route === "sign-up" || route === "sign-in")
     return signed ? (

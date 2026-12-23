@@ -1,3 +1,4 @@
+import { tiers } from "@gitxp/domain";
 import {
   createContext,
   type ReactNode,
@@ -9,6 +10,7 @@ import {
   useState,
 } from "react";
 import { projects } from "./catalog";
+import { demo, liveSummary, signOut, useGitHub } from "./github";
 import { equipped, events, type Field, type Player, returning, summarize } from "./model";
 
 export const zones = Array.from(
@@ -56,6 +58,7 @@ function validSession(s: Session) {
 function useStored<T>(key: string, defaultValue: T, valid: (value: T) => boolean, local = false) {
   const [value, set] = useState<T>(() => {
     try {
+      if (!local && !demo) return defaultValue;
       const saved = JSON.parse((local ? localStorage : sessionStorage).getItem(key) ?? "null");
       return saved && valid(saved) ? saved : defaultValue;
     } catch {
@@ -64,6 +67,7 @@ function useStored<T>(key: string, defaultValue: T, valid: (value: T) => boolean
   });
   useEffect(() => {
     try {
+      if (!local && !demo) return;
       (local ? localStorage : sessionStorage).setItem(key, JSON.stringify(value));
     } catch {
       /* In-memory session if storage is blocked. */
@@ -73,7 +77,9 @@ function useStored<T>(key: string, defaultValue: T, valid: (value: T) => boolean
 }
 type Sheet = { title: string; body: ReactNode; label: string; wide: boolean };
 function useStore() {
-  const [session, setSession] = useStored("gitxp:demo:v1", initial(), validSession);
+  const server = useGitHub();
+  const live = typeof server === "string" ? null : server;
+  const [sample, setSession] = useStored("gitxp:demo:v1", initial(), validSession);
   const [prefs, setPrefs] = useStored<Settings>(
     "gitxp:preferences:v1",
     { night: false, still: false, lead: 0, display: "" },
@@ -90,8 +96,25 @@ function useStore() {
   const [route, setRoute] = useState(location.hash.slice(1) || "home");
   const [reduced, reduce] = useState(matchMedia("(prefers-reduced-motion: reduce)").matches);
   const dialog = useRef<HTMLDialogElement>(null);
+  const session: Session = demo
+    ? sample
+    : {
+        ...initial(),
+        signed: !!live,
+        step: live && !live.session.onboardingRequired ? 4 : 0,
+        player: {
+          kind: "empty",
+          zone: live?.selection.scoringZone ?? "UTC",
+          looks: {},
+          repos: [],
+          access: "ok",
+        },
+      };
   const { player, signed } = session;
-  const data = useMemo(() => summarize(events(player)), [player]);
+  const data = useMemo(
+    () => (live ? liveSummary(live) : summarize(events(player))),
+    [player, live],
+  );
   const patch = useCallback(
     (changes: Partial<Session>) => {
       setSession((s) => ({ ...s, ...changes }));
@@ -128,6 +151,12 @@ function useStore() {
     go(fresh ? "setup" : "dashboard");
   }
   function logout() {
+    if (live) {
+      signOut(live).catch(() =>
+        show("Couldn’t sign out", <p>Check your connection and try again.</p>),
+      );
+      return;
+    }
     setSession(initial());
     go("home");
   }
@@ -167,11 +196,14 @@ function useStore() {
   }, [less]);
   return {
     session,
+    live,
+    server,
     player,
     signed,
     ready: signed && session.step === 4,
     data,
-    look: (i: number) => equipped(player, data, i),
+    look: (i: number) =>
+      live ? tiers.indexOf(live.characters[i]?.equipped ?? "initiate") : equipped(player, data, i),
     prefs,
     less,
     reduced,
