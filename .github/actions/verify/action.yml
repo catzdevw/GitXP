@@ -46,10 +46,10 @@ runs:
         export WORKER_DB_PASSWORD="$(sed -n 's/^WORKER_DB_PASSWORD=//p' .env)"
         docker compose exec -T -e WORKER_DB_PASSWORD -e GITXP_TEST_MODE=compose api node --input-type=module < tests/auth.integration.mjs
     - name: Show service state on failure
-      if: failure()
+      if: failure() && hashFiles('.env') != ''
       shell: bash
       run: docker compose ps --all && docker compose logs --tail=60 api worker
     - name: Remove ephemeral CI volumes
-      if: always()
+      if: always() && hashFiles('.env') != ''
       shell: bash
       run: docker compose down --volumes --remove-orphans
