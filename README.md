@@ -1,8 +1,12 @@
 # GitXP
 
-GitXP turns verified GitHub contributions into RPG progress. This workspace contains the Phase 11 application foundation. The character guide lets visitors explore seven classes and 28 forms. A valid GitXP session loads the player's real equipment, levels and permanent unlocks.
+GitXP turns verified GitHub contributions into RPG progress. Phase 11.5 implements the web-first **Meet the Party** experience in React and TypeScript.
 
-**Current boundary.** The read-only roster is the first implemented product endpoint. GitHub sign-in, synchronization, awarding XP, editing equipment and public sharing are future work. No demo login or point-grant endpoint is exposed.
+**Try the UI** by opening Home. Choose **Sign up with GitHub** and continue the demo for a first sync, or **Sign in** for a returning player. The authorization dialog is a simulator. It requests no credentials and creates no server session.
+
+**Current boundary.** Outside the demo, Characters uses the Phase 11 read-only roster endpoint when a valid session exists. Account changes, sync, rewards, equipment and sharing use browser-local sample data pending backend integration. The frontend exposes no server write endpoints.
+
+See the [frontend guide](docs/frontend-ui.md) for all eight flows, state boundaries and browser tests.
 
 ## Start with Docker Compose
 

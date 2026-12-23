@@ -1,0 +1,904 @@
+#tour {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #171632;
+  background:
+    radial-gradient(ellipse at center, #faf9f5 30%, transparent 85%),
+    radial-gradient(#dfdce1 0.95px, transparent 1px) center / 23px 23px,
+    #faf9f5;
+  --dark: #171632;
+  --muted: #57546b;
+}
+#tour .accountNav {
+  padding-top: clamp(16px, 3.8vh, 45px);
+}
+#tour .accountNav img {
+  width: clamp(144px, 18vh, 176px);
+}
+#tour .accountNav button:hover {
+  color: #af3905;
+}
+.tourContent {
+  width: min(1088px, 92vw);
+  margin: auto;
+  padding: 32px 0 clamp(42px, 7.7vh, 94px);
+}
+#tourBox {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  border: 2px solid var(--dark);
+  border-radius: 22px;
+  box-shadow: 0 5px var(--dark);
+  overflow: clip;
+  background: white;
+  isolation: isolate;
+}
+.gallery {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 75% 59% at 50% 49%, #ffffffbb 15%, transparent 89%),
+    radial-gradient(var(--spot) 1px, transparent 1.1px);
+  background-size:
+    100% 100%,
+    17px 17px;
+  border-right: 2px solid var(--dark);
+  padding: 22px 24px 30px;
+  overflow: clip;
+  z-index: 0;
+}
+.gallery .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  align-items: center;
+}
+#picture {
+  isolation: isolate;
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-height: 310px;
+  z-index: -1;
+}
+#picture:before,
+#picture:after {
+  content: "";
+  width: 78%;
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff38;
+  box-shadow:
+    0 0 0 1px #fff9,
+    0 0 0 15px #ffffff25,
+    0 0 0 16px #ffffff65;
+  z-index: -1;
+}
+#picture:after {
+  width: 61%;
+  box-shadow: none;
+}
+#liveArt {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 112%;
+  height: 125%;
+  top: -17%;
+  left: -6%;
+  pointer-events: none;
+}
+#liveArt > svg,
+#liveArt > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: contain;
+}
+#liveArt > img {
+  height: 73%;
+  top: 20.5%;
+}
+#picture .twinkle {
+  background: var(--color);
+  opacity: 0.68;
+}
+#picture .tw1 {
+  top: 15%;
+  left: 5%;
+}
+#picture .tw2 {
+  top: 40%;
+  left: 0;
+  background: white;
+}
+#picture .tw3 {
+  top: 10%;
+  right: 15%;
+  background: white;
+}
+#picture .tw4 {
+  top: 59%;
+  right: 1%;
+}
+#tour button:focus-visible,
+#sheet button:focus-visible {
+  outline-color: #6034aa;
+}
+#tour button:not(:disabled):active {
+  transform: translateY(2px);
+}
+.portraitLabel,
+.cast,
+#motionToggle {
+  border: 1.5px solid var(--dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fffefa;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  height: 38px;
+  padding: 0 13px;
+  color: #171632;
+}
+.portraitLabel svg {
+  width: 15px;
+  height: 15px;
+}
+#motionToggle {
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+#motionToggle svg {
+  width: 18px;
+  height: 18px;
+}
+.cast {
+  font-weight: 660;
+  justify-self: center;
+  gap: 10px;
+  min-height: 46px;
+  box-shadow: 0 3px var(--dark);
+  padding: 0 18px;
+  font-size: 15px;
+}
+.cast svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--color);
+}
+.cast:hover,
+#motionToggle:hover {
+  background: #fff8e5;
+}
+#tourInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(31px, 4.8vh, 50px) clamp(32px, 3.45vw, 50px);
+}
+#chapter {
+  font-size: 12px;
+  letter-spacing: 0.115em;
+  font-weight: 740;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color);
+  line-height: 1.2;
+}
+#chapter img {
+  display: block;
+  width: 35px;
+  height: 35px;
+}
+#chapter i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#tourName {
+  font: 700 clamp(37px, 3.7vw, 56px) / 1.1 Space;
+  letter-spacing: -0.055em;
+  margin: 13px 0 12px;
+  outline: none;
+}
+#tourName.longName {
+  font-size: clamp(31px, 3.15vw, 46px);
+}
+#tourName span {
+  color: var(--color);
+}
+#bio {
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+  color: #494660;
+  text-wrap: pretty;
+  max-width: 49ch;
+}
+#scoreCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0;
+  padding: 12px 15px;
+  border: 1px solid var(--spot);
+  background: var(--wash);
+  border-radius: 10px;
+  font-size: 15px;
+  min-height: 63px;
+}
+#scoreCard img {
+  width: 30px;
+  flex: none;
+}
+#scoreCard .earned {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 670;
+  white-space: nowrap;
+}
+#scoreCard .earned i {
+  height: 15px;
+  width: 1px;
+  background: var(--spot);
+}
+#xpDetails {
+  display: inline-flex;
+  color: var(--color);
+  gap: 6px;
+  font-weight: 650;
+  margin-left: auto;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0;
+}
+#xpDetails:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#xpDetails svg {
+  width: 16px;
+  height: 16px;
+}
+#tierTitle {
+  font: 700 21px Space;
+  letter-spacing: -0.036em;
+  margin: 0 0 12px;
+}
+#looks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#looks button {
+  position: relative;
+  border: 1.5px solid #d6d5e0;
+  background: white;
+  border-radius: 11px;
+  flex-direction: column;
+  padding: 10px 1px 9px;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+#looks button > svg {
+  width: 15px;
+  height: 15px;
+  color: #616077;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+#looks button > img {
+  width: clamp(52px, 5.25vw, 78px);
+  max-width: 90%;
+  margin-bottom: 3px;
+}
+#looks button > small {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+}
+#looks button[aria-pressed="true"],
+#looks button:hover {
+  border-color: var(--color);
+  background: var(--wash);
+}
+#looks button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px var(--color);
+  color: var(--color);
+}
+#tierNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 15px;
+  line-height: 1.5;
+  font-size: 14px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+#tierNote svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+}
+#tierNote strong {
+  color: var(--dark);
+}
+.partyControls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-top: 33px;
+}
+#tourPrev,
+#tourNext {
+  min-height: 51px;
+  gap: 10px;
+  padding: 0 21px;
+  border-radius: 8px;
+  font-weight: 670;
+  font-size: 15px;
+}
+#tourPrev {
+  justify-self: start;
+  background: white;
+  border: 1.5px solid var(--dark);
+  box-shadow: 0 3px var(--dark);
+}
+#tourPrev:hover {
+  background: #ffefdc;
+}
+#tourNext {
+  justify-self: end;
+}
+.partyControls svg {
+  width: 19px;
+  height: 19px;
+}
+#members {
+  display: flex;
+  gap: 11px;
+  justify-content: center;
+}
+#members button {
+  height: clamp(54px, 5vw, 72px);
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 1.5px solid #cccbd6;
+  background: #ffffffc4;
+  border-radius: 12px;
+  position: relative;
+}
+#members button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#members button[aria-pressed="true"],
+#members button:hover {
+  border-color: var(--dark);
+  background: var(--tint);
+}
+#members button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 0.7px var(--dark),
+    0 3px var(--dark);
+}
+#members button[aria-pressed="true"]:before {
+  position: absolute;
+  top: -12px;
+  content: "";
+  width: 16px;
+  height: 10px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: #f16c1a;
+}
+#members button:not([aria-pressed="true"]):hover {
+  transform: translateY(-3px);
+}
+.tourFoot {
+  font-size: 13px;
+  color: #67647a;
+  text-align: center;
+  margin: 22px 0 -12px;
+}
+.skillsExample {
+  padding: 14px 16px;
+  border: 1px solid #dcdbe4;
+  background: white;
+  border-radius: 10px;
+  color: #454157;
+  line-height: 1.55;
+  font-size: 15px;
+  margin-bottom: 17px;
+}
+.skillsExample strong {
+  color: #171632;
+  display: block;
+  margin-bottom: 4px;
+}
+#guideActions {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  justify-content: center;
+  margin-top: 14px;
+}
+#guideActions .cta {
+  margin-top: 0 !important;
+}
+@media (max-height: 800px) and (min-width: 761px) {
+  #tour .accountNav {
+    padding-top: 16px;
+  }
+  .tourContent {
+    padding: 20px 0 31px;
+    width: min(1000px, 92vw);
+  }
+  #tourInfo {
+    padding-block: 24px;
+  }
+  #tourName {
+    margin: 8px 0;
+    font-size: 44px;
+  }
+  #tourName.longName {
+    font-size: 38px;
+  }
+  #bio {
+    font-size: 16px;
+  }
+  #scoreCard {
+    margin: 16px 0;
+    min-height: 51px;
+    padding-block: 6px;
+  }
+  #looks button > img {
+    width: 55px;
+  }
+  #looks button {
+    padding-block: 8px;
+  }
+  #picture {
+    min-height: 268px;
+  }
+  .gallery {
+    padding: 17px 18px 23px;
+  }
+  .partyControls {
+    margin-top: 24px;
+  }
+  #members button {
+    height: 56px;
+  }
+  .tourFoot {
+    margin-top: 18px;
+  }
+  #tierNote {
+    margin-top: 11px;
+  }
+}
+@media (max-width: 980px) and (min-width: 761px) {
+  #tourBox {
+    grid-template-columns: 39% 61%;
+  }
+  #tourInfo {
+    padding: 27px 24px;
+  }
+  .gallery {
+    padding-inline: 14px;
+  }
+  #members {
+    gap: 7px;
+  }
+  #members button {
+    height: 46px;
+  }
+  #tourName {
+    font-size: 38px;
+  }
+  #tourName.longName {
+    font-size: 32px;
+  }
+  #scoreCard {
+    font-size: 14px;
+    padding-inline: 11px;
+  }
+  #bio {
+    font-size: 16px;
+  }
+  #looks {
+    gap: 7px;
+  }
+  #looks button {
+    font-size: 13px;
+  }
+  #looks button > svg {
+    width: 12px;
+    height: 12px;
+    top: 4px;
+    right: 4px;
+  }
+  #tourPrev,
+  #tourNext {
+    padding-inline: 13px;
+    font-size: 14px;
+  }
+  #liveArt {
+    width: 123%;
+    left: -11.5%;
+  }
+}
+@media (max-width: 760px) {
+  #tour .accountNav {
+    padding: 12px 16px 0;
+  }
+  #tour .accountNav img {
+    width: 144px;
+  }
+  #tour .accountNav button:first-child,
+  #tour .accountNav button:last-child {
+    width: auto;
+    background: none;
+    border: none;
+    gap: 5px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  #tour .accountNav button:first-child {
+    width: 38px;
+    justify-self: start;
+  }
+  #tour .accountNav button:last-child {
+    justify-self: end;
+  }
+  #tour .accountNav .word {
+    display: none;
+  }
+  .tourContent {
+    width: min(94%, 510px);
+    padding: 18px 0 25px;
+  }
+  #tourBox {
+    display: block;
+    border-radius: 17px;
+  }
+  .gallery {
+    border-right: none;
+    border-bottom: 2px solid var(--dark);
+    height: clamp(215px, 29svh, 289px);
+    padding: 11px 12px 15px;
+    display: block;
+  }
+  .top {
+    position: relative;
+    z-index: 3;
+  }
+  #picture {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    z-index: -1;
+  }
+  #picture:before {
+    width: 49%;
+  }
+  #picture:after {
+    width: 37%;
+  }
+  #liveArt {
+    height: 99%;
+    width: 100%;
+    left: 0;
+    top: -9%;
+  }
+  #picture .tw1 {
+    top: 34%;
+    left: 12%;
+  }
+  #picture .tw2 {
+    left: 24%;
+    top: 62%;
+  }
+  #picture .tw3 {
+    top: 13%;
+    right: 24%;
+  }
+  #picture .tw4 {
+    top: 47%;
+    right: 13%;
+  }
+  .portraitLabel {
+    font-size: 11px;
+    height: 29px;
+    padding: 0 7px;
+    border-radius: 6px;
+    gap: 4px;
+  }
+  .portraitLabel svg {
+    width: 13px;
+    height: 13px;
+  }
+  #motionToggle {
+    width: 35px;
+    height: 35px;
+  }
+  .cast {
+    position: absolute;
+    bottom: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-height: 33px;
+    height: 33px;
+    font-size: 12px;
+    gap: 6px;
+    white-space: nowrap;
+    padding: 0 12px;
+  }
+  #tour button.cast:not(:disabled):active {
+    transform: translate(-50%, 2px);
+  }
+  .cast svg {
+    width: 16px;
+    height: 16px;
+  }
+  #tourInfo {
+    padding: 17px 18px 19px;
+  }
+  #chapter {
+    font-size: 10px;
+    gap: 7px;
+  }
+  #chapter img {
+    width: 24px;
+    height: 24px;
+  }
+  #tourName {
+    font-size: clamp(28px, 8.35vw, 40px);
+    margin: 7px 0;
+  }
+  #tourName.longName {
+    font-size: clamp(24px, 7.05vw, 36px);
+  }
+  #bio {
+    font-size: 14px;
+    line-height: 1.43;
+  }
+  #scoreCard {
+    margin: 12px 0 14px;
+    min-height: 44px;
+    padding: 4px 9px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  #scoreCard img {
+    width: 23px;
+  }
+  #scoreCard .earned {
+    gap: 6px;
+  }
+  #xpDetails {
+    font-size: 12px;
+  }
+  #tierTitle {
+    font-size: 17px;
+    margin-bottom: 9px;
+  }
+  #looks {
+    gap: 6px;
+  }
+  #looks button {
+    padding: 8px 0;
+    font-size: clamp(10px, 2.85vw, 13px);
+    border-radius: 8px;
+  }
+  #looks button > img {
+    width: clamp(43px, 12vw, 60px);
+  }
+  #looks button > small {
+    font-size: 11px;
+  }
+  #looks button > svg {
+    width: 11px;
+    height: 11px;
+    top: 4px;
+    right: 4px;
+  }
+  #tierNote {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 12px;
+    gap: 5px;
+  }
+  #tierNote svg {
+    width: 14px;
+    height: 14px;
+    margin-top: 1px;
+  }
+  .partyControls {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 10px;
+    margin-top: 23px;
+  }
+  #members {
+    grid-row: 1;
+    grid-column: 1 / 3;
+    gap: 5px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  #members button {
+    width: 100%;
+    height: auto;
+    padding: 1px;
+    border-radius: 7px;
+    min-width: 0;
+  }
+  #tourPrev,
+  #tourNext {
+    width: 100%;
+    gap: 6px;
+    min-height: 45px;
+    font-size: 14px;
+    padding: 0 7px;
+  }
+  .tourFoot {
+    margin-top: 13px;
+    font-size: 11px;
+  }
+  #guideActions {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  #tourInfo {
+    padding-inline: 13px;
+  }
+  #looks button > img {
+    width: 40px;
+  }
+  #looks button {
+    font-size: 10px;
+  }
+  #looks button > small {
+    font-size: 10px;
+  }
+  #scoreCard {
+    font-size: 12px;
+  }
+  #scoreCard img {
+    width: 18px;
+  }
+  #xpDetails {
+    gap: 3px;
+    font-size: 11px;
+  }
+  #looks button > svg {
+    top: 3px;
+    right: 3px;
+  }
+  #tourPrev,
+  #tourNext {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tour button.cast:not(:disabled):active,
+  #tour button.cast {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 761px) {
+  #tour button.cast:not(:disabled):active,
+  #tour button.cast {
+    transform: none !important;
+  }
+}
+@media (min-width: 761px) and (min-height: 801px) {
+  .tourContent {
+    padding-block: 24px clamp(32px, 5vh, 56px);
+  }
+  #tourInfo {
+    padding-block: clamp(28px, 3.85vh, 42px);
+  }
+}
+@media (min-width: 761px) and (max-height: 866px) {
+  #tourInfo {
+    padding-block: 22px;
+  }
+  #scoreCard {
+    margin-block: 16px;
+  }
+  #tourName {
+    margin-block: 9px;
+  }
+  #looks button > img {
+    width: 58px;
+  }
+  .partyControls {
+    margin-top: 25px;
+  }
+  .tourFoot {
+    margin-top: 17px;
+  }
+  #members button {
+    height: 58px;
+  }
+}
+@media (max-width: 760px) {
+  #tour .accountNav {
+    padding-top: 9px;
+  }
+  .tourContent {
+    padding-block: 12px 18px;
+  }
+  .gallery {
+    height: clamp(208px, 27svh, 276px);
+  }
+  #tourInfo {
+    padding-block: 13px 15px;
+  }
+  #tierNote {
+    margin-top: 10px;
+  }
+  #tourName {
+    margin-block: 4px;
+  }
+  #scoreCard {
+    margin-block: 10px;
+    padding-block: 2px;
+  }
+  #looks button {
+    padding-block: 6px;
+  }
+  #tierTitle {
+    margin-bottom: 7px;
+  }
+  .partyControls {
+    row-gap: 11px;
+    margin-top: 20px;
+  }
+  .tourFoot {
+    margin-top: 10px;
+  }
+  #liveArt {
+    height: 95%;
+    top: -7%;
+  }
+  .portraitLabel {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  #tag {
+    font-size: 9px;
+    padding: 0 5px;
+  }
+  .gallery {
+    padding-left: 8px;
+  }
+}
