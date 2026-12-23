@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 ENV CI=true
 WORKDIR /workspace
 RUN npm install --global --ignore-scripts pnpm@10.34.10
@@ -20,7 +20,7 @@ RUN pnpm check
 RUN rm -rf node_modules apps/*/node_modules packages/*/node_modules \
  && pnpm install --offline --prod --frozen-lockfile
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:26-bookworm-slim AS runtime
 WORKDIR /workspace
 ARG GITXP_REVISION=local
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 GITXP_REVISION=${GITXP_REVISION}
