@@ -1,0 +1,34 @@
+# Use this exact Blueprint path for a single free web service. No Render database or paid worker.
+services:
+  - type: web
+    name: gitxp-free
+    region: singapore
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    dockerCommand: node scripts/free.mjs
+    healthCheckPath: /health/ready
+    envVars:
+      - key: GITXP_ENV
+        value: free
+      - key: DB_NAME
+        value: gitxp_free
+      - key: DB_TLS
+        value: verify-full
+      - key: DB_HOST
+        sync: false
+      - key: API_DB_PASSWORD
+        sync: false
+      - key: AUTH_DB_PASSWORD
+        sync: false
+      - key: WORKER_DB_PASSWORD
+        sync: false
+      - key: GITXP_TOKEN_KEY
+        sync: false
+      - key: GITHUB_APP_SLUG
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false

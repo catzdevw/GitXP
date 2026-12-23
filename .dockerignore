@@ -13,6 +13,7 @@
 !tests/
 !tests/**
 !ops/render/deploy.mjs
+!ops/render/free.yaml
 !assets/
 !assets/characters/
 !assets/characters/**

@@ -29,6 +29,7 @@ COPY --from=build /workspace/packages ./packages
 COPY --from=build /workspace/apps/api ./apps/api
 COPY --from=build /workspace/apps/worker ./apps/worker
 COPY --from=build /workspace/apps/web/dist ./apps/web/dist
+COPY --from=build /workspace/scripts/free.mjs ./scripts/free.mjs
 USER node
 EXPOSE 3000
 CMD ["node","apps/api/dist/main.js"]
