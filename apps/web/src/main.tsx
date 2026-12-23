@@ -10,7 +10,9 @@ import { Achievements, Inventory } from "./Collection";
 import { Activity, Dashboard } from "./Dashboard";
 import { Account, Home } from "./Entry";
 import { Game, useGame } from "./game";
+import { demo, landing } from "./github";
 import { Icon } from "./Icon";
+import { Launch, PartyScreen } from "./Launch";
 import { type Access, get, returning } from "./model";
 import { Profile } from "./Profile";
 import { Settings, tabs } from "./Settings";
@@ -260,14 +262,12 @@ class Boundary extends Component<{ children: ReactNode }> {
 }
 function App() {
   const { route, signed, ready, live, server } = useGame();
-  if (server === "loading")
-    return (
-      <main id="dash">
-        <div className="dWrap">
-          <Loading />
-        </div>
-      </main>
-    );
+  if (landing && !demo) {
+    if (route === "sign-in" || route === "sign-up") return <Launch key={route} intent={route} />;
+    if (/^character-[0-6]$/.test(route)) return <Tour key={route} i={Number(route.at(-1))} />;
+    return <Home />;
+  }
+  if (server === "loading") return <PartyScreen />;
   if (server === "failed" || route.startsWith("auth-")) return <AuthNotice />;
   if (live) {
     if (route === "home") return <Home />;

@@ -16,3 +16,5 @@ coverage/
 .pgpass
 *.backup
 *.dump.age
+
+apps/web/dist-landing/

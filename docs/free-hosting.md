@@ -2,7 +2,7 @@
 
 Use **[ops/render/free.yaml](../ops/render/free.yaml)** as the custom Render Blueprint path. The root `render.yaml`, the managed database templates and the **GitXP release** workflow belong to the paid configuration. Leave those unused. No GHCR package, custom domain, separate worker service or paid runner is required here.
 
-The free pilot runs the React site, NestJS API and worker in one Render Docker web service. Neon stores the queue, sessions and XP in PostgreSQL 17. The API and worker have separate process environments and logins but share one container and its trust boundary. If either exits, the parent stops both so the platform can restart them together.
+The free pilot runs the signed-in React app, NestJS API and worker in one Render Docker web service. Neon stores the queue, sessions and XP in PostgreSQL 17. The API and worker have separate process environments and logins but share one container and its trust boundary. If either exits, the parent stops both so the platform can restart them together.
 
 ## Keep the bill at zero
 
@@ -53,3 +53,14 @@ docker run --rm -it -v "${PWD}/db:/src/db:ro" -v "${PWD}/ops/render:/src/ops/ren
 ```
 
 - For a failed rollout, return to the previous compatible application commit, check both readiness URLs and preserve the database. Do not recreate the project or rerun bootstrap to recover a sleeping service.
+
+## Instant homepage and Pixel Flame loading
+
+Use a separate [Render static site](https://render.com/docs/static-sites) for the public link. The home page and character tour work without the web service. Choosing sign-in or sign-up shows Pixel Flame while GitXP checks the public readiness URL. A successful check opens the matching account page on the existing web service. This keeps OAuth initiation, callback, session cookies, CSRF checks and private API reads on the same origin. Leave the GitHub callback and `GITXP_ORIGIN` unchanged.
+
+1. Deploy the API first. In free mode only, a successful `GET /health/ready` allows public reads without credentials. No session endpoints enable cross-origin reads. The static app has a fixed destination in `apps/web/src/Launch.tsx`. Update it before building for another deployment.
+2. Use the existing repository, branch `main`, repository root, automatic deploys off, `NODE_VERSION=24.24.0` and `SKIP_INSTALL_DEPS=true`. Never copy any API or database credentials to the static site.
+3. Build with `npx --yes pnpm@10.34.10 install --frozen-lockfile && npx --yes pnpm@10.34.10 build:landing`. Publish only `apps/web/dist-landing`. This uses the workspace's shared free build and transfer allowances. Keep the workspace without a payment method. Redeploy manually when the public UI changes.
+4. Share the static URL. Bookmarks pointing directly at the Docker web service can still show Render’s startup page. The loader waits up to 90 seconds, offers retry and back actions, and honors reduced motion. There is no background keep-alive.
+
+For local QA, run `pnpm check`, `pnpm build:landing`, then `python tests/landing_smoke.py` with Python Playwright and Chromium installed. Set `CHROMIUM` to use a local executable. The test serves both builds from intercepted requests, simulates a sleeping service and stops before contacting GitHub.

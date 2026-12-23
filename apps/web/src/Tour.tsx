@@ -3,14 +3,14 @@ import { type CSSProperties, lazy, Suspense, useEffect, useState } from "react";
 import { asset, cast, image } from "./art";
 import { EntryNav } from "./Entry";
 import { Twinkles, useGame } from "./game";
-import { demo as demoMode } from "./github";
+import { demo as demoMode, landing } from "./github";
 import { Icon } from "./Icon";
 import { cost, forms, get, levels, num, parseRoster } from "./model";
 
 const Motion = lazy(() => import("./Motion"));
 function useRoster(demo: boolean) {
   const [attempt, retry] = useState(0);
-  const [roster, set] = useState<Character[] | "loading" | "failed">(demoMode ? [] : "loading");
+  const [roster, set] = useState<Character[] | "loading" | "failed">(demo ? [] : "loading");
   useEffect(() => {
     if (demo) return;
     const controller = new AbortController();
@@ -37,7 +37,7 @@ function useRoster(demo: boolean) {
 }
 export function Tour({ i }: { i: number }) {
   const { ready, signed, live, less, go, data, look, show } = useGame();
-  const { roster, retry } = useRoster(signed || demoMode);
+  const { roster, retry } = useRoster(signed || demoMode || landing);
   const remote = live?.characters[i] ?? (Array.isArray(roster) ? roster[i] : undefined);
   const xp = ready ? get(data.points, i) : remote?.progress.xp;
   const current = ready ? look(i) : remote ? tiers.indexOf(remote.equipped) : 0;

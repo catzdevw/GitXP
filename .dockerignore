@@ -21,6 +21,7 @@
 !assets/brand/logos/
 !assets/brand/logos/horizontal-on-dark.svg
 !assets/brand/logos/horizontal-on-light.svg
+!assets/brand/logos/symbol.svg
 !assets/badges/
 !assets/badges/**
 !assets/game-ui/
@@ -31,6 +32,7 @@
 !assets/brand/icons/favicon.svg
 **/node_modules
 **/dist
+**/dist-landing
 **/.env*
 **/*.pem
 **/*.key

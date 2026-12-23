@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { cast, image, lineup, logo } from "./art";
 import { useGame } from "./game";
-import { authorize, demo } from "./github";
+import { demo } from "./github";
 import { Icon } from "./Icon";
+import { Launch } from "./Launch";
 import { get } from "./model";
 
 export function Home() {
@@ -170,9 +171,11 @@ function Authorize({ signup, fail }: { signup: boolean; fail: (msg: string) => v
 export function Account({ signup }: { signup: boolean }) {
   const { go, show } = useGame();
   const [error, fail] = useState("");
+  const [opening, open] = useState(false);
+  if (opening) return <Launch intent="github" cancel={() => open(false)} />;
   const start = () =>
     !demo
-      ? authorize()
+      ? open(true)
       : show("GitHub authorization", <Authorize signup={signup} fail={fail} />, "Sample account");
   return (
     <main id="account">
