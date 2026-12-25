@@ -111,7 +111,7 @@ export type Grant = {
   installation_id: string;
   account_id: string;
   name: string;
-  visibility: string;
+  visibility: "public";
   branch: string | null;
 };
 export class GithubReader {
@@ -192,6 +192,18 @@ export class GithubReader {
       }
     };
     const installations = await pages("/user/installations", "installations");
+    // Check every installation before listing any repositories. Older grants
+    // must be reduced at GitHub, including those outside the current selection.
+    for (const { permissions } of installations) {
+      if (
+        !permissions ||
+        typeof permissions !== "object" ||
+        Object.keys(permissions).length !== 1 ||
+        !("metadata" in permissions) ||
+        permissions.metadata !== "read"
+      )
+        throw new Failure(403, "repository_access_changed");
+    }
     for (const installation of installations) {
       if (installation.suspended_at) {
         limited = true;
@@ -205,12 +217,9 @@ export class GithubReader {
         "repositories",
       );
       for (const row of repos) {
-        const repo_id = id(row.id);
         const visibility = row.visibility;
-        if (visibility !== "public" && visibility !== "private" && visibility !== "internal") {
-          limited = true;
-          continue;
-        }
+        if (visibility !== "public" || row.private !== false) continue;
+        const repo_id = id(row.id);
         if (id(object(row.owner).id) !== account_id) {
           limited = true;
           continue;

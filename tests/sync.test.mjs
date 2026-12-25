@@ -132,7 +132,10 @@ const scope = {
 function provider(path, url) {
   if (path === "/user") return { id: 1, login: "dev" };
   if (path === "/user/installations")
-    return { total_count: 1, installations: [{ id: 3, account: { id: 5 } }] };
+    return {
+      total_count: 1,
+      installations: [{ permissions: { metadata: "read" }, id: 3, account: { id: 5 } }],
+    };
   if (path === "/user/installations/3/repositories")
     return {
       total_count: 1,
@@ -141,6 +144,7 @@ function provider(path, url) {
           id: 42,
           owner: { id: 5 },
           visibility: "public",
+          private: false,
           default_branch: "main",
           full_name: "owner/project",
         },
@@ -152,6 +156,7 @@ function provider(path, url) {
       default_branch: "main",
       permissions: { push: false },
       visibility: "public",
+      private: false,
       license: { spdx_id: "MIT" },
     };
   const p = path.slice(root.length);
@@ -311,4 +316,49 @@ test("Quota, scan ceiling and partial reads fail closed", async () => {
       }).collect(),
     { code: "repository_access_changed" },
   );
+});
+
+test("Private, ambiguous and overprivileged sources never reach contribution endpoints", async () => {
+  for (const permissions of [
+    undefined,
+    {},
+    { metadata: "read", contents: "read" },
+    { metadata: "read", pull_requests: "read" },
+    { metadata: "write" },
+  ]) {
+    await assert.rejects(
+      new Collector("fixture", scope, async (path) => {
+        const u = new URL(path);
+        assert.ok(["/user", "/user/installations"].includes(u.pathname));
+        const data = provider(u.pathname, u);
+        if (data.installations) data.installations[0].permissions = permissions;
+        return Response.json(data);
+      }).collect(),
+      { code: "repository_access_changed" },
+    );
+  }
+  for (const stage of ["catalog", "repository", "recheck"]) {
+    for (const flags of [
+      { visibility: "internal" },
+      { visibility: "private" },
+      { visibility: undefined },
+      { private: true },
+      { private: undefined },
+    ]) {
+      let checks = 0;
+      await assert.rejects(
+        new Collector("fixture", scope, async (path) => {
+          const u = new URL(path);
+          if (stage !== "recheck" && !u.pathname.startsWith("/user"))
+            assert.equal(u.pathname, stage === "repository" ? root : "blocked");
+          const data = provider(u.pathname, u);
+          if (data.repositories && (stage === "catalog" || (stage === "recheck" && ++checks === 2)))
+            Object.assign(data.repositories[0], flags);
+          if (stage === "repository" && u.pathname === root) Object.assign(data, flags);
+          return data instanceof Response ? data : Response.json(data);
+        }).collect(),
+        { code: "repository_access_changed" },
+      );
+    }
+  }
 });

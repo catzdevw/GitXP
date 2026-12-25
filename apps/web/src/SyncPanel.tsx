@@ -43,7 +43,7 @@ export function SyncPanel({ live }: { live: Live }) {
                   ? "No eligible work on closed days yet."
                   : "Progress updated."
                 : blocked === "repository_access_changed"
-                  ? "Check the installation and approve read access to Contents, Pull requests and Issues."
+                  ? "Review access and save only public repositories. GitXP requires Metadata read access only."
                   : blocked === "reauthorization_required"
                     ? "Reconnect GitHub, then retry the sync."
                     : blocked === "scan_limit" || blocked === "incomplete_push"

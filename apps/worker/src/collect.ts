@@ -124,7 +124,12 @@ export class Collector extends GithubReader {
     };
     this.gap = gap;
     const meta = row((await this.page(root)).data);
-    if (number(meta.id) !== repo || meta.default_branch !== grant.branch)
+    if (
+      meta.visibility !== "public" ||
+      meta.private !== false ||
+      number(meta.id) !== repo ||
+      meta.default_branch !== grant.branch
+    )
       throw new Failure(403, "repository_access_changed");
     const branch = encodeURIComponent(String(grant.branch));
     const evidence: Evidence[] = [];

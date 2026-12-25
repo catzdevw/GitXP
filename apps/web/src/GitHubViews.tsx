@@ -68,9 +68,10 @@ export function GitHubSetup({ live }: { live: Live }) {
     sources(ac.signal)
       .then((data) => {
         if (ac.signal.aborted) return;
-        setList(data.items);
+        const eligible = data.items.filter((r) => r.visibility === "public");
+        setList(eligible);
         url(data.installationUrl);
-        choose((previous) => previous.filter((x) => data.items.some((r) => r.repoId === x)));
+        choose((previous) => previous.filter((x) => eligible.some((r) => r.repoId === x)));
         setStatus(data.access);
       })
       .catch((e) => {
@@ -183,8 +184,8 @@ export function GitHubSetup({ live }: { live: Live }) {
             {step === 1 && (
               <>
                 <p className="intro">
-                  Only repositories shared with the GitHub App and accessible to @
-                  {live.session.handle} appear here.
+                  Select only public repositories when installing GitXP. Sync checks public code
+                  changes and discussions for XP.
                 </p>
                 {loaded && !!list.length && (
                   <label className="find">
@@ -207,6 +208,8 @@ export function GitHubSetup({ live }: { live: Live }) {
                         <button type="button" className="subtle" onClick={() => authorize(true)}>
                           Reconnect GitHub
                         </button>
+                      ) : status === "repository_access_changed" ? (
+                        "Sync paused. GitXP requires read-only Metadata permission alone. Contact the app owner."
                       ) : status === "github_rate_limited" ? (
                         "GitHub rate limit reached. Try again later."
                       ) : (
@@ -218,7 +221,7 @@ export function GitHubSetup({ live }: { live: Live }) {
                       <strong>{list.length ? "No matches" : "No repositories available"}</strong>
                       {!list.length &&
                         (editing
-                          ? "Install the GitHub App or ask your organization owner to approve access."
+                          ? "Give GitXP access to a public repository, then check again."
                           : "You can skip this step and add a repository from your dashboard later.")}
                     </div>
                   ) : (
@@ -239,10 +242,7 @@ export function GitHubSetup({ live }: { live: Live }) {
                           <Icon name="check" />
                         </i>
                         <b title={r.name}>{r.name}</b>
-                        <small>
-                          {r.visibility !== "public" && <Icon name="lock" />}
-                          {r.visibility}
-                        </small>
+                        <small>{r.visibility}</small>
                       </label>
                     ))
                   )}
@@ -386,10 +386,7 @@ export function GitHubSettings({ live }: { live: Live }) {
     return (
       <section className="dCard panelP">
         <h2>Private profile</h2>
-        <p>
-          Public sharing is unavailable for connected accounts. Your GitHub repositories remain
-          private in GitXP.
-        </p>
+        <p>Your GitXP profile stays private. Only selected public repositories earn XP.</p>
       </section>
     );
   return (
@@ -406,6 +403,27 @@ export function GitHubSettings({ live }: { live: Live }) {
           Sign out
         </button>
       </div>
+      <details>
+        <summary>What does GitXP read?</summary>
+        <p>
+          Only public repositories earn XP. GitXP requires read-only Metadata access. GitHub may
+          send private repository names and IDs if you install on all repositories. Choose
+          individual public repositories instead.
+        </p>
+        <p>
+          Sync examines public diffs and discussions in memory. GitXP saves your account, encrypted
+          GitHub tokens, repository selections, contribution evidence and rewards. Earlier records
+          may remain after you change access.
+        </p>
+        <a
+          className="subtle"
+          href="https://github.com/settings/installations"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Review GitHub installations
+        </a>
+      </details>
       <div className="rowP">
         <div>
           <h3>Repository access</h3>

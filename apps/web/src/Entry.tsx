@@ -23,7 +23,7 @@ export function Home() {
                 <>
                   <ol className="steps">
                     <li>
-                      <strong>Connect GitHub</strong>Choose the repositories GitXP can read.
+                      <strong>Connect GitHub</strong>Choose public repositories for XP.
                     </li>
                     <li>
                       <strong>Earn XP</strong>Ship work, collaborate, review and report issues.
@@ -51,7 +51,7 @@ export function Home() {
         <h1>
           Level up as you <span>code.</span>
         </h1>
-        <p>Earn XP from your GitHub contributions and evolve your characters.</p>
+        <p>Earn XP from public GitHub contributions and evolve your characters.</p>
         <div className="actions">
           {signed ? (
             <button
@@ -205,8 +205,8 @@ export function Account({ signup }: { signup: boolean }) {
           </h1>
           <p className="sub">
             {signup
-              ? "Create your GitXP profile and turn your GitHub contributions into XP."
-              : "Sign in with the GitHub account you used to create your GitXP profile."}
+              ? "Earn XP from public repositories you choose. You can skip repository setup."
+              : "Use your original GitHub account. Only public repositories can earn XP."}
           </p>
           {error && <p role="alert">{error}. Your account hasn’t changed.</p>}
           <button type="button" className="cta proceed" onClick={start}>
@@ -221,7 +221,7 @@ export function Account({ signup }: { signup: boolean }) {
                 signup ? "Private by default" : "Trouble signing in?",
                 <p>
                   {signup
-                    ? "You select which repositories count. Your progress stays private until you choose fields for a share card."
+                    ? "GitXP needs only read access to repository metadata. Select public repositories on GitHub. Sync checks public changes and discussions in memory and saves contribution records and XP."
                     : "Use your original GitHub account, or retry an expired request in this browser."}
                 </p>,
               )
