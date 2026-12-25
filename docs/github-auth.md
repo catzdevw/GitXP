@@ -5,11 +5,11 @@ The web app uses GitHub App user authorization. The GitHub connector used to wor
 ## Local setup
 
 1. Run `node scripts/setup.mjs` in the repository root. This adds missing database passwords and a random 32-byte hex `GITXP_TOKEN_KEY` to the ignored `.env`. Existing keys are preserved. Provide values for any existing blank entries.
-2. [Register a GitHub App](https://github.com/settings/apps/new) under your account or organization. Use a separate registration for development. Pick one row below and register the callback exactly. Keep user token expiration enabled. Disable webhooks for this phase and leave the installation setup URL empty. For Phase 13, keep Metadata and grant read-only Contents, Pull requests and Issues. See [sync setup](contribution-sync.md) for existing installations. Leave other permissions disabled.
+2. [Register a GitHub App](https://github.com/settings/apps/new) under your account or organization. Use a separate registration for development. Pick one row below and register the callback exactly. Keep user token expiration enabled. Disable webhooks for this phase and leave the installation setup URL empty. Keep only Metadata (read). See [sync setup](contribution-sync.md) for existing installations. Leave other permissions disabled.
 3. Generate a client secret and store it privately in the server environment. Use the **client ID**, and the slug from the app's public URL. No private key or personal access token is needed for user authorization.
 4. Add the four settings shown below to `.env`, replacing the placeholders. Restart the API after changing settings. Follow the [workspace startup instructions](../README.md). On an existing database run the migration service before launching the new API.
 5. Use the same browser origin throughout. Choose **Sign up with GitHub**, authorize, then select a scoring time zone. To start without a repository, choose **Skip for now → Finish setup**. This locks the scoring time zone and opens your Level 1 dashboard. Reload to verify setup stays complete. You can choose **Add repositories** on the dashboard later.
-6. To track contributions, install the app on one test repository. Return to GitXP and choose **Check again**. An organization owner may need to approve installation. Review the repositories and choose **Save selection**. Verify that reloading retains your GitHub handle and selected scope.
+6. To track contributions, install the app on one public test repository. Return to GitXP and choose **Check again**. An organization owner may need to approve installation. Review the repositories and choose **Save selection**. Verify that reloading retains your GitHub handle and selected scope.
 
 | Mode | GITXP_ORIGIN | GitHub user authorization callback |
 | --- | --- | --- |
@@ -64,6 +64,6 @@ unset WORKER_DB_PASSWORD
 docker compose start worker
 ```
 
-Before enabling live access, run a consent and denial test with your registered GitHub App, verify a private repository disappears when permission is removed, then disconnect. Check that returning users cannot access another account's sources.
+Before enabling live access, run a consent and denial test with your registered GitHub App, verify private repositories never appear, then disconnect. Check that returning users cannot access another account's sources.
 
 GitHub references include [user access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app), [refreshing user tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens) and [installation endpoints](https://docs.github.com/en/rest/apps/installations).

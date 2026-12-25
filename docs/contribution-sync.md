@@ -4,8 +4,8 @@ For the reward recap, permanent unlocks and wardrobe controls, see [character pr
 
 ## Run the first import
 
-1. Open [GitHub Apps](https://github.com/settings/apps), edit the development app, and open **Permissions & events**. Under repository permissions, keep Metadata and set **Contents**, **Pull requests** and **Issues** to **Read-only**. Save. Webhooks can stay disabled.
-2. Have the installation owner [approve the updated permissions](https://docs.github.com/en/apps/using-github-apps/approving-updated-permissions-for-a-github-app). Keep the installation limited to the repositories intended for the pilot. The worker reads diffs and discussion text in memory for the selected repositories.
+1. Open [GitHub Apps](https://github.com/settings/apps) and follow the [privacy rollout](privacy.md) for every registration. Keep only Metadata (read). Disable webhooks.
+2. Install on individual public repositories. The worker checks the installation permissions before listing repositories and processes public changes and discussions in memory.
 3. Keep the existing ignored `.env`, volume, OAuth callback and token key. From the repository root, run the commands below. Migration 008 adds sync state and owner-scoped functions without resetting accounts. The worker uses the same key as the API to open stored tokens. It receives neither the GitHub client secret nor the auth database password.
 
 ```sh

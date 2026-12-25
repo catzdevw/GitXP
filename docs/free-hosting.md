@@ -27,7 +27,7 @@ Expect `GitXP free database migrations complete.` The client verifies the server
 
 ## 2. Connect GitHub and Render
 
-1. Register a separate hosted [GitHub App](github-auth.md) and keep your localhost registration. Use read-only Contents, Pull requests and Issues plus Metadata. Keep expiring user tokens enabled, disable webhooks and leave the installation setup URL blank. You can choose your anticipated Render hostname for the initial callback, then correct it before authorizing. Keep the client ID, client secret and actual app slug ready.
+1. Register a separate hosted [GitHub App](github-auth.md) and keep your localhost registration. Allow only Metadata (read). Keep expiring user tokens enabled, disable webhooks and leave the installation setup URL blank. You can choose your anticipated Render hostname for the initial callback, then correct it before authorizing. Keep the client ID, client secret and actual app slug ready.
 2. After the change lands on `main`, go to [Render](https://dashboard.render.com/) → **New → Blueprint**. Connect `catzdevw/GitXP`, select `main` and set **Blueprint Path** to `ops/render/free.yaml`. Disable Blueprint auto-sync. Verify the preview shows one free web service and no other resources. Keep automatic deployments off.
 3. Enter the following values in Render's secure environment form. Deployment uses the assigned `RENDER_EXTERNAL_URL` automatically. Leave `GITXP_ORIGIN` unset.
 
@@ -45,7 +45,7 @@ Expect `GitXP free database migrations complete.` The client verifies the server
 See [Security operations](security-operations.md) for repository protection, alert handling, credential rotation and recovery.
 
 - Visit the assigned URL, then `/health/ready` and `/health/worker`. Both should report `ready` and the deployed commit. Allow time for startup.
-- Sign in with a test account, install the hosted GitHub App on one test repository, and choose the scoring zone. Sync twice and check that XP is counted once. Verify a closed day after midnight, then sign out and back in. Recheck progress after the service sleeps.
+- Sign in with a test account, install the hosted GitHub App on one public test repository, and choose the scoring zone. Sync twice and check that XP is counted once. Verify a closed day after midnight, then sign out and back in. Recheck progress after the service sleeps.
 - For future revisions, check out the exact tested commit and apply migrations before selecting **Manual Deploy** in Render. Use the following command with the direct host and migration password only.
 
 ```powershell

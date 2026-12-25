@@ -59,10 +59,18 @@ const github = async (url, init) => {
   if (u.pathname === "/user/installations")
     return Response.json({
       total_count: installed ? 1 : 0,
-      installations: installed ? [{ id: subject, account: { id: subject } }] : [],
+      installations: installed
+        ? [{ permissions: { metadata: "read" }, id: subject, account: { id: subject } }]
+        : [],
     });
   const root = `/repos/owner/repo-${subject}`;
-  if (u.pathname === root) return Response.json({ id: subject, default_branch: "main" });
+  if (u.pathname === root)
+    return Response.json({
+      id: subject,
+      visibility: "public",
+      private: false,
+      default_branch: "main",
+    });
   if (u.pathname === `${root}/pulls`) {
     const pulls = [4, 3, 2, 1].map((n) => {
       const date = new Date(Date.now() - (n === 4 ? 0 : 86400000)).toISOString();
@@ -90,10 +98,11 @@ const github = async (url, init) => {
     return Response.json([]);
   assert.equal(u.pathname, `/user/installations/${subject}/repositories`);
   const repositories = granted
-    ? [subject, subject + 1].map((id) => ({
+    ? [subject, subject + 1, subject + 2].map((id) => ({
         id,
         owner: { id: subject },
-        visibility: "private",
+        visibility: id === subject + 2 ? "private" : "public",
+        private: id === subject + 2,
         full_name: `owner/repo-${id}`,
         default_branch: "main",
       }))
@@ -185,6 +194,11 @@ try {
   await request(`sources?limit=1&cursor=${catalog.nextCursor}a`, 409, first);
   const select = { repoIds: [String(subject)], scoringZone: "Asia/Manila", expectedRevision: "0" };
   const write = { ...first, "Idempotency-Key": randomUUID() };
+  assert.equal((await (await request("sources", 200, first)).json()).items.length, 2);
+  await request("me/sources", 403, { ...write, "Idempotency-Key": randomUUID() }, "PUT", {
+    ...select,
+    repoIds: [String(subject + 2)],
+  });
   granted = false;
   await request("me/sources", 403, write, "PUT", select);
   granted = true;

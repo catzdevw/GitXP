@@ -53,7 +53,7 @@ For the first run only the migration secrets and bootstrap flag are needed. In A
 
 1. Create a Render registry credential named `gitxp-ghcr` with read-only package access to the private image. Use a dedicated GitHub account authorized for the package. Keep registry credentials separate from player OAuth.
 2. Choose the canonical HTTPS origin. For a custom domain add it to the Render web service once created, set the exact DNS records shown by Render in Cloudflare with **DNS only**, and wait for certificate issuance. If using the assigned Render URL, confirm the exact hostname after creation. Update both GitHub settings and the service if the assigned hostname differs. Always open the canonical origin for login.
-3. Register a separate [GitHub App](github-auth.md) with read-only Metadata, Contents, Pull requests and Issues, expiring user tokens, webhooks disabled and no installation setup URL. The callback is `<origin>/api/v1/auth/github/callback`. Retain the working localhost registration for development.
+3. Register a separate [GitHub App](github-auth.md) with only read-only Metadata, expiring user tokens, webhooks disabled and no installation setup URL. The callback is `<origin>/api/v1/auth/github/callback`. Retain the working localhost registration for development.
 4. Create a second Blueprint using the **service path** above. Keep auto-sync off. Leave names as defined so the deploy script can verify targets. Enter the following values in Render when prompted.
 
 | Service | Inputs |
