@@ -19,7 +19,7 @@
     "env:init": "node scripts/setup.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.4.8",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "^24",
     "typescript": "~5.9.3",
     "tsx": "^4.20.6"
